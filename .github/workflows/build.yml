@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       app: { description: "The app file for the App Store", type: boolean, default: true }
-      iphone: { description: "What to run on an iPhone (empty: nothing)", default: rules testA_TurnTheKeyboardOn testB_TapsAndKeywords testC_TheLimit testD_Settings }
-      ipad: { description: "What to run on an iPad (empty: nothing)", default: "" }
+      iphone: { description: "What to run on an iPhone (no: nothing)", default: rules testA_TurnTheKeyboardOn testB_TapsAndKeywords testC_TheLimit testD_Settings }
+      ipad: { description: "What to run on an iPad (no: nothing)", default: "no" }
       runner: { description: "Mac image (Apple-chip runners were scarce on 22 Dec 2026)", default: macos-26-intel }
 permissions:
   contents: write
@@ -45,14 +45,14 @@ jobs:
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 60
     steps:
-      - if: inputs[matrix.kind] != ''
+      - if: inputs[matrix.kind] != 'no'
         uses: actions/checkout@v4
-      - if: inputs[matrix.kind] != ''
+      - if: inputs[matrix.kind] != 'no'
         run: ./scripts/select-xcode.sh && ./scripts/get-xcodegen.sh
-      - if: inputs[matrix.kind] != ''
+      - if: inputs[matrix.kind] != 'no'
         env: { TESTS: "${{ inputs[matrix.kind] }}" }
         run: |
           xcodegen generate
           ./scripts/walk.sh ${{ matrix.kind }} $TESTS
-      - if: always() && inputs[matrix.kind] != ''
+      - if: always() && inputs[matrix.kind] != 'no'
         run: shopt -s nullglob; ./scripts/release.sh build/${{ matrix.kind }}/*.png
