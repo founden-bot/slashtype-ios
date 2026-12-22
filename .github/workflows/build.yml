@@ -55,4 +55,4 @@ jobs:
           xcodegen generate
           ./scripts/walk.sh ${{ matrix.kind }} $TESTS
       - if: always() && inputs[matrix.kind] != 'no'
-        run: shopt -s nullglob; ./scripts/release.sh build/${{ matrix.kind }}/*.png
+        run: shopt -s nullglob; ./scripts/release.sh build/${{ matrix.kind }}/*.png build/${{ matrix.kind }}/*-said.txt

@@ -28,7 +28,6 @@ xcodebuild test-without-building -project Slashtype.xcodeproj -scheme Slashtype 
   -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 600 \
   -retry-tests-on-failure -test-iterations 2 "${ONLY[@]}" -resultBundlePath "build/$KIND.xcresult" 2>&1 | tee -a test.log | grep --line-buffered -E "Test Case|error:|BOUGHT|\*\* TEST"
 STATUS=${PIPESTATUS[0]}
-grep -A70 -E "^(TREE|SETTINGS)" test.log | head -170
 xcrun xcresulttool export attachments --path "build/$KIND.xcresult" --output-path "build/$KIND" > /dev/null || true
 (cd "build/$KIND" && KIND=$KIND python3 - <<'P'
 import json, os
@@ -38,5 +37,7 @@ for t in json.load(open("manifest.json")):
         if n.endswith(".png"): os.rename(a["exportedFileName"], os.environ["KIND"] + "-" + n.split("_")[0] + ".png")
 P
 )
-ls "build/$KIND"
+# What the tests said, kept beside the pictures: this run's log is long, and only its end is easy to read from outside.
+(grep -E "Test Case|error:|BOUGHT|TEST" test.log | sort -u; grep -A60 -E "^(TREE|SETTINGS)" test.log | head -300) | cut -c1-600 > "build/$KIND/$KIND-said.txt"
+grep -E "Test Case.*(passed|failed)|error:" test.log | sort -u | cut -c1-300 | tail -30
 exit $STATUS

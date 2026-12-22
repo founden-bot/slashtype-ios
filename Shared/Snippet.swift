@@ -7,9 +7,10 @@ struct Snippet: Codable, Identifiable, Equatable, Hashable {
     var name = ""
     var text: String
 
-    /// What a list or a tile calls it: its name, else its keyword without the slash.
+    /// What a list or a tile calls it: its name, else its own first words.
     var title: String {
         if !name.isEmpty { return name }
+        if let line = text.split(whereSeparator: \.isNewline).first(where: { !$0.allSatisfy(\.isWhitespace) }), !line.hasPrefix("{") { return String(line.prefix(40)) }
         let bare = keyword.drop { !$0.isLetter && !$0.isNumber }
         return bare.isEmpty ? keyword : bare.prefix(1).uppercased() + bare.dropFirst()
     }

@@ -112,11 +112,11 @@ struct Row: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             HStack(alignment: .firstTextBaseline) {
-                Text(snippet.title).font(.headline).foregroundStyle(.primary).lineLimit(1)
+                Text(snippet.title).font(.headline).foregroundStyle(Color.primary).lineLimit(1)
                 Spacer(minLength: 8)
-                Text(snippet.keyword).font(.subheadline.monospaced().weight(.semibold)).foregroundStyle(.tint).lineLimit(1)
+                Text(snippet.keyword).font(.subheadline.monospaced().weight(.semibold)).foregroundStyle(Color.brand).lineLimit(1)
             }
-            Text(snippet.preview).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+            if snippet.preview != snippet.title { Text(snippet.preview).font(.subheadline).foregroundStyle(Color.secondary).lineLimit(1) }
         }
         .padding(.vertical, 2)
         .contentShape(.rect)

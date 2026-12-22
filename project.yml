@@ -78,7 +78,10 @@ targets:
   SlashtypeTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [{ path: Tests }]
+    sources:
+      - path: Tests
+      - path: store/Slashtype.storekit
+        buildPhase: resources
     dependencies: [{ target: Slashtype }]
     settings:
       base:
