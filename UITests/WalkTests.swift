@@ -1,0 +1,153 @@
+import StoreKitTest
+import XCTest
+
+/// What a person does: turn the keyboard on in Settings, type snippets with it, save one of their own, meet the limit.
+/// And the pictures of the app's page in the store.
+final class WalkTests: XCTestCase {
+    private var app: XCUIApplication!
+    private var shop: SKTestSession?
+    private let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+
+    override func setUp() { continueAfterFailure = false }
+
+    private func start(_ arguments: [String] = [], samples: Bool = true) {
+        app = XCUIApplication()
+        app.launchArguments = (samples ? ["-samples", "YES"] : []) + arguments
+        app.launch()
+    }
+
+    private func keep(_ name: String, after pause: Double = 1) {
+        Thread.sleep(forTimeInterval: pause)
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+    private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
+    private func tap(_ id: String, _ seconds: TimeInterval = 15) {
+        guard any(id).waitForExistence(timeout: seconds) else { stuck(id); return }
+        any(id).tap()
+    }
+    private func stuck(_ id: String) {
+        keep("stuck-\(id)", after: 0)
+        let tree = XCTAttachment(string: app.debugDescription); tree.name = "tree"; tree.lifetime = .keepAlways; add(tree)
+        print("TREE", app.debugDescription.prefix(6000))
+        XCTFail("\(id) did not appear")
+    }
+    private var written: String { any("practice").value as? String ?? "" }
+
+    /// On the practice screen, with Slashtype's keyboard up.
+    private func practise(_ arguments: [String] = []) {
+        start(["-open", "practice"] + arguments)
+        let field = any("practice")
+        XCTAssertTrue(field.waitForExistence(timeout: 20))
+        field.tap()
+        for _ in 0 ..< 5 {
+            if any("bar-search").waitForExistence(timeout: 3) || any("bar-grid").exists { return }
+            let next = app.buttons["Next keyboard"].firstMatch
+            if next.exists { next.tap() } else if app.buttons["Emoji"].firstMatch.exists { app.buttons["Emoji"].firstMatch.tap() }
+            // The tip iOS shows once about swiping to type.
+            if app.buttons["Continue"].firstMatch.exists { app.buttons["Continue"].firstMatch.tap() }
+        }
+        stuck("slashtype-keyboard")
+    }
+
+    /// First open, and the keyboard turned on in Settings by the steps the app gives. Runs first (its name).
+    func testA_TurnTheKeyboardOn() {
+        start(samples: false)
+        XCTAssertTrue(any("welcome-setup").waitForExistence(timeout: 20))
+        keep("01-welcome")
+        any("welcome-setup").tap()
+        if app.staticTexts["The keyboard is on"].waitForExistence(timeout: 3) { keep("02-already-on"); return }
+        tap("open-settings")
+        XCTAssertTrue(settings.wait(for: .runningForeground, timeout: 20))
+        keep("02-settings", after: 3)
+        let keyboards = settings.staticTexts["Keyboards"].firstMatch
+        if !keyboards.waitForExistence(timeout: 20) { print("SETTINGS", settings.debugDescription.prefix(5000)); XCTFail("Settings has no Keyboards row") }
+        keyboards.tap()
+        let toggle = settings.switches.firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 15))
+        toggle.switches.firstMatch.exists ? toggle.switches.firstMatch.tap() : toggle.tap()
+        keep("03-settings-on", after: 2)
+        XCTAssertFalse(settings.staticTexts["Allow Full Access"].exists, "it never asks for Full Access")
+        app.activate()
+        XCTAssertTrue(app.staticTexts["The keyboard is on"].waitForExistence(timeout: 15), "the app sees that the keyboard is on")
+        keep("04-on")
+    }
+
+    func testB_TapsAndKeywords() {
+        practise()
+        keep("05-tiles")
+        tap("tile-/addr")
+        XCTAssertEqual(written, "48 Maple Street, Apt 3\nPortland, OR 97205", "a tap types the whole snippet")
+        app.buttons["Send"].firstMatch.tap()
+        tap("key-abc")
+        for k in ["key-slash", "key-l", "key-a", "key-t"] { tap(k) }
+        keep("06-typing")
+        XCTAssertEqual(written.lowercased(), "/lat")
+        tap("key-e")
+        XCTAssertEqual(written, "Running about 10 minutes late, sorry! See you soon.", "a typed keyword becomes its snippet")
+        tap("key-space"); tap("key-slash"); tap("key-s")
+        tap("chip-/sig")
+        XCTAssertEqual(written, "Running about 10 minutes late, sorry! See you soon. Kind regards,\nEmma\nMaple Studio", "a chosen match takes the place of what was typed")
+        app.buttons["Send"].firstMatch.tap()
+        tap("bar-grid"); tap("bar-search")
+        for k in ["key-p", "key-o", "key-r", "key-t"] { tap(k) }
+        keep("07-search")
+        tap("key-return")
+        XCTAssertEqual(written, "48 Maple Street, Apt 3\nPortland, OR 97205", "the search finds a word of the text")
+        for _ in 0 ..< 3 { tap("key-delete") }
+        XCTAssertEqual(written, "48 Maple Street, Apt 3\nPortland, OR 97", "delete takes one character each")
+        keep("08-after")
+    }
+
+    /// The first ten are free; the eleventh asks for the purchase, with the App Store's own price.
+    func testC_TheLimit() throws {
+        shop = try? SKTestSession(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "Slashtype", withExtension: "storekit")))
+        shop?.disableDialogs = true
+        shop?.clearTransactions()
+        start()
+        for (i, text) in ["Gate code 4821", "Wi-Fi: maple-guest"].enumerated() {
+            tap("new")
+            XCTAssertTrue(any("text").waitForExistence(timeout: 10))
+            any("text").tap()
+            any("text").typeText(text)
+            if i == 0 { keep("09-editor") }
+            any("save").tap()
+            XCTAssertTrue(app.staticTexts[text].waitForExistence(timeout: 10), "the new snippet is in the list")
+        }
+        XCTAssertTrue(app.staticTexts["/gate"].exists, "a snippet without a keyword is given one")
+        keep("10-library")
+        tap("new")
+        XCTAssertTrue(any("buy").waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS '9.99'")).firstMatch.waitForExistence(timeout: 30), "the App Store's price")
+        keep("11-limit")
+        any("buy").tap()
+        if app.navigationBars["Slashtype"].buttons["New snippet"].firstMatch.waitForExistence(timeout: 20), !any("buy").exists { tap("new"); XCTAssertTrue(any("text").waitForExistence(timeout: 10), "no limit once it is bought"); print("BOUGHT and the limit is gone") }
+        keep("12-after-buying", after: 2)
+    }
+
+    /// Settings, and the connection to a Slashtype library up to the code (nothing is confirmed).
+    func testD_Settings() {
+        start(["-open", "settings"])
+        XCTAssertTrue(any("connect").waitForExistence(timeout: 15))
+        keep("13-settings")
+    }
+
+    func testStorePictures() {
+        practise()
+        keep("store-01", after: 2)
+        tap("key-abc")
+        for k in ["key-slash", "key-a"] { tap(k) }
+        keep("store-02", after: 2)
+        start()
+        XCTAssertTrue(any("new").waitForExistence(timeout: 15))
+        keep("store-03", after: 2)
+        start(["-open", "new"])
+        XCTAssertTrue(any("text").waitForExistence(timeout: 15))
+        keep("store-04", after: 2)
+        start(["-open", "welcome"])
+        XCTAssertTrue(any("welcome-setup").waitForExistence(timeout: 15))
+        keep("store-05", after: 2)
+    }
+}

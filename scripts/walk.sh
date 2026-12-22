@@ -1,0 +1,40 @@
+#!/bin/bash
+# Runs the tests on the largest iPhone ("iphone") or iPad ("ipad") simulator, the App Store's picture sizes, and keeps
+# their pictures in build/<kind>. Usage: walk.sh <iphone|ipad> <test>... (UITests/WalkTests.swift; "rules" for the unit tests)
+set -uo pipefail
+KIND=$1; shift
+mkdir -p "build/$KIND"
+DEVICE=$(xcrun simctl list devices available -j | KIND=$KIND python3 -c '
+import json,os,re,sys
+d=json.load(sys.stdin)["devices"]
+want=["Pro Max"] if os.environ["KIND"]=="iphone" else ["iPad Pro 13-inch","iPad Air 13-inch"]
+number=lambda rt: [int(n) for n in re.findall(r"\d+", rt.split("iOS")[-1])]
+for w in want:
+    c=[(number(rt),x["name"],x["udid"]) for rt,xs in d.items() if "iOS" in rt for x in xs if w in x["name"]]
+    if c: print(sorted(c)[-1][2]); print(sorted(c)[-1][:2], file=sys.stderr); break')
+echo "Simulator $DEVICE"
+xcrun simctl boot "$DEVICE" || true
+(xcrun simctl bootstatus "$DEVICE" -b > boot.log 2>&1) & BOOT=$!
+xcodebuild build-for-testing -project Slashtype.xcodeproj -scheme Slashtype -derivedDataPath build/derived -destination "id=$DEVICE" \
+  DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO > test.log 2>&1 || { grep -E "error:" test.log | sort -u | head -20; tail -5 test.log; exit 1; }
+wait $BOOT; date -u +"built and booted %T"
+xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+# The on-screen keyboard, not the Mac's.
+defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
+ONLY=(); for t in "$@"; do [ "$t" = rules ] && ONLY+=("-only-testing:SlashtypeTests") || ONLY+=("-only-testing:SlashtypeUITests/WalkTests/$t"); done
+xcodebuild test-without-building -project Slashtype.xcodeproj -scheme Slashtype -derivedDataPath build/derived -destination "id=$DEVICE" \
+  -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 600 \
+  -retry-tests-on-failure -test-iterations 2 "${ONLY[@]}" -resultBundlePath "build/$KIND.xcresult" 2>&1 | tee -a test.log | grep --line-buffered -E "Test Case|error:|BOUGHT|\*\* TEST"
+STATUS=${PIPESTATUS[0]}
+grep -A70 -E "^(TREE|SETTINGS)" test.log | head -170
+xcrun xcresulttool export attachments --path "build/$KIND.xcresult" --output-path "build/$KIND" > /dev/null || true
+(cd "build/$KIND" && KIND=$KIND python3 - <<'P'
+import json, os
+for t in json.load(open("manifest.json")):
+    for a in t["attachments"]:
+        n = a.get("suggestedHumanReadableName") or a["exportedFileName"]
+        if n.endswith(".png"): os.rename(a["exportedFileName"], os.environ["KIND"] + "-" + n.split("_")[0] + ".png")
+P
+)
+ls "build/$KIND"
+exit $STATUS

@@ -1,0 +1,223 @@
+import UIKit
+
+/// Slashtype's keyboard. It opens on the snippets (a tap types one); its letters type like any keyboard, and a typed
+/// "/keyword" becomes its snippet. It asks for no Full Access, so iOS gives it no network: what is typed on it goes to
+/// the app being typed in and nowhere else.
+@objc(KeyboardViewController)
+final class KeyboardViewController: UIInputViewController {
+    private enum Mode { case snippets, letters }
+
+    private let bar = BarView()
+    private let tiles = SnippetsView()
+    private let letters = LettersView()
+    private var mode = Mode.snippets
+    /// What was typed into the keyboard's own search field; nil while the letters go to the app.
+    private var query: String?
+    private var library = SharedLibrary()
+    private var snippets: [Snippet] = []
+    private var keywords: Set<String> = []
+    private var height: NSLayoutConstraint?
+    private var lastSpace = Date.distantPast
+
+    override func loadView() {
+        let root = ClickingInputView(frame: .zero, inputViewStyle: .keyboard)
+        root.allowsSelfSizing = true
+        inputView = root
+        view = root
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        [bar, tiles, letters].forEach(view.addSubview)
+        let wire: (KeyButton) -> Void = { [unowned self] b in b.addTarget(self, action: #selector(handleInputModeList(from:with:)), for: .allTouchEvents) }
+        letters.globe = wire
+        tiles.globe = wire
+        letters.onKey = { [unowned self] in press($0, longDelete: letters.deleting.isLong) }
+        tiles.onKey = { [unowned self] in press($0, longDelete: tiles.deleting.isLong) }
+        tiles.onPick = { [unowned self] in insert($0) }
+        bar.onPick = { [unowned self] in pick($0) }
+        bar.onSearch = { [unowned self] in if query == nil { query = ""; show(.letters) } }
+        bar.onClose = { [unowned self] in query = nil; show(.snippets) }
+        height = view.heightAnchor.constraint(equalToConstant: 270)
+        height?.priority = .init(999)
+        height?.isActive = true
+        registerForTraitChanges([UITraitVerticalSizeClass.self]) { (c: KeyboardViewController, _: UITraitCollection) in c.view.setNeedsLayout() }
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        let read = SharedLibrary.load()
+        library = read ?? SharedLibrary()
+        snippets = library.all
+        keywords = Set(snippets.map(\.keyword))
+        tiles.snippets = snippets
+        tiles.message = read == nil ? String(localized: "Open the Slashtype app once, and your snippets are here.") : String(localized: "No snippets yet. Add your first one in the Slashtype app.")
+        letters.showsGlobe = needsInputModeSwitchKey
+        tiles.showsGlobe = needsInputModeSwitchKey
+        query = nil
+        show(.snippets)
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        let size = view.bounds.size
+        let m = Measures.fitting(width: size.width, compactHeight: traitCollection.verticalSizeClass == .compact, pad: traitCollection.userInterfaceIdiom == .pad)
+        if height?.constant != m.height { height?.constant = m.height }
+        letters.measures = m
+        tiles.measures = m
+        bar.frame = CGRect(x: 0, y: 0, width: size.width, height: m.bar)
+        let keys = CGRect(x: 0, y: m.bar, width: size.width, height: max(0, size.height - m.bar))
+        letters.frame = keys
+        tiles.frame = keys
+    }
+
+    override func textDidChange(_ textInput: UITextInput?) {
+        super.textDidChange(textInput)
+        refresh()
+    }
+
+    // MARK: What is on screen
+
+    private func show(_ mode: Mode) {
+        self.mode = mode
+        tiles.isHidden = mode != .snippets
+        letters.isHidden = mode != .letters
+        if mode == .letters { letters.show(.letters) }
+        refresh()
+    }
+
+    private func refresh() {
+        letters.returnTitle = query == nil ? returnTitle : String(localized: "insert")
+        if letters.shift != .locked { letters.shift = query == nil && startsSentence ? .once : .off }
+        if let query {
+            bar.show(.search(query), offers: query.isEmpty ? recent : Array(snippets.filter { $0.matches(query) }.prefix(12)))
+        } else if mode == .letters {
+            let found = KeywordRule.offers(for: KeywordRule.word(endingIn: before), in: snippets)
+            bar.show(.typing, offers: found.isEmpty ? recent : Array(found.prefix(12)))
+        } else {
+            bar.show(.browse, offers: [])
+        }
+    }
+
+    private var before: String { textDocumentProxy.documentContextBeforeInput ?? "" }
+
+    private var startsSentence: Bool {
+        guard textDocumentProxy.autocapitalizationType != UITextAutocapitalizationType.none else { return false }
+        let text = before
+        if text.isEmpty || text.last?.isNewline == true { return true }
+        guard text.last == " ", let end = text.last(where: { $0 != " " }) else { return false }
+        return ".!?".contains(end)
+    }
+
+    private var returnTitle: String? {
+        switch textDocumentProxy.returnKeyType {
+        case .go: String(localized: "go")
+        case .search, .google, .yahoo: String(localized: "search")
+        case .send: String(localized: "send")
+        case .done: String(localized: "done")
+        case .next: String(localized: "next")
+        case .join: String(localized: "join")
+        case .continue: String(localized: "continue")
+        default: nil
+        }
+    }
+
+    // MARK: Keys
+
+    private func press(_ key: Key, longDelete: Bool) {
+        switch key {
+        case .character(let c): type(letters.output(c))
+        case .space: space()
+        case .enter:
+            if let query { if let first = snippets.first(where: { $0.matches(query) }), !query.isEmpty { pick(first) } } else { type("\n") }
+        case .delete:
+            if query != nil { query!.isEmpty ? () : (_ = query!.removeLast()) } else { delete(byWord: longDelete) }
+        case .shift: letters.shift = letters.shift == .off ? .once : .off; return
+        case .symbols: letters.show(.symbols); return
+        case .moreSymbols: letters.show(.more); return
+        case .letters: mode == .letters ? letters.show(.letters) : show(.letters); return
+        case .snippets: show(.snippets); return
+        case .globe: return
+        }
+        refresh()
+    }
+
+    private func type(_ text: String) {
+        if query != nil { query! += text == "\n" ? "" : text; return }
+        guard let c = text.first else { return }
+        if let m = KeywordRule.match(typing: c, after: before, keywords: keywords), let s = snippets.first(where: { $0.keyword == m.keyword }) {
+            insert(s, erasing: m.erase, then: m.replay ? text : nil)
+            return
+        }
+        textDocumentProxy.insertText(text)
+        if letters.shift == .once { letters.shift = .off }
+        // A slash or an apostrophe is followed by a letter.
+        if letters.page != .letters, text == "/" || text == "'" { letters.show(.letters) }
+    }
+
+    private func space() {
+        if query != nil { query! += " "; return }
+        let text = before
+        if Date().timeIntervalSince(lastSpace) < 0.5, text.hasSuffix(" "), let c = text.dropLast().last, c.isLetter || c.isNumber {
+            textDocumentProxy.deleteBackward()
+            textDocumentProxy.insertText(". ")
+            lastSpace = .distantPast
+        } else {
+            type(" ")
+            lastSpace = Date()
+        }
+        if letters.page != .letters { letters.show(.letters) }
+    }
+
+    private func delete(byWord: Bool) {
+        guard byWord else { textDocumentProxy.deleteBackward(); return }
+        let text = before
+        let spaces = text.reversed().prefix { $0.isWhitespace }.count
+        let word = text.dropLast(spaces).reversed().prefix { !$0.isWhitespace }.count
+        for _ in 0 ..< max(1, min(spaces + word, 40)) { textDocumentProxy.deleteBackward() }
+    }
+
+    // MARK: Snippets
+
+    /// One chosen from the strip: it takes the place of the word that found it.
+    private func pick(_ s: Snippet) {
+        if query != nil {
+            query = nil
+            insert(s)
+            show(.snippets)
+            return
+        }
+        let word = KeywordRule.word(endingIn: before)
+        let found = KeywordRule.offers(for: word, in: snippets).contains(s)
+        insert(s, erasing: found ? word.count : 0)
+        refresh()
+    }
+
+    private func insert(_ s: Snippet, erasing: Int = 0, then after: String? = nil) {
+        for _ in 0 ..< erasing { textDocumentProxy.deleteBackward() }
+        // A keyboard without Full Access cannot read the clipboard, so the cursor waits where it belongs, to paste it.
+        let text = s.text.contains("{cursor}") ? s.text : s.text.replacingOccurrences(of: "{clipboard}", with: "{cursor}")
+        let filled = Placeholders.fill(text, clipboard: "")
+        textDocumentProxy.insertText(filled.text)
+        if filled.cursorBack > 0 { textDocumentProxy.adjustTextPosition(byCharacterOffset: -filled.cursorBack) }
+        if let after { textDocumentProxy.insertText(after) }
+        remember(s)
+    }
+
+    /// The last ones used, kept in the keyboard's own settings on this device.
+    private var recent: [Snippet] {
+        let used = UserDefaults.standard.stringArray(forKey: "recent") ?? []
+        let known = used.compactMap { k in snippets.first { $0.keyword == k } }
+        return Array((known + snippets.filter { !used.contains($0.keyword) }).prefix(8))
+    }
+
+    private func remember(_ s: Snippet) {
+        let used = (UserDefaults.standard.stringArray(forKey: "recent") ?? []).filter { $0 != s.keyword }
+        UserDefaults.standard.set(Array(([s.keyword] + used).prefix(12)), forKey: "recent")
+    }
+}
+
+/// Lets the keys click like the iPhone's own when the person has keyboard clicks on.
+private final class ClickingInputView: UIInputView, UIInputViewAudioFeedback {
+    var enableInputClicksWhenVisible: Bool { true }
+}
