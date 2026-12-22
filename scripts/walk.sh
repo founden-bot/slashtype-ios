@@ -18,11 +18,16 @@ xcrun simctl boot "$DEVICE" || true
 xcodebuild build-for-testing -project Slashtype.xcodeproj -scheme Slashtype -derivedDataPath build/derived -destination "id=$DEVICE" \
   DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO > test.log 2>&1 || { grep -E "error:" test.log | sort -u | head -20; tail -5 test.log; exit 1; }
 wait $BOOT; date -u +"built and booted %T"
-xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
 # The on-screen keyboard, not the Mac's.
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
-# Every test but the one that turns the keyboard on in Settings finds it on already, and first in line.
-case "$*" in *testA_*) ;; *) xcrun simctl spawn "$DEVICE" defaults write -g AppleKeyboards -array co.slashtype.ios.keyboard "en_US@sw=QWERTY;hw=Automatic" "emoji@sw=Emoji" ;; esac
+# Every test but the one that turns the keyboard on in Settings finds it on already, and first in line. The app is
+# installed before that, and the simulator started again after it: iOS drops a keyboard it cannot find from the list.
+case "$*" in *testA_*) ;; *)
+  xcrun simctl install "$DEVICE" build/derived/Build/Products/Debug-iphonesimulator/Slashtype.app
+  xcrun simctl spawn "$DEVICE" defaults write -g AppleKeyboards -array co.slashtype.ios.keyboard "en_US@sw=QWERTY;hw=Automatic" "emoji@sw=Emoji"
+  xcrun simctl shutdown "$DEVICE"; xcrun simctl boot "$DEVICE"; xcrun simctl bootstatus "$DEVICE" -b > /dev/null
+  xcrun simctl spawn "$DEVICE" defaults read -g AppleKeyboards; date -u +"restarted %T" ;; esac
+xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
 ONLY=(); for t in "$@"; do [ "$t" = rules ] && ONLY+=("-only-testing:SlashtypeTests") || ONLY+=("-only-testing:SlashtypeUITests/WalkTests/$t"); done
 xcodebuild test-without-building -project Slashtype.xcodeproj -scheme Slashtype -derivedDataPath build/derived -destination "id=$DEVICE" \
   -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 600 \
@@ -38,6 +43,6 @@ for t in json.load(open("manifest.json")):
 P
 )
 # What the tests said, kept beside the pictures: this run's log is long, and only its end is easy to read from outside.
-(grep -E "Test Case|error:|BOUGHT|TEST" test.log | sort -u; grep -A60 -E "^(TREE|SETTINGS)" test.log | head -300) | cut -c1-600 > "build/$KIND/$KIND-said.txt"
+(xcrun simctl spawn "$DEVICE" defaults read -g AppleKeyboards; grep -E "Test Case|error:|BOUGHT|TEST" test.log | sort -u; grep -A60 -E "^(TREE|SETTINGS)" test.log | head -300) | cut -c1-600 > "build/$KIND/$KIND-said.txt"
 grep -E "Test Case.*(passed|failed)|error:" test.log | sort -u | cut -c1-300 | tail -30
 exit $STATUS

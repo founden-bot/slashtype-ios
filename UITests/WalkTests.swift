@@ -39,17 +39,26 @@ final class WalkTests: XCTestCase {
     /// On the practice screen, with Slashtype's keyboard up.
     private func practise(_ arguments: [String] = []) {
         start(["-open", "practice"] + arguments)
+        if keyboardIsUp() { return }
+        // Not on yet in this simulator: turned on in Settings, as a person does.
+        start(["-open", "setup"])
+        turnOn()
+        start(["-open", "practice"] + arguments)
+        if !keyboardIsUp() { stuck("slashtype-keyboard") }
+    }
+    private func keyboardIsUp() -> Bool {
         let field = any("practice")
         XCTAssertTrue(field.waitForExistence(timeout: 20))
         field.tap()
         for _ in 0 ..< 5 {
-            if any("bar-search").waitForExistence(timeout: 3) || any("bar-grid").exists { return }
+            if any("bar-search").waitForExistence(timeout: 3) || any("bar-grid").exists { return true }
             let next = app.buttons["Next keyboard"].firstMatch
             if next.exists { next.tap() } else if app.buttons["Emoji"].firstMatch.exists { app.buttons["Emoji"].firstMatch.tap() }
             // The tip iOS shows once about swiping to type.
             if app.buttons["Continue"].firstMatch.exists { app.buttons["Continue"].firstMatch.tap() }
         }
-        stuck("slashtype-keyboard")
+        keep("no-keyboard", after: 0)
+        return false
     }
 
     /// First open, and the keyboard turned on in Settings by the steps the app gives. Runs first (its name).
@@ -59,6 +68,11 @@ final class WalkTests: XCTestCase {
         XCTAssertTrue(any("welcome-setup").waitForExistence(timeout: 20))
         keep("01-welcome")
         any("welcome-setup").tap()
+        turnOn()
+        keep("04-on")
+    }
+
+    private func turnOn() {
         if app.staticTexts["The keyboard is on"].waitForExistence(timeout: 3) { keep("02-already-on"); return }
         tap("open-settings")
         XCTAssertTrue(settings.wait(for: .runningForeground, timeout: 20))
@@ -73,7 +87,6 @@ final class WalkTests: XCTestCase {
         XCTAssertFalse(settings.staticTexts["Allow Full Access"].exists, "it never asks for Full Access")
         app.activate()
         XCTAssertTrue(app.staticTexts["The keyboard is on"].waitForExistence(timeout: 15), "the app sees that the keyboard is on")
-        keep("04-on")
     }
 
     func testB_TapsAndKeywords() {
