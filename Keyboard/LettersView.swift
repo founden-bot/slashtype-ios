@@ -10,7 +10,7 @@ final class LettersView: UIView {
     /// The letter just typed becomes another one, chosen by holding its key.
     var onReplace: (_ typed: String, _ with: String) -> Void = { _, _ in }
     /// Set up by the controller: the globe key needs the controller's own handler.
-    var globe: (KeyButton) -> Void = { _ in }
+    var globe: (KeyButton) -> Void = { _ in } { didSet { build() } }
     var showsGlobe = true { didSet { if oldValue != showsGlobe { build() } } }
     var measures = Measures.fitting(width: 390, compactHeight: false, pad: false) { didSet { setNeedsLayout() } }
     private(set) var page = Page.letters

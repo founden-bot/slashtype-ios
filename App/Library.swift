@@ -14,6 +14,10 @@ final class Library {
         let samples = UserDefaults.standard.bool(forKey: "samples")
         if samples { shared = SharedLibrary(snippets: Self.pictured); try? shared.save(); return }
         if let read = SharedLibrary.load() { shared = read; return }
+        // A library that is there but cannot be read is set aside, never written over.
+        if let file = SharedLibrary.file, FileManager.default.fileExists(atPath: file.path) {
+            try? FileManager.default.moveItem(at: file, to: file.deletingLastPathComponent().appendingPathComponent("library-unread-\(Int(Date().timeIntervalSince1970)).json"))
+        }
         shared = SharedLibrary(snippets: Self.first)
         save()
     }

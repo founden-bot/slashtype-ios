@@ -18,6 +18,8 @@ final class KeyboardViewController: UIInputViewController {
     private var keywords: Set<String> = []
     private var height: NSLayoutConstraint?
     private var lastSpace = Date.distantPast
+    /// The person pressed Shift themselves: it stays as they left it until the next letter.
+    private var shiftChosen = false
 
     override func loadView() {
         let root = ClickingInputView(frame: .zero, inputViewStyle: .keyboard)
@@ -98,7 +100,7 @@ final class KeyboardViewController: UIInputViewController {
 
     private func refresh() {
         letters.returnTitle = query == nil ? returnTitle : String(localized: "insert")
-        if letters.shift != .locked { letters.shift = query == nil && startsSentence ? .once : .off }
+        if letters.shift != .locked, !shiftChosen { letters.shift = query == nil && startsSentence ? .once : .off }
         if let query {
             bar.show(.search(query), offers: query.isEmpty ? recent : Array(snippets.filter { $0.matches(query) }.prefix(12)))
         } else if mode == .letters {
@@ -142,13 +144,14 @@ final class KeyboardViewController: UIInputViewController {
             if let query { if let first = snippets.first(where: { $0.matches(query) }), !query.isEmpty { pick(first) } } else { type("\n") }
         case .delete:
             if query != nil { query!.isEmpty ? () : (_ = query!.removeLast()) } else { delete(byWord: longDelete) }
-        case .shift: letters.shift = letters.shift == .off ? .once : .off; return
+        case .shift: letters.shift = letters.shift == .off ? .once : .off; shiftChosen = true; return
         case .symbols: letters.show(.symbols); return
         case .moreSymbols: letters.show(.more); return
         case .letters: mode == .letters ? letters.show(.letters) : show(.letters); return
         case .snippets: show(.snippets); return
         case .globe: return
         }
+        shiftChosen = false
         refresh()
     }
 
