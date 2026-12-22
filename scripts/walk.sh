@@ -21,6 +21,8 @@ wait $BOOT; date -u +"built and booted %T"
 xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
 # The on-screen keyboard, not the Mac's.
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
+# Every test but the one that turns the keyboard on in Settings finds it on already, and first in line.
+case "$*" in *testA_*) ;; *) xcrun simctl spawn "$DEVICE" defaults write -g AppleKeyboards -array co.slashtype.ios.keyboard "en_US@sw=QWERTY;hw=Automatic" "emoji@sw=Emoji" ;; esac
 ONLY=(); for t in "$@"; do [ "$t" = rules ] && ONLY+=("-only-testing:SlashtypeTests") || ONLY+=("-only-testing:SlashtypeUITests/WalkTests/$t"); done
 xcodebuild test-without-building -project Slashtype.xcodeproj -scheme Slashtype -derivedDataPath build/derived -destination "id=$DEVICE" \
   -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 600 \

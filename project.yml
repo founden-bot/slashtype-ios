@@ -23,6 +23,7 @@ targets:
       - path: Shared
       - path: Resources/Assets.xcassets
       - path: Resources/PrivacyInfo.xcprivacy
+      - path: Resources/Strings
     dependencies: [{ target: SlashtypeKeyboard }]
     settings:
       base:
@@ -52,6 +53,7 @@ targets:
       - path: Keyboard
       - path: Shared
       - path: Resources/Keyboard/PrivacyInfo.xcprivacy
+      - path: Resources/Strings
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: co.slashtype.ios.keyboard

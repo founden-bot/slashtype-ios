@@ -7,6 +7,8 @@ final class LettersView: UIView {
     enum Shift { case off, once, locked }
 
     var onKey: (Key) -> Void = { _ in }
+    /// The letter just typed becomes another one, chosen by holding its key.
+    var onReplace: (_ typed: String, _ with: String) -> Void = { _, _ in }
     /// Set up by the controller: the globe key needs the controller's own handler.
     var globe: (KeyButton) -> Void = { _ in }
     var showsGlobe = true { didSet { if oldValue != showsGlobe { build() } } }
@@ -17,16 +19,28 @@ final class LettersView: UIView {
 
     private var rows: [[KeyButton]] = []
     private let balloon = UILabel()
+    private let choice = ChoiceView()
+    private var holding: Timer?
     let deleting = Repeater()
 
     private static let arrangement: [String] = {
         let language = Locale.preferredLanguages.first?.prefix(2) ?? "en"
         switch language {
-        case "de", "cs", "hu", "sk", "sl", "hr": return ["qwertzuiop", "asdfghjkl", "yxcvbnm"]
+        case "de": return ["qwertzuiopü", "asdfghjklöä", "yxcvbnm"]
+        case "cs", "hu", "sk", "sl", "hr": return ["qwertzuiop", "asdfghjkl", "yxcvbnm"]
+        case "es": return ["qwertyuiop", "asdfghjklñ", "zxcvbnm"]
+        case "sv", "fi": return ["qwertyuiopå", "asdfghjklöä", "zxcvbnm"]
+        case "da": return ["qwertyuiopå", "asdfghjklæø", "zxcvbnm"]
+        case "nb", "nn", "no": return ["qwertyuiopå", "asdfghjkløæ", "zxcvbnm"]
         case "fr": return ["azertyuiop", "qsdfghjklm", "wxcvbn"]
         default: return ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
         }
     }()
+    /// The letters under a letter that is held down.
+    private static let others: [String: String] = [
+        "a": "àáâäãåæą", "c": "çćč", "d": "ďđ", "e": "éèêëęě", "g": "ğ", "i": "íìîïı", "l": "łľ", "n": "ñńň", "o": "óòôöõøœő",
+        "r": "ř", "s": "ßśšş", "t": "ťþ", "u": "úùûüůű", "y": "ýÿ", "z": "žźż", "?": "¿", "!": "¡", "'": "’‘“”„«»", "-": "–•", "$": "€£¥",
+    ]
     private static let symbolRows = ["1234567890", "-/:;()$&@\"", ".,?!'"]
     private static let moreRows = ["[]{}#%^*+=", "_\\|~<>€£¥•", ".,?!'"]
 
@@ -62,8 +76,8 @@ final class LettersView: UIView {
         made.append(bottom)
         rows = made
         rows.flatMap { $0 }.forEach(addSubview)
-        balloon.removeFromSuperview()
-        addSubview(balloon)
+        endChoice()
+        [balloon, choice].forEach { $0.removeFromSuperview(); addSubview($0) }
         showCase(); showReturn()
         setNeedsLayout()
     }
@@ -87,7 +101,9 @@ final class LettersView: UIView {
         }
         guard key != .globe else { return b }
         b.addTarget(self, action: #selector(down(_:)), for: .touchDown)
-        b.addTarget(self, action: #selector(up(_:)), for: [.touchUpInside, .touchUpOutside, .touchCancel, .touchDragExit])
+        b.addTarget(self, action: #selector(up(_:)), for: [.touchUpInside, .touchUpOutside, .touchCancel])
+        b.addTarget(self, action: #selector(left(_:)), for: .touchDragExit)
+        b.onMove = { [weak self] in self?.choice.point(at: $0) }
         if key == .shift { b.addTarget(self, action: #selector(lock), for: .touchDownRepeat) }
         return b
     }
@@ -117,7 +133,18 @@ final class LettersView: UIView {
 
     @objc private func down(_ b: KeyButton) {
         UIDevice.current.playInputClick()
-        if case .character(let c) = b.key { raise(b, output(c)) }
+        endChoice()
+        if case .character(let c) = b.key {
+            let typed = output(c)
+            raise(b, typed)
+            if let more = Self.others[c] {
+                holding = Timer.scheduledTimer(withTimeInterval: 0.45, repeats: false) { [weak self, weak b] _ in
+                    guard let self, let b else { return }
+                    balloon.isHidden = true
+                    choice.open(over: b.capFrame, in: bounds, letters: [typed] + more.map { typed == c ? String($0) : String($0).uppercased() })
+                }
+            }
+        }
         if b.key == .delete { deleting.start { [weak self] in self?.onKey(.delete) } }
         onKey(b.key)
     }
@@ -125,7 +152,19 @@ final class LettersView: UIView {
     @objc private func up(_ b: KeyButton) {
         if b.key == .delete { deleting.stop() }
         balloon.isHidden = true
+        if !choice.isHidden, let picked = choice.picked, let typed = choice.letters.first, picked != typed { onReplace(typed, picked) }
+        endChoice()
     }
+
+    /// The finger slid off the key: only an open choice of letters goes on.
+    @objc private func left(_ b: KeyButton) {
+        guard choice.isHidden else { return }
+        deleting.stop()
+        balloon.isHidden = true
+        endChoice()
+    }
+
+    private func endChoice() { holding?.invalidate(); holding = nil; choice.isHidden = true }
 
     @objc private func lock() { shift = .locked }
 
@@ -143,7 +182,7 @@ final class LettersView: UIView {
     override func layoutSubviews() {
         super.layoutSubviews()
         let m = measures, left = m.side, width = bounds.width - m.side * 2
-        let unit = width / 10
+        let unit = width / CGFloat(max(10, rows.first?.count ?? 10))
         for (i, row) in rows.enumerated() {
             let y = CGFloat(i) * m.row
             func place(_ b: KeyButton, _ x: CGFloat, _ w: CGFloat) {
@@ -168,6 +207,64 @@ final class LettersView: UIView {
                     place(b, x, w); x += w
                 }
             }
+        }
+    }
+}
+
+/// The row of letters over a key that is held: the finger slides to one and lets go.
+private final class ChoiceView: UIView {
+    private(set) var letters: [String] = []
+    private var labels: [UILabel] = []
+    private var chosen = 0
+
+    var picked: String? { letters.indices.contains(chosen) ? letters[chosen] : nil }
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        isHidden = true
+        isUserInteractionEnabled = false
+        layer.cornerRadius = Look.corner + 2
+        layer.shadowOpacity = 0.25
+        layer.shadowRadius = 6
+        layer.shadowOffset = CGSize(width: 0, height: 2)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    /// The first letter stands over the key itself; the others go on towards the wider side.
+    func open(over key: CGRect, in all: CGRect, letters: [String]) {
+        self.letters = letters
+        labels.forEach { $0.removeFromSuperview() }
+        backgroundColor = traitCollection.userInterfaceStyle == .dark ? UIColor(white: 0.32, alpha: 1) : .white
+        let w = min(max(key.width, 34), (all.width - 8) / CGFloat(letters.count)), h: CGFloat = 46
+        let toLeft = key.midX > all.midX
+        let x = toLeft ? key.midX + w / 2 - w * CGFloat(letters.count) : key.midX - w / 2
+        frame = CGRect(x: min(max(x, 4), all.width - w * CGFloat(letters.count) - 4), y: key.minY - h - 4, width: w * CGFloat(letters.count), height: h)
+        labels = letters.enumerated().map { n, letter in
+            let l = UILabel(frame: CGRect(x: CGFloat(toLeft ? letters.count - 1 - n : n) * w, y: 0, width: w, height: h).insetBy(dx: 1, dy: 3))
+            l.text = letter
+            l.font = .systemFont(ofSize: 23)
+            l.textAlignment = .center
+            l.layer.cornerRadius = 6
+            l.layer.masksToBounds = true
+            addSubview(l)
+            return l
+        }
+        chosen = 0
+        mark()
+        isHidden = false
+    }
+
+    func point(at p: CGPoint) {
+        guard !isHidden, let near = labels.indices.min(by: { abs(labels[$0].center.x + frame.minX - p.x) < abs(labels[$1].center.x + frame.minX - p.x) }), near != chosen else { return }
+        chosen = near
+        mark()
+    }
+
+    private func mark() {
+        for (n, l) in labels.enumerated() {
+            l.backgroundColor = n == chosen ? Look.redFill : .clear
+            l.textColor = n == chosen ? .white : .label
         }
     }
 }

@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Slashtype for iPhone in App Store Connect, through the Founden platform's API door. Every step can be run again.
+
+  asc.py listing            words in every language of listing.json, category, age answers, rights, free app, where it is offered
+  asc.py purchase           the one in-app purchase: words, price, places
+  asc.py pictures <dir>     the framed PNGs of <dir>: iphone-*.png in the 6.9" slot, ipad-*.png in the 13" slot
+  asc.py iap-picture <png>  what App Review sees beside the purchase
+  asc.py review             notes for App Review, with the contact of Slashtype's Mac app
+  asc.py build <number>     that processed build on the version being prepared
+  asc.py submit             the version and the purchase to App Review
+  asc.py state              what Apple holds now
+"""
+import hashlib, json, os, sys, time, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+BASE = f"{os.environ['FOUNDEN_BACKEND_URL']}/enterprise/companies/{os.environ['FOUNDEN_COMPANY_ID']}/app-store/api/"
+APP, MAC_APP, PRODUCT, USD = "6850892977", "6846371021", "co.slashtype.ios.unlimited", 9.99
+HERE = os.path.dirname(os.path.abspath(__file__))
+WORDS = json.load(open(os.path.join(HERE, "listing.json")))
+# Mainland China asks for an ICP filing number.
+CLOSED = {"CHN"}
+
+def call(method, path, body=None, ok=()):
+    for turn in range(3):
+        req = urllib.request.Request(BASE + path, method=method, data=json.dumps(body).encode() if body is not None else None,
+            headers={"Authorization": f"Bearer {os.environ['FOUNDEN_API_TOKEN']}", "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=50) as r:
+                raw = r.read(); return json.loads(raw) if raw else {}
+        except urllib.error.HTTPError as e:
+            text = e.read().decode()[:900]
+            if e.code in ok: return {"error": e.code, "text": text}
+            if e.code >= 500 and turn < 2: time.sleep(3); continue
+            raise RuntimeError(f"{method} {path} -> {e.code}: {text}")
+
+def rel(kind, id): return {"data": {"type": kind, "id": id}}
+def patch(kind, id, attributes=None, relationships=None):
+    d = {"type": kind, "id": id}
+    if attributes: d["attributes"] = attributes
+    if relationships: d["relationships"] = relationships
+    return call("PATCH", f"v1/{kind}/{id}", {"data": d})
+def make(kind, attributes, relationships, v="v1"): return call("POST", f"{v}/{kind}", {"data": {"type": kind, "attributes": attributes, "relationships": relationships}})["data"]
+def version(): return call("GET", f"v1/apps/{APP}/appStoreVersions?filter[platform]=IOS")["data"][0]["id"]
+def info(): return next(i["id"] for i in call("GET", f"v1/apps/{APP}/appInfos")["data"] if i["attributes"]["state"] != "READY_FOR_DISTRIBUTION")
+def places():
+    return [t["id"] for t in call("GET", "v1/territories?limit=200")["data"] if t["id"] not in CLOSED]
+
+def words():
+    v, i = version(), info()
+    patch("apps", APP, {"contentRightsDeclaration": "DOES_NOT_USE_THIRD_PARTY_CONTENT"})
+    patch("appInfos", i, relationships={"primaryCategory": rel("appCategories", "UTILITIES"), "secondaryCategory": rel("appCategories", "PRODUCTIVITY")})
+    patch("appStoreVersions", v, {"copyright": "2026 O-mega Enterprise, Inc.", "releaseType": "AFTER_APPROVAL"})
+    names = {l["attributes"]["locale"]: l["id"] for l in call("GET", f"v1/appInfos/{i}/appInfoLocalizations?limit=50")["data"]}
+    texts = {l["attributes"]["locale"]: l["id"] for l in call("GET", f"v1/appStoreVersions/{v}/appStoreVersionLocalizations?limit=50")["data"]}
+    for loc, w in WORDS.items():
+        a = {"name": w["name"], "subtitle": w["subtitle"], "privacyPolicyUrl": "https://slashtype.co/legal/privacy"}
+        b = {**{k: w[k] for k in ("description", "keywords", "promotionalText")}, "supportUrl": "https://slashtype.co/contact", "marketingUrl": "https://slashtype.co"}
+        patch("appInfoLocalizations", names[loc], a) if loc in names else make("appInfoLocalizations", {"locale": loc, **a}, {"appInfo": rel("appInfos", i)})
+        texts = texts if loc in texts else {l["attributes"]["locale"]: l["id"] for l in call("GET", f"v1/appStoreVersions/{v}/appStoreVersionLocalizations?limit=50")["data"]}
+        patch("appStoreVersionLocalizations", texts[loc], b) if loc in texts else make("appStoreVersionLocalizations", {"locale": loc, **b}, {"appStoreVersion": rel("appStoreVersions", v)})
+        print("words", loc, flush=True)
+    return "words set"
+
+def age():
+    a = call("GET", f"v1/appInfos/{info()}/ageRatingDeclaration")["data"]
+    levels = {"alcoholTobaccoOrDrugUseOrReferences", "contests", "gamblingSimulated", "matureOrSuggestiveThemes", "medicalOrTreatmentInformation", "profanityOrCrudeHumor",
+              "sexualContentGraphicAndNudity", "sexualContentOrNudity", "violenceRealisticProlongedGraphicOrSadistic", "violenceCartoonOrFantasy", "horrorOrFearThemes", "violenceRealistic", "gunsOrOtherWeapons"}
+    left = {"kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl", "gracRatingClassificationNumber"}
+    patch("ageRatingDeclarations", a["id"], {k: "NONE" if k in levels else False for k in a["attributes"] if k not in left})
+    return "age answers set"
+
+def free():
+    pts = call("GET", f"v1/apps/{APP}/appPricePoints?filter[territory]=USA&limit=200")["data"]
+    p = next(x for x in pts if float(x["attributes"]["customerPrice"]) == 0)
+    call("POST", "v1/appPriceSchedules", {"data": {"type": "appPriceSchedules", "relationships": {"app": rel("apps", APP), "baseTerritory": rel("territories", "USA"),
+        "manualPrices": {"data": [{"type": "appPrices", "id": "${free}"}]}}},
+        "included": [{"type": "appPrices", "id": "${free}", "attributes": {"startDate": None}, "relationships": {"appPricePoint": rel("appPricePoints", p["id"])}}]})
+    return "free to download"
+
+def offered():
+    if call("GET", f"v1/apps/{APP}/appAvailabilityV2", ok=(404,)).get("data"): return "already offered"
+    where = places(); every = where + sorted(CLOSED)
+    call("POST", "v2/appAvailabilities", {"data": {"type": "appAvailabilities", "attributes": {"availableInNewTerritories": True}, "relationships": {
+        "app": rel("apps", APP), "territoryAvailabilities": {"data": [{"type": "territoryAvailabilities", "id": f"${{{t}}}"} for t in every]}}},
+        "included": [{"type": "territoryAvailabilities", "id": f"${{{t}}}", "attributes": {"available": t not in CLOSED}, "relationships": {"territory": rel("territories", t)}} for t in every]})
+    return f"offered in {len(where)} places"
+
+def together(jobs):
+    with ThreadPoolExecutor(4) as pool:
+        for job in [pool.submit(f) for f in jobs]:
+            try: print(job.result(), flush=True)
+            except Exception as e: print("FAILED", e, flush=True)
+
+def purchases(): return call("GET", f"v1/apps/{APP}/inAppPurchasesV2?limit=50")["data"]
+
+def purchase():
+    have = {p["attributes"]["productId"]: p for p in purchases()}
+    p = have.get(PRODUCT) or make("inAppPurchases", {"name": "Unlimited snippets", "productId": PRODUCT, "inAppPurchaseType": "NON_CONSUMABLE", "familySharable": True}, {"app": rel("apps", APP)}, "v2")
+    i = p["id"]
+    said = {l["attributes"]["locale"]: l["id"] for l in call("GET", f"v2/inAppPurchases/{i}/inAppPurchaseLocalizations?limit=50")["data"]}
+    for loc, w in WORDS.items():
+        if loc not in said: make("inAppPurchaseLocalizations", {"locale": loc, **w["iap"]}, {"inAppPurchaseV2": rel("inAppPurchases", i)}); print("purchase words", loc)
+    if not (call("GET", f"v2/inAppPurchases/{i}/iapPriceSchedule", ok=(404,)).get("data")):
+        pts = call("GET", f"v2/inAppPurchases/{i}/pricePoints?filter[territory]=USA&limit=200")
+        points = pts["data"]
+        while pts.get("links", {}).get("next"):
+            pts = call("GET", pts["links"]["next"].split("apple.com/", 1)[1]); points += pts["data"]
+        pt = next(x for x in points if float(x["attributes"]["customerPrice"]) == USD)
+        print("we get", pt["attributes"].get("proceeds"), "of", USD)
+        call("POST", "v1/inAppPurchasePriceSchedules", {"data": {"type": "inAppPurchasePriceSchedules", "relationships": {
+            "inAppPurchase": rel("inAppPurchases", i), "baseTerritory": rel("territories", "USA"), "manualPrices": {"data": [{"type": "inAppPurchasePrices", "id": "${p}"}]}}},
+            "included": [{"type": "inAppPurchasePrices", "id": "${p}", "attributes": {"startDate": None}, "relationships": {
+                "inAppPurchaseV2": rel("inAppPurchases", i), "inAppPurchasePricePoint": rel("inAppPurchasePricePoints", pt["id"])}}]})
+    call("POST", "v1/inAppPurchaseAvailabilities", {"data": {"type": "inAppPurchaseAvailabilities", "attributes": {"availableInNewTerritories": True},
+        "relationships": {"inAppPurchase": rel("inAppPurchases", i), "availableTerritories": {"data": [{"type": "territories", "id": t} for t in places()]}}}})
+    print(PRODUCT, i, call("GET", f"v2/inAppPurchases/{i}")["data"]["attributes"]["state"])
+
+def upload(kind, body, data):
+    made = call("POST", f"v1/{kind}", {"data": {"type": kind, **body}})["data"]
+    for op in made["attributes"]["uploadOperations"]:
+        urllib.request.urlopen(urllib.request.Request(op["url"], data=data[op["offset"]:op["offset"] + op["length"]], method=op["method"],
+                               headers={h["name"]: h["value"] for h in op.get("requestHeaders", [])}), timeout=120).read()
+    patch(kind, made["id"], {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()})
+    return made["id"]
+
+def pictures(folder, loc="en-US"):
+    text = next(l["id"] for l in call("GET", f"v1/appStoreVersions/{version()}/appStoreVersionLocalizations?limit=50")["data"] if l["attributes"]["locale"] == loc)
+    sets = {s["attributes"]["screenshotDisplayType"]: s["id"] for s in call("GET", f"v1/appStoreVersionLocalizations/{text}/appScreenshotSets")["data"]}
+    for kind, slot in (("iphone", "APP_IPHONE_67"), ("ipad", "APP_IPAD_PRO_3GEN_129")):
+        names = sorted(f for f in os.listdir(folder) if f.startswith(kind) and f.endswith(".png"))
+        if not names: continue
+        s = sets.get(slot) or make("appScreenshotSets", {"screenshotDisplayType": slot}, {"appStoreVersionLocalization": rel("appStoreVersionLocalizations", text)})["id"]
+        for old in call("GET", f"v1/appScreenshotSets/{s}/appScreenshots")["data"]: call("DELETE", f"v1/appScreenshots/{old['id']}")
+        ids = []
+        for name in names:
+            data = open(os.path.join(folder, name), "rb").read()
+            ids.append(upload("appScreenshots", {"attributes": {"fileName": name, "fileSize": len(data)}, "relationships": {"appScreenshotSet": rel("appScreenshotSets", s)}}, data))
+            print("picture", name, flush=True)
+        call("PATCH", f"v1/appScreenshotSets/{s}/relationships/appScreenshots", {"data": [{"type": "appScreenshots", "id": i} for i in ids]})
+
+def iap_picture(path):
+    p = purchases()[0]; data = open(path, "rb").read()
+    old = call("GET", f"v2/inAppPurchases/{p['id']}/appStoreReviewScreenshot", ok=(404,)).get("data")
+    if old: call("DELETE", f"v1/inAppPurchaseAppStoreReviewScreenshots/{old['id']}")
+    upload("inAppPurchaseAppStoreReviewScreenshots", {"attributes": {"fileName": os.path.basename(path), "fileSize": len(data)}, "relationships": {"inAppPurchaseV2": rel("inAppPurchases", p["id"])}}, data)
+    print("picture on", p["attributes"]["productId"])
+
+def review():
+    v = version()
+    mac = call("GET", f"v1/apps/{MAC_APP}/appStoreVersions?limit=1")["data"][0]["id"]
+    held = call("GET", f"v1/appStoreVersions/{mac}/appStoreReviewDetail")["data"]["attributes"]
+    a = {**{k: held[k] for k in ("contactFirstName", "contactLastName", "contactEmail")}, "contactPhone": "<secret>founder_phone</secret>", "demoAccountRequired": False,
+         "notes": open(os.path.join(HERE, "review-notes.txt")).read().strip()}
+    cur = call("GET", f"v1/appStoreVersions/{v}/appStoreReviewDetail", ok=(404,)).get("data")
+    patch("appStoreReviewDetails", cur["id"], a) if cur else make("appStoreReviewDetails", a, {"appStoreVersion": rel("appStoreVersions", v)})
+    print("review details set")
+
+def build(number):
+    b = call("GET", f"v1/builds?filter[app]={APP}&filter[version]={number}")["data"]
+    if not b: raise SystemExit(f"build {number} is not in App Store Connect yet")
+    print("build", number, b[0]["attributes"].get("processingState"))
+    call("PATCH", f"v1/appStoreVersions/{version()}/relationships/build", {"data": {"type": "builds", "id": b[0]["id"]}})
+
+def submit():
+    """The version and the purchase in one submission: Apple wants an app's first purchase with a version."""
+    held = call("GET", f"v1/reviewSubmissions?filter[app]={APP}&filter[platform]=IOS")["data"]
+    sub = next((r["id"] for r in held if r["attributes"]["state"] == "READY_FOR_REVIEW"), None) or make("reviewSubmissions", {"platform": "IOS"}, {"app": rel("apps", APP)})["id"]
+    def add(name, id):
+        try: call("POST", "v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {"reviewSubmission": rel("reviewSubmissions", sub), name: rel(name + "s", id)}}}); print("in the submission:", name, flush=True)
+        except RuntimeError as e:
+            if "already" not in str(e).lower(): raise
+            print("already in it:", name, flush=True)
+    add("appStoreVersion", version())
+    for p in purchases():
+        if p["attributes"]["state"] != "APPROVED": add("inAppPurchaseVersion", call("GET", f"v2/inAppPurchases/{p['id']}/versions")["data"][0]["id"])
+    for turn in range(4):
+        try: print("submitted:", patch("reviewSubmissions", sub, {"submitted": True})["data"]["attributes"]["state"]); return
+        except RuntimeError as e:
+            if "try again later" not in str(e) or turn == 3: raise
+            time.sleep(12)  # Apple is still preparing the version
+
+def state():
+    for x in call("GET", f"v1/apps/{APP}/appStoreVersions?include=build")["data"]:
+        print("version", x["attributes"]["versionString"], x["attributes"]["appVersionState"], "build", (x["relationships"].get("build", {}).get("data") or {}).get("id"))
+    for p in purchases(): print("purchase", p["attributes"]["productId"], p["attributes"]["state"])
+    for b in call("GET", f"v1/builds?filter[app]={APP}&limit=5")["data"]: print("build", b["attributes"]["version"], b["attributes"]["processingState"])
+    for r in call("GET", f"v1/reviewSubmissions?filter[app]={APP}&filter[platform]=IOS")["data"]:
+        items = call("GET", f"v1/reviewSubmissions/{r['id']}/items?limit=50")["data"]
+        print("submission", r["id"], r["attributes"]["state"], r["attributes"].get("submittedDate"), [i["attributes"]["state"] for i in items])
+
+if __name__ == "__main__":
+    step, rest = sys.argv[1], sys.argv[2:]
+    {"listing": lambda: together((words, age, free, offered)), "purchase": purchase, "pictures": pictures, "iap-picture": iap_picture, "review": review, "build": build, "submit": submit, "state": state}[step](*rest)

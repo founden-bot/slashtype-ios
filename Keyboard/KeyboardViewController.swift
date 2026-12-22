@@ -33,6 +33,16 @@ final class KeyboardViewController: UIInputViewController {
         letters.globe = wire
         tiles.globe = wire
         letters.onKey = { [unowned self] in press($0, longDelete: letters.deleting.isLong) }
+        letters.onReplace = { [unowned self] typed, other in
+            if query != nil {
+                if query!.hasSuffix(typed) { query!.removeLast(); query! += other }
+            } else if before.hasSuffix(typed) {
+                // Not when the letter just completed a keyword and its snippet stands there.
+                textDocumentProxy.deleteBackward()
+                textDocumentProxy.insertText(other)
+            }
+            refresh()
+        }
         tiles.onKey = { [unowned self] in press($0, longDelete: tiles.deleting.isLong) }
         tiles.onPick = { [unowned self] in insert($0) }
         bar.onPick = { [unowned self] in pick($0) }

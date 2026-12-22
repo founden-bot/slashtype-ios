@@ -58,6 +58,13 @@ final class KeyButton: UIControl {
 
     override var isHighlighted: Bool { didSet { paint() } }
 
+    /// Where the finger is while it holds this key, in the keyboard's own coordinates.
+    var onMove: (CGPoint) -> Void = { _ in }
+    override func continueTracking(_ touch: UITouch, with event: UIEvent?) -> Bool {
+        onMove(touch.location(in: superview))
+        return super.continueTracking(touch, with: event)
+    }
+
     override func layoutSubviews() {
         super.layoutSubviews()
         cap.frame = bounds.inset(by: inset)

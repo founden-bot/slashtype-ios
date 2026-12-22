@@ -1,0 +1,10 @@
+{
+ "en-US": {
+  "name": "Slashtype: Snippet Keyboard",
+  "subtitle": "Text Shortcuts & Quick Paste",
+  "keywords": "expander,template,auto,copy,canned,replies,responses,phrases,saved,autotext,typing,replacement,note",
+  "promotionalText": "Your address, your sign-off, the answer you give ten times a day: one tap on the keyboard types it, in every app.",
+  "description": "Stop typing the same things. Slashtype is a keyboard with your own snippets: tap one and its whole text is there, in Messages, Mail, WhatsApp, Instagram, your browser and every other app.\n\nONE TAP TYPES IT\nYour home address. Your email. Payment details, a booking link, a sign-off, the reply you send ten times a day. Save it once, tap it anywhere, with every line in its place.\n\nOR TYPE ITS KEYWORD\nGive a snippet a keyword such as /addr. Type it on the Slashtype keyboard and it becomes the text. While you type, the snippets that fit appear above the keys.\n\nFIND IT FAST\nSearch by name, keyword or any word of the text, right on the keyboard. The ones you use most recently come first.\n\nMORE THAN PLAIN TEXT\nAdd {date} or {time} and today's date is filled in. Add {cursor} and you go on typing exactly there.\n\nWHAT YOU TYPE STAYS ON YOUR IPHONE\nSlashtype never asks for Full Access. Without it, iOS gives a keyboard no internet, so nothing you type can leave your device. No account is needed, and there are no ads.\n\nFREE, OR UNLIMITED FOR ONE PAYMENT\n10 snippets are free for as long as you like. Want more? Unlock unlimited snippets with one payment. No subscription, and Family Sharing is included.\n\nDO YOU HAVE A MAC?\nSlashtype also types your snippets on the Mac. Connect your library in Settings and the same snippets are on this keyboard. This is optional.\n\nTerms of Use: https://slashtype.co/legal/terms\nPrivacy Policy: https://slashtype.co/legal/privacy",
+  "iap": { "name": "Unlimited snippets", "description": "No limit on snippets, paid once" }
+ }
+}
