@@ -1,3 +1,4 @@
+import StoreKit
 import StoreKitTest
 import XCTest
 @testable import Slashtype
@@ -18,8 +19,15 @@ final class ShopTests: XCTestCase {
         while library.canAdd { library.put(Snippet(keyword: "/t\(library.snippets.count)", text: "x")) }
         XCTAssertEqual(library.snippets.count, SharedLibrary.freeLimit)
         let bought = try await session.buyProduct(identifier: Shop.product)
-        let owned = await shop.readOwned()
-        XCTAssertTrue(owned && library.canAdd, "bought: no limit")
+        var owned = false
+        for _ in 0 ..< 20 where !owned { try await Task.sleep(for: .milliseconds(500)); owned = await shop.readOwned() }
+        var said: [String] = []
+        if !owned {
+            for await r in StoreKit.Transaction.currentEntitlements {
+                if case .unverified(let t, let e) = r { said.append("unverified \(t.productID) \(e)") } else { said.append("verified \(r.unsafePayloadValue.productID)") }
+            }
+        }
+        XCTAssertTrue(owned && library.canAdd, "bought: no limit; Apple lists \(said)")
         XCTAssertEqual(SharedLibrary.load()?.unlimited, true, "the keyboard's file says so too")
         try session.refundTransaction(identifier: UInt(bought.id))
         var after = true

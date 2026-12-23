@@ -19,8 +19,11 @@ final class Shop {
         if updates == nil {
             updates = Task { [weak self] in
                 for await result in StoreKit.Transaction.updates {
-                    if case .verified(let t) = result { await t.finish() }
-                    await self?.readOwned()
+                    guard case .verified(let t) = result else { continue }
+                    await t.finish()
+                    // A purchase that arrives here (one a parent approved, or made on another device) says so itself: Apple's
+                    // list of what is owned can be a moment behind it. A refund is read from that list.
+                    if t.productID == Self.product, t.revocationDate == nil { self?.library.set(unlimited: true) } else { await self?.readOwned() }
                 }
             }
         }

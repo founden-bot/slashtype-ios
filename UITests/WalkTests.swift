@@ -72,27 +72,37 @@ final class WalkTests: XCTestCase {
         keep("04-on")
     }
 
+    /// Taps a row of Settings, scrolling to it: first the list on the left (all there is on an iPhone), then the right one.
+    private func row(_ name: String, tries: Int = 14) -> Bool {
+        let e = settings.staticTexts[name].firstMatch
+        _ = e.waitForExistence(timeout: 5)
+        for i in 0 ..< tries {
+            if e.exists, e.isHittable { e.tap(); return true }
+            let x = i < 8 ? 0.15 : 0.7
+            settings.coordinate(withNormalizedOffset: .init(dx: x, dy: 0.75)).press(forDuration: 0.05, thenDragTo: settings.coordinate(withNormalizedOffset: .init(dx: x, dy: 0.3)))
+        }
+        return false
+    }
+
     private func turnOn() {
         if app.staticTexts["The keyboard is on"].waitForExistence(timeout: 3) { keep("02-already-on"); return }
         tap("open-settings")
         XCTAssertTrue(settings.wait(for: .runningForeground, timeout: 20))
         keep("02-settings", after: 3)
-        let keyboards = settings.staticTexts["Keyboards"].firstMatch
-        if !keyboards.waitForExistence(timeout: 6) {
+        if !settings.staticTexts["Keyboards"].firstMatch.waitForExistence(timeout: 6) {
             // Settings opened on its first page: the way the app gives for that.
-            let apps = settings.staticTexts["Apps"].firstMatch
-            for _ in 0 ..< 8 where !(apps.exists && apps.isHittable) { settings.swipeUp() }
-            apps.tap()
-            let mine = settings.staticTexts["Slashtype"].firstMatch
-            XCTAssertTrue(mine.waitForExistence(timeout: 15), "Settings lists the app")
-            mine.tap()
+            _ = row("Apps") && row("Slashtype")
             keep("02-settings-app", after: 2)
         }
-        if !keyboards.waitForExistence(timeout: 20) { print("SETTINGS", settings.debugDescription.prefix(5000)); XCTFail("Settings has no Keyboards row") }
-        keyboards.tap()
-        let toggle = settings.switches.firstMatch
-        XCTAssertTrue(toggle.waitForExistence(timeout: 15))
-        toggle.switches.firstMatch.exists ? toggle.switches.firstMatch.tap() : toggle.tap()
+        if row("Keyboards") {
+            let toggle = settings.switches.firstMatch
+            XCTAssertTrue(toggle.waitForExistence(timeout: 15))
+            toggle.switches.firstMatch.exists ? toggle.switches.firstMatch.tap() : toggle.tap()
+        } else {
+            print("SETTINGS", settings.debugDescription.prefix(5000))
+            settings.terminate(); settings.launch()
+            XCTAssertTrue(row("General") && row("Keyboard") && row("Keyboards") && (row("Add New Keyboard...", tries: 2) || row("Add New Keyboard…", tries: 2)) && row("Slashtype"), "the keyboard can be added")
+        }
         keep("03-settings-on", after: 2)
         XCTAssertFalse(settings.staticTexts["Allow Full Access"].exists, "it never asks for Full Access")
         app.activate()
