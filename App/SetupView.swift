@@ -44,7 +44,10 @@ struct SetupView: View {
         List {
             Section {
                 step(1, "Open Settings with the button below.")
-                step(2, "Tap Keyboards, then turn on Slashtype.")
+                VStack(alignment: .leading, spacing: 4) {
+                    step(2, "Tap Keyboards, then turn on Slashtype.")
+                    Text("No Keyboards there? Choose Apps, then Slashtype, then Keyboards.").font(.subheadline).foregroundStyle(.secondary).padding(.leading, 32)
+                }
                 step(3, "Come back here.")
                 if on {
                     Label("The keyboard is on", systemImage: "checkmark.circle.fill").foregroundStyle(.green).fontWeight(.semibold)

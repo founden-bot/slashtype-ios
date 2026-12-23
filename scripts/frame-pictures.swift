@@ -1,18 +1,22 @@
 // App Store pictures: each raw simulator capture set on the brand red with a headline above it, at the capture's own
-// size (6.9" iPhone, 13" iPad). Usage: frame-pictures <raw dir> <out dir>   (iphone-store-01.png -> iphone-01.png)
+// size (6.9" iPhone, 13" iPad). Usage: frame-pictures <raw dir> <out dir> [language]   (iphone-store-01.png -> iphone-01.png)
 import CoreGraphics
 import CoreText
 import Foundation
 import ImageIO
 import UniformTypeIdentifiers
 
-let captions = [
-    "store-01": "One tap types\nthe whole text",
-    "store-02": "Or type its /keyword\nin any app",
-    "store-03": "Everything you type\nagain and again",
-    "store-04": "Save it once,\nuse it everywhere",
-    "store-05": "Never asks for\nFull Access",
+let words: [String: [String]] = [
+    "en": ["One tap types\nthe whole text", "Or type its /keyword\nin any app", "Everything you type\nagain and again", "Save it once,\nuse it everywhere", "Never asks for\nFull Access"],
+    "de": ["Ein Tipp schreibt\nden ganzen Text", "Oder tippe das Kürzel\nin jeder App", "Alles, was du immer\nwieder schreibst", "Einmal speichern,\nüberall nutzen", "Fragt nie nach\nvollem Zugriff"],
+    "fr": ["Une touche écrit\ntout le texte", "Ou tapez son mot-clé\ndans vos apps", "Tout ce que vous\nécrivez sans cesse", "Enregistrez une fois,\nutilisez partout", "Ne demande jamais\nl’accès complet"],
+    "es": ["Un toque escribe\ntodo el texto", "O escribe su\npalabra clave", "Todo lo que escribes\nuna y otra vez", "Guárdalo una vez,\núsalo en todas partes", "Nunca pide\nacceso total"],
+    "it": ["Un tocco scrive\ntutto il testo", "O scrivi la sua parola\nchiave in ogni app", "Tutto ciò che scrivi\nogni giorno", "Salvalo una volta,\nusalo ovunque", "Non chiede mai\nl’accesso completo"],
+    "pt-BR": ["Um toque escreve\no texto inteiro", "Ou digite a\npalavra-chave", "Tudo o que você\nescreve sempre", "Salve uma vez,\nuse em todo lugar", "Nunca pede\nacesso total"],
+    "nl": ["Eén tik typt\nde hele tekst", "Of typ het trefwoord\nin elke app", "Alles wat je steeds\nopnieuw typt", "Eén keer bewaren,\noveral gebruiken", "Vraagt nooit om\nvolledige toegang"],
 ]
+let language = CommandLine.arguments.count > 3 ? CommandLine.arguments[3] : "en"
+let captions = Dictionary(uniqueKeysWithValues: words[language]!.enumerated().map { ("store-0\($0.offset + 1)", $0.element) })
 let space = CGColorSpace(name: CGColorSpace.sRGB)!
 let red = CGColor(srgbRed: 0xD4 / 255, green: 0x36 / 255, blue: 0x1C / 255, alpha: 1), white = CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1)
 let raw = URL(fileURLWithPath: CommandLine.arguments[1]), out = URL(fileURLWithPath: CommandLine.arguments[2])

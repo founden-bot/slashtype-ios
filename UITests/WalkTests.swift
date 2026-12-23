@@ -78,6 +78,16 @@ final class WalkTests: XCTestCase {
         XCTAssertTrue(settings.wait(for: .runningForeground, timeout: 20))
         keep("02-settings", after: 3)
         let keyboards = settings.staticTexts["Keyboards"].firstMatch
+        if !keyboards.waitForExistence(timeout: 6) {
+            // Settings opened on its first page: the way the app gives for that.
+            let apps = settings.staticTexts["Apps"].firstMatch
+            for _ in 0 ..< 8 where !(apps.exists && apps.isHittable) { settings.swipeUp() }
+            apps.tap()
+            let mine = settings.staticTexts["Slashtype"].firstMatch
+            XCTAssertTrue(mine.waitForExistence(timeout: 15), "Settings lists the app")
+            mine.tap()
+            keep("02-settings-app", after: 2)
+        }
         if !keyboards.waitForExistence(timeout: 20) { print("SETTINGS", settings.debugDescription.prefix(5000)); XCTFail("Settings has no Keyboards row") }
         keyboards.tap()
         let toggle = settings.switches.firstMatch

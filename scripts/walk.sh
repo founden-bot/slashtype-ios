@@ -1,14 +1,19 @@
 #!/bin/bash
 # Runs the tests on the largest iPhone ("iphone") or iPad ("ipad") simulator, the App Store's picture sizes, and keeps
-# their pictures in build/<kind>. Usage: walk.sh <iphone|ipad> <test>... (UITests/WalkTests.swift; "rules" for the unit tests)
+# their pictures in build/<kind>. Usage: walk.sh <iphone|ipad> <test>... (UITests/WalkTests.swift; "rules" for the typing rules,
+# "shop" for the purchase. "shop" runs alone, on iOS 26.0 to 26.2: Apple's test shop does not work from the command line
+# in later simulators, developer.apple.com/forums/thread/826971)
 set -uo pipefail
 KIND=$1; shift
 mkdir -p "build/$KIND"
-DEVICE=$(xcrun simctl list devices available -j | KIND=$KIND python3 -c '
+xcrun simctl list runtimes | grep iOS || true
+DEVICE=$(xcrun simctl list devices available -j | TESTS="$*" KIND=$KIND python3 -c '
 import json,os,re,sys
 d=json.load(sys.stdin)["devices"]
 want=["Pro Max"] if os.environ["KIND"]=="iphone" else ["iPad Pro 13-inch","iPad Air 13-inch"]
 number=lambda rt: [int(n) for n in re.findall(r"\d+", rt.split("iOS")[-1])]
+if os.environ["TESTS"]=="shop":
+    want=["iPhone"]; d={rt:xs for rt,xs in d.items() if "iOS" in rt and (26,0) <= tuple(number(rt)[:2]) <= (26,2)}
 for w in want:
     c=[(number(rt),x["name"],x["udid"]) for rt,xs in d.items() if "iOS" in rt for x in xs if w in x["name"]]
     if c: print(sorted(c)[-1][2]); print(sorted(c)[-1][:2], file=sys.stderr); break')
@@ -22,13 +27,13 @@ wait $BOOT; date -u +"built and booted %T"
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
 # Every test but the one that turns the keyboard on in Settings finds it on already, and first in line. The app is
 # installed before that, and the simulator started again after it: iOS drops a keyboard it cannot find from the list.
-case "$*" in *testA_*) ;; *)
+case "$*" in *testA_*|shop|rules) ;; *)
   xcrun simctl install "$DEVICE" build/derived/Build/Products/Debug-iphonesimulator/Slashtype.app
   xcrun simctl spawn "$DEVICE" defaults write -g AppleKeyboards -array co.slashtype.ios.keyboard "en_US@sw=QWERTY;hw=Automatic" "emoji@sw=Emoji"
   xcrun simctl shutdown "$DEVICE"; xcrun simctl boot "$DEVICE"; xcrun simctl bootstatus "$DEVICE" -b > /dev/null
   xcrun simctl spawn "$DEVICE" defaults read -g AppleKeyboards; date -u +"restarted %T" ;; esac
 xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
-ONLY=(); for t in "$@"; do [ "$t" = rules ] && ONLY+=("-only-testing:SlashtypeTests") || ONLY+=("-only-testing:SlashtypeUITests/WalkTests/$t"); done
+ONLY=(); for t in "$@"; do case $t in rules) t=SlashtypeTests/RulesTests ;; shop) t=SlashtypeTests/ShopTests ;; *) t=SlashtypeUITests/WalkTests/$t ;; esac; ONLY+=("-only-testing:$t"); done
 xcodebuild test-without-building -project Slashtype.xcodeproj -scheme Slashtype -derivedDataPath build/derived -destination "id=$DEVICE" \
   -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 600 \
   -retry-tests-on-failure -test-iterations 2 "${ONLY[@]}" -resultBundlePath "build/$KIND.xcresult" 2>&1 | tee -a test.log | grep --line-buffered -E "Test Case|error:|BOUGHT|\*\* TEST"

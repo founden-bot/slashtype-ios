@@ -7,3 +7,10 @@ A keyboard with your own snippets: tap one, or type its `/keyword`, and its text
 - `Shared/` holds the rules both follow (when a keyword expands, dates and other placeholders), tested in `Tests/`.
 
 The project file is made from `project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen). Slashtype for Mac is at [founden-bot/slashtype](https://github.com/founden-bot/slashtype).
+
+## Making a version
+
+1. Raise `MARKETING_VERSION` in `project.yml` for a version people will see. The build number is the workflow's run number.
+2. Run the `build` workflow (`.github/workflows/build.yml`). `app` makes `Slashtype.ipa`; `iphone` and `ipad` name the tests to run there (`rules` for the unit tests, the names in `UITests/WalkTests.swift` for the walks). Everything it makes is on the release `build-<run number>`: the app, and the pictures of every screen.
+3. `testStorePictures` makes the App Store pictures; `scripts/frame-pictures.swift <folder of store-*.png> <out folder>` puts the headlines on them.
+4. The app is signed when it is uploaded. `store/asc.py` keeps the store page: `listing`, `purchase`, `pictures <folder>`, `iap-picture <png>`, `review`, `build <number>`, `submit`, `state`. The words are in `store/listing.json`, what App Review is told in `store/review-notes.txt`.
