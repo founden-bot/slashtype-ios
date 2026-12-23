@@ -32,6 +32,9 @@ def call(method, path, body=None, ok=()):
             if e.code in ok: return {"error": e.code, "text": text}
             if e.code >= 500 and turn < 2: time.sleep(3); continue
             raise RuntimeError(f"{method} {path} -> {e.code}: {text}")
+        except TimeoutError:
+            # What only reads or sets can be asked again; a POST may have been carried out.
+            if method == "POST" or turn == 2: raise
 
 def rel(kind, id): return {"data": {"type": kind, "id": id}}
 def patch(kind, id, attributes=None, relationships=None):
