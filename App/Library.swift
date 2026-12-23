@@ -38,9 +38,7 @@ final class Library {
 
     /// A keyword for a snippet that was given none: from its name or its first word, and free.
     func freeKeyword(name: String, text: String, for id: UUID) -> String {
-        let source = (name.isEmpty ? text : name).folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil)
-        let word = source.split { !$0.isLetter && !$0.isNumber }.first.map { String($0.prefix(12)) } ?? "text"
-        let base = "/" + (word.count < 2 ? word + "text" : word)
+        let base = Keywords.from(name.isEmpty ? text : name)
         var keyword = base, n = 2
         while problem(keyword: keyword, for: id) != nil, n < 1000 { keyword = base + String(n); n += 1 }
         return keyword
@@ -62,20 +60,22 @@ final class Library {
 
     /// What a new library holds, ready to use as it is.
     private static var first: [Snippet] {
-        [Snippet(keyword: "/late", name: String(localized: "Running late"), text: String(localized: "Running about 10 minutes late, sorry! See you soon.")),
-         Snippet(keyword: "/thanks", name: String(localized: "Thank you"), text: String(localized: "Thank you so much, I really appreciate it!")),
-         Snippet(keyword: "/today", name: String(localized: "Today's date"), text: "{date}")]
+        [Snippet(keyword: Keywords.own("/late"), name: String(localized: "Running late"), text: String(localized: "Running about 10 minutes late, sorry! See you soon.")),
+         Snippet(keyword: Keywords.own("/thanks"), name: String(localized: "Thank you"), text: String(localized: "Thank you so much, I really appreciate it!")),
+         Snippet(keyword: Keywords.own("/today"), name: String(localized: "Today's date"), text: "{date}")]
     }
 
-    /// The library in the App Store pictures: invented people and places.
+    /// The library in the App Store pictures: invented people and places, other languages' from store/samples.json.
     private static var pictured: [Snippet] {
-        [Snippet(keyword: "/addr", name: String(localized: "Home address"), text: "48 Maple Street, Apt 3\nPortland, OR 97205"),
-         Snippet(keyword: "/late", name: String(localized: "Running late"), text: String(localized: "Running about 10 minutes late, sorry! See you soon.")),
-         Snippet(keyword: "/email", name: String(localized: "My email"), text: "emma.stone.studio@example.com"),
-         Snippet(keyword: "/meet", name: String(localized: "Book a call"), text: String(localized: "Pick any time that suits you here:") + " cal.example.com/emma"),
-         Snippet(keyword: "/pay", name: String(localized: "Payment details"), text: String(localized: "You can pay by transfer to:") + "\nMaple Studio LLC\nDE12 3456 7890 1234 5678 90"),
-         Snippet(keyword: "/thanks", name: String(localized: "Thank you"), text: String(localized: "Thank you so much, I really appreciate it!")),
-         Snippet(keyword: "/sig", name: String(localized: "Sign-off"), text: String(localized: "Kind regards,") + "\nEmma\nMaple Studio"),
-         Snippet(keyword: "/today", name: String(localized: "Today's date"), text: "{date}")]
+        let own = ProcessInfo.processInfo.environment["SAMPLES"].flatMap { try? JSONDecoder().decode([String].self, from: Data($0.utf8)) } ?? []
+        func text(_ n: Int, _ english: String) -> String { own.indices.contains(n) ? own[n] : english }
+        return [Snippet(keyword: Keywords.own("/addr"), name: String(localized: "Home address"), text: text(0, "48 Maple Street, Apt 3\nPortland, OR 97205")),
+         Snippet(keyword: Keywords.own("/late"), name: String(localized: "Running late"), text: String(localized: "Running about 10 minutes late, sorry! See you soon.")),
+         Snippet(keyword: Keywords.own("/email"), name: String(localized: "My email"), text: text(1, "emma.stone.studio@example.com")),
+         Snippet(keyword: Keywords.own("/meet"), name: String(localized: "Book a call"), text: text(2, String(localized: "Pick any time that suits you here:") + " cal.example.com/emma")),
+         Snippet(keyword: Keywords.own("/pay"), name: String(localized: "Payment details"), text: text(3, String(localized: "You can pay by transfer to:") + "\nMaple Studio LLC\nDE12 3456 7890 1234 5678 90")),
+         Snippet(keyword: Keywords.own("/thanks"), name: String(localized: "Thank you"), text: String(localized: "Thank you so much, I really appreciate it!")),
+         Snippet(keyword: Keywords.own("/sig"), name: String(localized: "Sign-off"), text: text(4, String(localized: "Kind regards,") + "\nEmma\nMaple Studio")),
+         Snippet(keyword: Keywords.own("/today"), name: String(localized: "Today's date"), text: "{date}")]
     }
 }

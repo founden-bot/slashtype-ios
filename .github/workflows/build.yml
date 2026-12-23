@@ -5,6 +5,7 @@ on:
       app: { description: "The app file for the App Store", type: boolean, default: true }
       iphone: { description: "What to run on an iPhone (no: nothing)", default: rules testA_TurnTheKeyboardOn testB_TapsAndKeywords testC_TheLimit testD_Settings }
       ipad: { description: "What to run on an iPad (no: nothing)", default: "no" }
+      pictures: { description: "App Store pictures: groups of languages as JSON, each group on its own Mac (the free account runs five at once)", default: "[]" }
       runner: { description: "Mac image (Apple-chip runners were scarce on 22 Dec 2026)", default: macos-26-intel }
 permissions:
   contents: write
@@ -56,3 +57,16 @@ jobs:
           ./scripts/walk.sh ${{ matrix.kind }} $TESTS
       - if: always() && inputs[matrix.kind] != 'no'
         run: shopt -s nullglob; ./scripts/release.sh build/${{ matrix.kind }}/*.png build/${{ matrix.kind }}/*-said.txt
+  pictures:
+    if: inputs.pictures != '[]'
+    strategy:
+      fail-fast: false
+      matrix: { langs: "${{ fromJSON(inputs.pictures) }}" }
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/select-xcode.sh && ./scripts/get-xcodegen.sh
+      - run: |
+          xcodegen generate
+          ./scripts/walk.sh iphone pictures ${{ matrix.langs }}

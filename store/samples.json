@@ -1,0 +1,310 @@
+{
+ "ar": {
+  "address": "/عنوان",
+  "type": "ت",
+  "samples": [
+   "شارع الياسمين، مبنى 12، شقة 3\nحي النخيل\nالرياض 12384",
+   "nour@example.com",
+   "اختر الوقت الذي يناسبك: calendar.example.com/nour",
+   "يمكنك الدفع بتحويل بنكي إلى دراجات المرساة الزرقاء. يُرجى إضافة رقم الطلب.",
+   "مع خالص التحية،\nنور الحسن\nدراجات المرساة الزرقاء"
+  ]
+ },
+ "cs": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "Lodní 12\n602 00 Brno",
+   "anna@example.com",
+   "Vyberte si termín, který se vám hodí: calendar.example.com/anna",
+   "Zaplatit můžete převodem na účet Kola u Přístavu. Uveďte prosím číslo objednávky.",
+   "S pozdravem\nAnna Malá\nKola u Přístavu"
+  ]
+ },
+ "da": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "Havnegade 12\n2. th.\n8000 Aarhus C",
+   "anna@example.com",
+   "Vælg et tidspunkt, der passer dig: kalender.example.com/anna",
+   "Du kan betale med bankoverførsel til Kajens Cykler. Husk at skrive dit ordrenummer.",
+   "Venlig hilsen\nAnna Holm\nKajens Cykler"
+  ]
+ },
+ "de": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "Hafenstraße 12\n3. Stock\n20359 Hamburg",
+   "anna@example.com",
+   "Such dir hier einen Termin aus: calendar.example.com/anna",
+   "Du kannst per Überweisung an Hafenrad zahlen. Bitte gib die Bestellnummer an.",
+   "Viele Grüße\nAnna Müller\nHafenrad"
+  ]
+ },
+ "el": {
+  "address": "/διευ",
+  "type": "αργ",
+  "samples": [
+   "Λιμένος 12\n3ος όροφος\n546 25 Θεσσαλονίκη",
+   "anna@example.com",
+   "Διαλέξτε όποια ώρα σας βολεύει: calendar.example.com/anna",
+   "Μπορείτε να πληρώσετε με τραπεζική κατάθεση στα Ποδήλατα Μαΐστρος. Γράψτε και τον αριθμό της παραγγελίας σας.",
+   "Με εκτίμηση,\nΆννα Λιανού\nΠοδήλατα Μαΐστρος"
+  ]
+ },
+ "es": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "Calle del Puerto 12\n3.º B\n46011 Valencia",
+   "ana@example.com",
+   "Elige la hora que te venga bien: calendar.example.com/ana",
+   "Puedes pagar por transferencia a Bicis del Puerto. Indica tu número de pedido.",
+   "Un saludo,\nAna Molina\nBicis del Puerto"
+  ]
+ },
+ "fi": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "Satamakatu 12 A 3\n33200 Tampere",
+   "anna@example.com",
+   "Valitse sinulle sopiva aika: kalenteri.example.com/anna",
+   "Voit maksaa tilisiirrolla. Saaja on Laiturin Pyörä. Lisää viestiin tilausnumerosi.",
+   "Ystävällisin terveisin\nAnna Laine\nLaiturin Pyörä"
+  ]
+ },
+ "fr": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "12 rue du Port\n3e étage\n44000 Nantes",
+   "anna@example.com",
+   "Choisissez l'heure qui vous convient : calendar.example.com/anna",
+   "Vous pouvez payer par virement à Vélos du Port. Indiquez votre numéro de commande.",
+   "Cordialement,\nAnna Moreau\nVélos du Port"
+  ]
+ },
+ "he": {
+  "address": "/כתובת",
+  "type": "איח",
+  "samples": [
+   "רחוב האורן 12, דירה 3\nחיפה\n3303412",
+   "noa@example.com",
+   "אפשר לבחור כל זמן שנוח לך: calendar.example.com/noa",
+   "אפשר לשלם בהעברה בנקאית לאופני העוגן הכחול. נא לציין את מספר ההזמנה.",
+   "בברכה,\nנועה לביא\nאופני העוגן הכחול"
+  ]
+ },
+ "hu": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "6720 Szeged\nKikötő utca 12., 2. em. 3.",
+   "anna@example.com",
+   "Válasszon egy Önnek megfelelő időpontot: calendar.example.com/anna",
+   "Átutalással is fizethet a Kikötő Kerékpárbolt számlájára. Kérjük, tüntesse fel a rendelési számot.",
+   "Üdvözlettel:\nMolnár Anna\nKikötő Kerékpárbolt"
+  ]
+ },
+ "id": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "Jl. Dermaga No. 12\nRT 03/RW 05\nSemarang 50174",
+   "anna@example.com",
+   "Pilih waktu yang cocok untuk Anda: kalender.example.com/anna",
+   "Pembayaran bisa lewat transfer ke Sepeda Dermaga. Mohon cantumkan nomor pesanan Anda.",
+   "Salam hormat,\nAnna Wijaya\nSepeda Dermaga"
+  ]
+ },
+ "it": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "Via del Porto 12\n3º piano\n16126 Genova",
+   "anna@example.com",
+   "Scegli l'orario che preferisci: calendar.example.com/anna",
+   "Puoi pagare con bonifico a Bici del Porto. Indica il numero d'ordine.",
+   "Cordiali saluti,\nAnna Marino\nBici del Porto"
+  ]
+ },
+ "ja": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "〒604-0000\n京都市中京区海風町12-3\nみなとハイツ302",
+   "misaki@example.com",
+   "ご都合のよい時間をお選びください: calendar.example.com/misaki",
+   "しおかぜ自転車店の口座へのお振り込みでもお支払いいただけます。ご注文番号をお書き添えください。",
+   "よろしくお願いいたします。\n田中 美咲\nしおかぜ自転車店"
+  ]
+ },
+ "ko": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "부산광역시 해운대구 달빛항구로 12\n103동 402호",
+   "jisu@example.com",
+   "편하신 시간을 골라 주세요: calendar.example.com/jisu",
+   "달빛자전거 계좌로 입금하셔도 됩니다. 입금하실 때 주문 번호를 함께 적어 주세요.",
+   "감사합니다.\n김지수 드림\n달빛자전거"
+  ]
+ },
+ "nb": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "Havnegata 12\nLeilighet H0203\n7010 Trondheim",
+   "anna@example.com",
+   "Velg et tidspunkt som passer deg: kalender.example.com/anna",
+   "Du kan betale med bankoverføring til Bryggesykler. Husk å oppgi ordrenummeret.",
+   "Vennlig hilsen\nAnna Berg\nBryggesykler"
+  ]
+ },
+ "nl": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "Havenstraat 12\n3 hoog\n3024 EA Rotterdam",
+   "anna@example.com",
+   "Kies hier een tijd die je past: calendar.example.com/anna",
+   "Je kunt betalen per overschrijving aan Havenfietsen. Zet je bestelnummer erbij.",
+   "Groetjes,\nAnna Mulder\nHavenfietsen"
+  ]
+ },
+ "pl": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "ul. Portowa 12/3\n80-205 Gdańsk",
+   "anna@example.com",
+   "Proszę wybrać dogodny termin: calendar.example.com/anna",
+   "Można zapłacić przelewem na konto Portowe Rowery. W tytule prosimy podać numer zamówienia.",
+   "Pozdrawiam serdecznie\nAnna Malinowska\nPortowe Rowery"
+  ]
+ },
+ "pt-BR": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "Rua do Porto, 12\nApto 31\nSantos, SP",
+   "ana@example.com",
+   "Escolha o melhor horário: calendar.example.com/ana",
+   "Você pode pagar por Pix para Bicicletas do Porto. Informe o número do pedido.",
+   "Atenciosamente,\nAna Moreira\nBicicletas do Porto"
+  ]
+ },
+ "pt-PT": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "Rua da Doca Nova, 12, 3.º Esq.\n4050-123 Porto",
+   "ana@example.com",
+   "Escolha a hora que lhe der mais jeito: calendar.example.com/ana",
+   "Pode pagar por transferência para a Bicicletas do Cais. Indique o número da encomenda.",
+   "Com os melhores cumprimentos,\nAna Moreira\nBicicletas do Cais"
+  ]
+ },
+ "ro": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "Str. Corăbiei nr. 12, ap. 3\n900178 Constanța",
+   "ana@example.com",
+   "Alege ora care ți se potrivește: calendar.example.com/ana",
+   "Poți plăti prin transfer către Biciclete la Port. Te rugăm să adaugi numărul comenzii.",
+   "Cu stimă,\nAna Morar\nBiciclete la Port"
+  ]
+ },
+ "ru": {
+  "address": "/адрес",
+  "type": "опо",
+  "samples": [
+   "ул. Садовая, д. 12, кв. 3\nг. Казань\n420015",
+   "anna@example.com",
+   "Выберите удобное время: calendar.example.com/anna",
+   "Оплатить можно переводом на счёт велолавки «Синий якорь». Укажите, пожалуйста, номер заказа.",
+   "С уважением,\nАнна Миронова\nВелолавка «Синий якорь»"
+  ]
+ },
+ "sv": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "Kajgatan 12\nLgh 1103\n411 06 Göteborg",
+   "anna@example.com",
+   "Välj en tid som passar dig: kalender.example.com/anna",
+   "Du kan betala med banköverföring till Hamncykeln. Ange ditt ordernummer.",
+   "Vänliga hälsningar\nAnna Lind\nHamncykeln"
+  ]
+ },
+ "th": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "12/3 ซอยดอกแก้ว 5\nตำบลช้างคลาน อำเภอเมือง\nเชียงใหม่ 50100",
+   "ploy@example.com",
+   "เลือกเวลาที่สะดวกได้เลย: calendar.example.com/ploy",
+   "ชำระเงินด้วยการโอนเข้าบัญชีร้านจักรยานดอกแก้วได้ กรุณาแจ้งหมายเลขคำสั่งซื้อด้วย",
+   "ขอแสดงความนับถือ\nพลอย ใจดี\nร้านจักรยานดอกแก้ว"
+  ]
+ },
+ "tr": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "Çınar Mahallesi, Portakal Sokak\nNo: 12 Daire: 3\n35340 Balçova / İzmir",
+   "deniz@example.com",
+   "Size uyan bir saat seçin: calendar.example.com/deniz",
+   "Ödemeyi Mavi Çıpa Bisiklet hesabına havale ile yapabilirsiniz. Lütfen sipariş numaranızı ekleyin.",
+   "Saygılarımla,\nDeniz Aydın\nMavi Çıpa Bisiklet"
+  ]
+ },
+ "uk": {
+  "address": "/адреса",
+  "type": "зап",
+  "samples": [
+   "вул. Садова, 12, кв. 3\nм. Львів\n79015",
+   "olena@example.com",
+   "Виберіть зручний час: calendar.example.com/olena",
+   "Оплатити можна переказом на рахунок веломайстерні «Синій якір». Вкажіть, будь ласка, номер замовлення.",
+   "З повагою\nОлена Марчук\nВеломайстерня «Синій якір»"
+  ]
+ },
+ "vi": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "12 đường Hải Đăng\nPhường Hồng Bàng\nHải Phòng",
+   "linh@example.com",
+   "Bạn chọn giờ nào tiện nhé: calendar.example.com/linh",
+   "Bạn có thể chuyển khoản cho Xe đạp Hải Đăng. Vui lòng ghi kèm mã đơn hàng.",
+   "Trân trọng,\nNguyễn Thùy Linh\nXe đạp Hải Đăng"
+  ]
+ },
+ "zh-Hans": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "浙江省杭州市西湖区海棠路12号\n3幢402室",
+   "linyue@example.com",
+   "选个您方便的时间吧：calendar.example.com/linyue",
+   "您可以转账给海棠自行车行，转账时请备注订单号。",
+   "祝好！\n林悦\n海棠自行车行"
+  ]
+ },
+ "zh-Hant": {
+  "address": "/addr",
+  "type": "lat",
+  "samples": [
+   "800 高雄市新興區海棠路12號\n3樓之2",
+   "yutong@example.com",
+   "挑個方便的時間吧：calendar.example.com/yutong",
+   "您可以匯款給海棠單車行，匯款時請附上訂單編號。",
+   "敬祝 順心\n林語彤\n海棠單車行"
+  ]
+ }
+}

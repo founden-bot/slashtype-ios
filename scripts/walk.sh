@@ -26,6 +26,7 @@ xcodebuild build-for-testing -project Slashtype.xcodeproj -scheme Slashtype -der
 wait $BOOT; date -u +"built and booted %T"
 # The on-screen keyboard, not the Mac's.
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
+[ "$1" = pictures ] && { shift; ./scripts/pictures.sh "$KIND" "$DEVICE" "$@"; exit; }
 [ "$*" = probe ] && { ./scripts/probe.sh "$DEVICE"; exit; }
 # Every test but the one that turns the keyboard on in Settings finds it on already, and first in line. The app is
 # installed before that, and the simulator started again after it: iOS drops a keyboard it cannot find from the list.

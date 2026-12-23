@@ -53,7 +53,7 @@ final class SnippetsView: UIView, UICollectionViewDataSource, UICollectionViewDe
             let b = KeyButton(key)
             b.fill = key == .space ? Look.key : Look.special
             switch key {
-            case .letters: b.show(text: "ABC", size: 16); b.accessibilityLabel = String(localized: "letters"); b.accessibilityIdentifier = "key-abc"
+            case .letters: b.show(text: Alphabet.mine[0].sign, size: 16); b.accessibilityLabel = String(localized: "letters"); b.accessibilityIdentifier = "key-abc"
             case .globe: b.show(symbol: "globe"); b.accessibilityLabel = String(localized: "Next keyboard"); b.accessibilityIdentifier = "key-globe"; globe(b)
             case .space: b.show(text: String(localized: "space"), size: 16); b.accessibilityIdentifier = "key-space"
             case .delete: b.show(symbol: "delete.left"); b.accessibilityLabel = String(localized: "delete"); b.accessibilityIdentifier = "key-delete"

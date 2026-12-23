@@ -2,7 +2,7 @@ import UIKit
 
 enum Key: Equatable {
     case character(String)
-    case shift, delete, symbols, moreSymbols, letters, snippets, globe, space, enter
+    case shift, delete, symbols, moreSymbols, letters, alphabet, snippets, globe, space, enter
 }
 
 /// One key. Its touch area is its whole frame, up to its neighbours; its cap is drawn inside that.

@@ -1,0 +1,79 @@
+{
+ "en": [
+  "One tap types\nthe whole text",
+  "Or type its /keyword\nin any app",
+  "Everything you type\nagain and again",
+  "Save it once,\nuse it everywhere",
+  "Never asks for\nFull Access"
+ ],
+ "de": [
+  "Ein Tipp schreibt\nden ganzen Text",
+  "Oder tippe das Kürzel\nin jeder App",
+  "Alles, was du immer\nwieder schreibst",
+  "Einmal speichern,\nüberall nutzen",
+  "Fragt nie nach\nvollem Zugriff"
+ ],
+ "fr": [
+  "Une touche écrit\ntout le texte",
+  "Ou tapez son mot-clé\ndans vos apps",
+  "Tout ce que vous\nécrivez sans cesse",
+  "Enregistrez une fois,\nutilisez partout",
+  "Ne demande jamais\nl’accès complet"
+ ],
+ "es": [
+  "Un toque escribe\ntodo el texto",
+  "O escribe su\npalabra clave",
+  "Todo lo que escribes\nuna y otra vez",
+  "Guárdalo una vez,\núsalo en todas partes",
+  "Nunca pide\nacceso total"
+ ],
+ "it": [
+  "Un tocco scrive\ntutto il testo",
+  "O scrivi la sua parola\nchiave in ogni app",
+  "Tutto ciò che scrivi\nogni giorno",
+  "Salvalo una volta,\nusalo ovunque",
+  "Non chiede mai\nl’accesso completo"
+ ],
+ "pt-BR": [
+  "Um toque escreve\no texto inteiro",
+  "Ou digite a\npalavra-chave",
+  "Tudo o que você\nescreve sempre",
+  "Salve uma vez,\nuse em todo lugar",
+  "Nunca pede\nacesso total"
+ ],
+ "nl": [
+  "Eén tik typt\nde hele tekst",
+  "Of typ het trefwoord\nin elke app",
+  "Alles wat je steeds\nopnieuw typt",
+  "Eén keer bewaren,\noveral gebruiken",
+  "Vraagt nooit om\nvolledige toegang"
+ ],
+ "ja": [
+  "ワンタップで\n全文を入力",
+  "/キーワードを打てば\nどのアプリでも全文に",
+  "何度も打つ文章は\nぜんぶここに",
+  "一度保存すれば\nどこでも使える",
+  "フルアクセスは\n求めません"
+ ],
+ "ko": [
+  "탭 한 번이면\n글 전체가 입력돼요",
+  "/단축어만 쳐도\n어떤 앱에서든 완성",
+  "자꾸 치게 되는 글은\n모두 여기에",
+  "한 번 저장하면\n어디서나 바로",
+  "전체 접근 허용은\n요청하지 않아요"
+ ],
+ "zh-Hans": [
+  "点一下\n整段文字就出来",
+  "也可以输入 /缩写\n所有 App 都能用",
+  "凡是反复输入的\n都存在这里",
+  "保存一次\n到处都能用",
+  "绝不会要求\n“允许完全访问”"
+ ],
+ "zh-Hant": [
+  "點一下\n整段文字就打好",
+  "也可以打 /縮寫\n每個 App 都能用",
+  "常常重複打的字\n都存在這裡",
+  "存一次\n到處都能用",
+  "絕不會要求\n「允許完整取用」"
+ ]
+}

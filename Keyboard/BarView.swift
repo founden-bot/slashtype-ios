@@ -20,6 +20,8 @@ final class BarView: UIView {
     private let row = UIStackView()
     private var shown: [Snippet] = []
     private var content = Content.browse
+    /// New chips: their first one comes into view.
+    private var starts = false
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -72,7 +74,7 @@ final class BarView: UIView {
             shown = offers
             row.arrangedSubviews.forEach { $0.removeFromSuperview() }
             for s in offers { row.addArrangedSubview(chip(s)) }
-            chips.contentOffset = .zero
+            starts = true
         }
         setNeedsLayout()
     }
@@ -106,8 +108,13 @@ final class BarView: UIView {
             close.frame = CGRect(x: 4, y: y, width: 44, height: h)
             chips.frame = CGRect(x: close.frame.maxX, y: 0, width: w - close.frame.maxX, height: bounds.height)
         }
+        // Arabic and Hebrew: the strip runs from the right.
+        let mirrored = effectiveUserInterfaceLayoutDirection == .rightToLeft
+        if mirrored { for part in [field, close, chips] { part.frame.origin.x = w - part.frame.maxX } }
         let size = row.systemLayoutSizeFitting(UIView.layoutFittingCompressedSize)
-        row.frame = CGRect(x: 0, y: (bounds.height - size.height) / 2, width: size.width, height: size.height)
-        chips.contentSize = CGSize(width: size.width + 8, height: bounds.height)
+        let all = mirrored ? max(size.width + 8, chips.bounds.width) : size.width + 8
+        row.frame = CGRect(x: mirrored ? all - size.width : 0, y: (bounds.height - size.height) / 2, width: size.width, height: size.height)
+        chips.contentSize = CGSize(width: all, height: bounds.height)
+        if starts { starts = false; chips.contentOffset.x = mirrored ? all - chips.bounds.width : 0 }
     }
 }

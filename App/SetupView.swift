@@ -109,7 +109,7 @@ struct PracticeView: View {
                     guard !text.isEmpty else { return }
                     bubbles.append(Bubble(mine: true, text: text)); draft = ""
                 }
-                .labelStyle(.iconOnly).font(.system(size: 32)).disabled(draft.isEmpty)
+                .labelStyle(.iconOnly).font(.system(size: 32)).disabled(draft.isEmpty).accessibilityIdentifier("send")
             }
             .padding(.horizontal, 12).padding(.vertical, 8).background(.bar)
         }

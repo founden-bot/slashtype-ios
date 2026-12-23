@@ -23,24 +23,12 @@ final class LettersView: UIView {
     private var holding: Timer?
     let deleting = Repeater()
 
-    private static let arrangement: [String] = {
-        let language = Locale.preferredLanguages.first?.prefix(2) ?? "en"
-        switch language {
-        case "de": return ["qwertzuiopü", "asdfghjklöä", "yxcvbnm"]
-        case "cs", "hu", "sk", "sl", "hr": return ["qwertzuiop", "asdfghjkl", "yxcvbnm"]
-        case "es": return ["qwertyuiop", "asdfghjklñ", "zxcvbnm"]
-        case "sv", "fi": return ["qwertyuiopå", "asdfghjklöä", "zxcvbnm"]
-        case "da": return ["qwertyuiopå", "asdfghjklæø", "zxcvbnm"]
-        case "nb", "nn", "no": return ["qwertyuiopå", "asdfghjkløæ", "zxcvbnm"]
-        case "fr": return ["azertyuiop", "qsdfghjklm", "wxcvbn"]
-        default: return ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
-        }
-    }()
-    /// The letters under a letter that is held down.
-    private static let others: [String: String] = [
-        "a": "àáâäãåæą", "c": "çćč", "d": "ďđ", "e": "éèêëęě", "g": "ğ", "i": "íìîïı", "l": "łľ", "n": "ñńň", "o": "óòôöõøœő",
-        "r": "ř", "s": "ßśšş", "t": "ťþ", "u": "úùûüůű", "y": "ýÿ", "z": "žźż", "?": "¿", "!": "¡", "'": "’‘“”„«»", "-": "–•", "$": "€£¥",
-    ]
+    /// The person's own letters, and the Latin ones where those are others.
+    private let alphabets = Alphabet.mine
+    private(set) var alphabet = Alphabet.mine[0]
+    /// An address or a link is written in Latin letters.
+    var wantsLatin = false { didSet { use(alphabets.first { !wantsLatin || $0.isLatin } ?? alphabets[0]) } }
+    var onAlphabet: (Alphabet) -> Void = { _ in }
     private static let symbolRows = ["1234567890", "-/:;()$&@\"", ".,?!'"]
     private static let moreRows = ["[]{}#%^*+=", "_\\|~<>€£¥•", ".,?!'"]
 
@@ -63,15 +51,25 @@ final class LettersView: UIView {
         build()
     }
 
+    func nextAlphabet() { use(alphabets.first { $0 != alphabet } ?? alphabet) }
+
+    private func use(_ other: Alphabet) {
+        guard other != alphabet else { return }
+        alphabet = other
+        build()
+        onAlphabet(other)
+    }
+
     private func build() {
         deleting.stop()
         rows.flatMap { $0 }.forEach { $0.removeFromSuperview() }
-        let source = page == .letters ? Self.arrangement : page == .symbols ? Self.symbolRows : Self.moreRows
+        let source = page == .letters ? alphabet.rows : page == .symbols ? Self.symbolRows : Self.moreRows
         var made = source.map { $0.map { button(.character(String($0))) } }
-        made[2].insert(button(page == .letters ? .shift : page == .symbols ? .moreSymbols : .symbols), at: 0)
+        if page != .letters || alphabet.capitals { made[2].insert(button(page == .letters ? .shift : page == .symbols ? .moreSymbols : .symbols), at: 0) }
         made[2].append(button(.delete))
         var bottom = [button(page == .letters ? .symbols : .letters)]
         if showsGlobe { let g = button(.globe); globe(g); bottom.append(g) }
+        if page == .letters, alphabets.count > 1 { bottom.append(button(.alphabet)) }
         bottom += [button(.character("/")), button(.space), button(.enter)]
         made.append(bottom)
         rows = made
@@ -93,7 +91,10 @@ final class LettersView: UIView {
         case .delete: b.fill = Look.special; b.show(symbol: "delete.left"); b.accessibilityLabel = String(localized: "delete"); b.accessibilityIdentifier = "key-delete"
         case .symbols: b.fill = Look.special; b.show(text: "123", size: 16); b.accessibilityLabel = String(localized: "numbers"); b.accessibilityIdentifier = "key-123"
         case .moreSymbols: b.fill = Look.special; b.show(text: "#+=", size: 16); b.accessibilityLabel = String(localized: "more symbols"); b.accessibilityIdentifier = "key-more"
-        case .letters: b.fill = Look.special; b.show(text: "ABC", size: 16); b.accessibilityLabel = String(localized: "letters"); b.accessibilityIdentifier = "key-abc"
+        case .letters: b.fill = Look.special; b.show(text: alphabet.sign, size: 16); b.accessibilityLabel = String(localized: "letters"); b.accessibilityIdentifier = "key-abc"
+        case .alphabet:
+            let sign = alphabets.first { $0 != alphabet }?.sign ?? ""
+            b.fill = Look.special; b.show(text: sign, size: 15); b.accessibilityLabel = sign; b.accessibilityIdentifier = "key-alphabet"
         case .snippets: break
         case .globe: b.fill = Look.special; b.show(symbol: "globe"); b.accessibilityLabel = String(localized: "Next keyboard"); b.accessibilityIdentifier = "key-globe"
         case .space: b.show(text: String(localized: "space"), size: 16); b.accessibilityLabel = String(localized: "space"); b.accessibilityIdentifier = "key-space"
@@ -110,7 +111,7 @@ final class LettersView: UIView {
 
     private func showCase() {
         for case let b in rows.flatMap({ $0 }) {
-            if case .character(let c) = b.key, page == .letters, c != "/" { b.show(text: shift == .off ? c : c.uppercased(), size: shift == .off ? 25 : 23) }
+            if case .character(let c) = b.key, page == .letters, c != "/" { b.show(text: output(c), size: shift == .off || !alphabet.capitals ? 25 : 23) }
             if b.key == .shift {
                 b.show(symbol: shift == .locked ? "capslock.fill" : shift == .once ? "shift.fill" : "shift")
                 b.fill = shift == .off ? Look.special : Look.key
@@ -129,7 +130,7 @@ final class LettersView: UIView {
     }
 
     /// What a character key types now.
-    func output(_ c: String) -> String { page == .letters && shift != .off ? c.uppercased() : c }
+    func output(_ c: String) -> String { page == .letters && shift != .off ? alphabet.upper(c) : c }
 
     @objc private func down(_ b: KeyButton) {
         UIDevice.current.playInputClick()
@@ -137,11 +138,12 @@ final class LettersView: UIView {
         if case .character(let c) = b.key {
             let typed = output(c)
             raise(b, typed)
-            if let more = Self.others[c] {
+            let more = alphabet.under(c)
+            if !more.isEmpty {
                 holding = Timer.scheduledTimer(withTimeInterval: 0.45, repeats: false) { [weak self, weak b] _ in
                     guard let self, let b else { return }
                     balloon.isHidden = true
-                    choice.open(over: b.capFrame, in: bounds, letters: [typed] + more.map { typed == c ? String($0) : String($0).uppercased() })
+                    choice.open(over: b.capFrame, in: bounds, letters: [typed] + more.map { typed == c ? String($0) : self.alphabet.upper(String($0)) })
                 }
             }
         }
@@ -193,11 +195,13 @@ final class LettersView: UIView {
                 let start = left + (width - unit * CGFloat(row.count)) / 2
                 for (n, b) in row.enumerated() { place(b, start + CGFloat(n) * unit, unit) }
             } else if i == 2 {
-                let edge = unit * 1.4, inner = row.dropFirst().dropLast()
-                let w = page == .letters ? min(unit, (width - edge * 2) / CGFloat(inner.count)) : (width - edge * 2) / CGFloat(inner.count)
-                place(row[0], left, edge)
+                // Letters without capitals have no Shift on the left.
+                let edge = unit * 1.4, shifts = page != .letters || alphabet.capitals, before = shifts ? edge : 0
+                let inner = row.dropFirst(shifts ? 1 : 0).dropLast(), room = width - edge - before
+                let w = page == .letters ? min(unit, room / CGFloat(inner.count)) : room / CGFloat(inner.count)
+                if shifts { place(row[0], left, edge) }
                 place(row[row.count - 1], left + width - edge, edge)
-                let start = left + (width - w * CGFloat(inner.count)) / 2
+                let start = left + before + (room - w * CGFloat(inner.count)) / 2
                 for (n, b) in inner.enumerated() { place(b, start + CGFloat(n) * w, w) }
             } else {
                 let enter = unit * 2.4, small = unit * 1.25

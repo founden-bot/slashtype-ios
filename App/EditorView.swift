@@ -64,13 +64,13 @@ struct EditorView: View {
 
     private struct Idea: Identifiable { let id: String; let symbol: String; let name: String; let text: String }
     private var ideaList: [Idea] {
-        [Idea(id: "/addr", symbol: "house", name: String(localized: "Home address"), text: ""),
-         Idea(id: "/email", symbol: "envelope", name: String(localized: "My email"), text: ""),
-         Idea(id: "/phone", symbol: "phone", name: String(localized: "Phone number"), text: ""),
-         Idea(id: "/pay", symbol: "creditcard", name: String(localized: "Payment details"), text: String(localized: "You can pay by transfer to:") + "\n"),
-         Idea(id: "/meet", symbol: "calendar", name: String(localized: "Book a call"), text: String(localized: "Pick any time that suits you here:") + " "),
-         Idea(id: "/sig", symbol: "signature", name: String(localized: "Sign-off"), text: String(localized: "Kind regards,") + "\n"),
-         Idea(id: "/reply", symbol: "arrowshape.turn.up.left", name: String(localized: "Quick reply"), text: String(localized: "Thanks for your message! I will get back to you today."))]
+        [Idea(id: Keywords.own("/addr"), symbol: "house", name: String(localized: "Home address"), text: ""),
+         Idea(id: Keywords.own("/email"), symbol: "envelope", name: String(localized: "My email"), text: ""),
+         Idea(id: Keywords.own("/phone"), symbol: "phone", name: String(localized: "Phone number"), text: ""),
+         Idea(id: Keywords.own("/pay"), symbol: "creditcard", name: String(localized: "Payment details"), text: String(localized: "You can pay by transfer to:") + "\n"),
+         Idea(id: Keywords.own("/meet"), symbol: "calendar", name: String(localized: "Book a call"), text: String(localized: "Pick any time that suits you here:") + " "),
+         Idea(id: Keywords.own("/sig"), symbol: "signature", name: String(localized: "Sign-off"), text: String(localized: "Kind regards,") + "\n"),
+         Idea(id: Keywords.own("/reply"), symbol: "arrowshape.turn.up.left", name: String(localized: "Quick reply"), text: String(localized: "Thanks for your message! I will get back to you today."))]
     }
 
     private var ideas: some View {

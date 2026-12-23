@@ -10,8 +10,16 @@ final class WalkTests: XCTestCase {
 
     override func setUp() { continueAfterFailure = false }
 
+    /// The pictures in another language (scripts/pictures.sh): its own invented address, email and the rest.
+    private struct Words: Decodable { let address: String, type: String, samples: [String] }
+    private lazy var words: Words = {
+        let all = Bundle(for: Self.self).url(forResource: "samples", withExtension: "json").flatMap { try? JSONDecoder().decode([String: Words].self, from: Data(contentsOf: $0)) }
+        return all?[ProcessInfo.processInfo.environment["PICTURES"] ?? "en"] ?? Words(address: "/addr", type: "lat", samples: [])
+    }()
+
     private func start(_ arguments: [String] = [], samples: Bool = true) {
         app = XCUIApplication()
+        if !words.samples.isEmpty { app.launchEnvironment["SAMPLES"] = String(decoding: try! JSONEncoder().encode(words.samples), as: UTF8.self) }
         app.launchArguments = (samples ? ["-samples", "YES"] : []) + arguments
         app.launch()
     }
@@ -175,13 +183,13 @@ final class WalkTests: XCTestCase {
     func testStorePictures() {
         practise()
         print("SIZE tiles", any("bar-search").frame, any("key-abc").frame)
-        tap("tile-/addr")
-        expect("48 Maple Street, Apt 3\nPortland, OR 97205", "a tap types the whole snippet")
-        app.buttons["Send"].firstMatch.tap()
+        tap("tile-" + words.address)
+        expect(words.samples.first ?? "48 Maple Street, Apt 3\nPortland, OR 97205", "a tap types the whole snippet")
+        tap("send")
         keep("store-01", after: 2)
         tap("key-abc")
-        for k in ["key-slash", "key-l", "key-a", "key-t"] { tap(k) }
-        print("SIZE letters", any("key-q").frame, any("key-space").frame)
+        for k in ["slash"] + words.type.map(String.init) { tap("key-" + k) }
+        print("SIZE letters", any("key-slash").frame, any("key-space").frame)
         keep("store-02", after: 2)
         start()
         XCTAssertTrue(any("new").waitForExistence(timeout: 15))

@@ -42,6 +42,9 @@ final class KeyboardViewController: UIInputViewController {
             }
             refresh()
         }
+        // The language of the letters on the keys: iOS starts an empty field at the right for Arabic and Hebrew.
+        letters.onAlphabet = { [unowned self] in primaryLanguage = $0.language }
+        primaryLanguage = letters.alphabet.language
         tiles.onKey = { [unowned self] in press($0, longDelete: tiles.deleting.isLong) }
         tiles.onPick = { [unowned self] in mode == .letters ? pick($0) : insert($0) }
         bar.onPick = { [unowned self] in pick($0) }
@@ -86,6 +89,7 @@ final class KeyboardViewController: UIInputViewController {
         letters.showsGlobe = needsInputModeSwitchKey
         tiles.showsGlobe = needsInputModeSwitchKey
         query = nil
+        letters.wantsLatin = [.emailAddress, .URL, .asciiCapable].contains(textDocumentProxy.keyboardType ?? .default)
         show(.snippets)
     }
 
@@ -184,6 +188,7 @@ final class KeyboardViewController: UIInputViewController {
         case .symbols: letters.show(.symbols); return
         case .moreSymbols: letters.show(.more); return
         case .letters: mode == .letters ? letters.show(.letters) : show(.letters); return
+        case .alphabet: letters.nextAlphabet(); return
         case .snippets: show(.snippets); return
         case .globe: return
         }

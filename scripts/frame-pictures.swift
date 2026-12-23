@@ -6,15 +6,8 @@ import Foundation
 import ImageIO
 import UniformTypeIdentifiers
 
-let words: [String: [String]] = [
-    "en": ["One tap types\nthe whole text", "Or type its /keyword\nin any app", "Everything you type\nagain and again", "Save it once,\nuse it everywhere", "Never asks for\nFull Access"],
-    "de": ["Ein Tipp schreibt\nden ganzen Text", "Oder tippe das Kürzel\nin jeder App", "Alles, was du immer\nwieder schreibst", "Einmal speichern,\nüberall nutzen", "Fragt nie nach\nvollem Zugriff"],
-    "fr": ["Une touche écrit\ntout le texte", "Ou tapez son mot-clé\ndans vos apps", "Tout ce que vous\nécrivez sans cesse", "Enregistrez une fois,\nutilisez partout", "Ne demande jamais\nl’accès complet"],
-    "es": ["Un toque escribe\ntodo el texto", "O escribe su\npalabra clave", "Todo lo que escribes\nuna y otra vez", "Guárdalo una vez,\núsalo en todas partes", "Nunca pide\nacceso total"],
-    "it": ["Un tocco scrive\ntutto il testo", "O scrivi la sua parola\nchiave in ogni app", "Tutto ciò che scrivi\nogni giorno", "Salvalo una volta,\nusalo ovunque", "Non chiede mai\nl’accesso completo"],
-    "pt-BR": ["Um toque escreve\no texto inteiro", "Ou digite a\npalavra-chave", "Tudo o que você\nescreve sempre", "Salve uma vez,\nuse em todo lugar", "Nunca pede\nacesso total"],
-    "nl": ["Eén tik typt\nde hele tekst", "Of typ het trefwoord\nin elke app", "Alles wat je steeds\nopnieuw typt", "Eén keer bewaren,\noveral gebruiken", "Vraagt nooit om\nvolledige toegang"],
-]
+/// The headlines, two lines each, in every language: store/headlines.json, read from the repository's own folder.
+let words = try JSONDecoder().decode([String: [String]].self, from: Data(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../store/headlines.json")))
 let language = CommandLine.arguments.count > 3 ? CommandLine.arguments[3] : "en"
 let captions = Dictionary(uniqueKeysWithValues: words[language]!.enumerated().map { ("store-0\($0.offset + 1)", $0.element) })
 let space = CGColorSpace(name: CGColorSpace.sRGB)!

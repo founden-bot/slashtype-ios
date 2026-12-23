@@ -53,6 +53,33 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(Placeholders.fill("{first name}", clipboard: nil).text, "{first name}")
     }
 
+    /// Every keyword Slashtype suggests can be typed on the letters it shows that person first.
+    func testSuggestedKeywordsCanBeTyped() {
+        for language in ["en", "de", "tr", "ja", "th", "ru", "uk", "el", "he", "ar"] {
+            let letters = Alphabet.of(first: language, shown: language)
+            for keyword in ["/addr", "/late", "/thanks", "/today", "/email", "/phone", "/pay", "/meet", "/sig", "/reply"] {
+                XCTAssertTrue(letters[0].types(Keywords.own(keyword, in: language)), "\(language) \(keyword)")
+            }
+        }
+        XCTAssertEqual(Alphabet.of(first: "ru-RU", shown: "ru").map(\.sign), ["АБВ", "ABC"])
+        XCTAssertEqual(Alphabet.of(first: "bg-BG", shown: "ru").map(\.sign), ["АБВ", "ABC"])
+        XCTAssertEqual(Alphabet.of(first: "ja-JP", shown: "ja").map(\.sign), ["ABC"])
+        XCTAssertEqual(Alphabet.of("tr").upper("i"), "İ")
+    }
+
+    func testAKeywordMadeFromAName() {
+        func made(_ language: String, _ name: String) -> String { Keywords.from(name, alphabets: Alphabet.of(first: language, shown: language)) }
+        XCTAssertEqual(made("en", "Gate code 4821"), "/gate")
+        XCTAssertEqual(made("en", "Émile Zola"), "/emile")
+        XCTAssertEqual(made("pl", "Łódź"), "/lodz")
+        XCTAssertEqual(made("vi", "Địa chỉ nhà"), "/dia")
+        XCTAssertEqual(made("ru", "Домашний адрес"), "/домашний")
+        XCTAssertEqual(made("el", "Διεύθυνση σπιτιού"), "/διευθυνση")
+        XCTAssertEqual(made("ja", "自宅の住所"), "/jitaku")
+        XCTAssertEqual(made("ko", "집 주소"), "/jib")
+        XCTAssertEqual(made("en", "😀"), "/text")
+    }
+
     func testTheSharedFile() throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         XCTAssertNil(SharedLibrary.load(from: url))
