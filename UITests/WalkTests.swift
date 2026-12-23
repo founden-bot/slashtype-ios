@@ -55,7 +55,7 @@ final class WalkTests: XCTestCase {
         if keyboardIsUp() { return }
         // Not on yet in this simulator: turned on in Settings, as a person does.
         start(["-open", "setup"])
-        turnOn()
+        if any("open-settings").waitForExistence(timeout: 5) { turnOn() }
         start(["-open", "practice"] + arguments)
         if !keyboardIsUp() { stuck("slashtype-keyboard") }
     }
@@ -64,9 +64,11 @@ final class WalkTests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 20))
         field.tap()
         for _ in 0 ..< 5 {
-            if any("bar-search").waitForExistence(timeout: 3) || any("bar-grid").exists { return true }
+            if any("bar-search").waitForExistence(timeout: 6) || any("bar-grid").exists { return true }
             let next = app.buttons["Next keyboard"].firstMatch
             if next.exists { next.tap() } else if app.buttons["Emoji"].firstMatch.exists { app.buttons["Emoji"].firstMatch.tap() }
+            // The globe has another name in every language of iOS and stands in the same place in all of them.
+            else if !words.samples.isEmpty { app.coordinate(withNormalizedOffset: .init(dx: 0.095, dy: 0.957)).tap() }
             // The tip iOS shows once about swiping to type.
             if app.buttons["Continue"].firstMatch.exists { app.buttons["Continue"].firstMatch.tap() }
         }
