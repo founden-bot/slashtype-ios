@@ -131,9 +131,9 @@ final class KeyboardViewController: UIInputViewController {
         letters.returnTitle = query == nil ? returnTitle : String(localized: "insert")
         if letters.shift != .locked, !shiftChosen { letters.shift = query == nil && startsSentence ? .once : .off }
         bar.wide = roomy
-        var above = snippets
+        var above = mode == .letters ? byUse : snippets
         if let query {
-            let found = query.isEmpty ? snippets : snippets.filter { $0.matches(query) }
+            let found = query.isEmpty ? byUse : snippets.filter { $0.matches(query) }
             above = found
             bar.show(.search(query), offers: roomy ? [] : query.isEmpty ? recent : Array(found.prefix(12)))
         } else if mode == .letters {
@@ -253,11 +253,13 @@ final class KeyboardViewController: UIInputViewController {
         remember(s)
     }
 
-    /// The last ones used, kept in the keyboard's own settings on this device.
-    private var recent: [Snippet] {
+    private var recent: [Snippet] { Array(byUse.prefix(8)) }
+
+    /// The last ones used first, kept in the keyboard's own settings on this device.
+    private var byUse: [Snippet] {
         let used = UserDefaults.standard.stringArray(forKey: "recent") ?? []
         let known = used.compactMap { k in snippets.first { $0.keyword == k } }
-        return Array((known + snippets.filter { !used.contains($0.keyword) }).prefix(8))
+        return known + snippets.filter { !used.contains($0.keyword) }
     }
 
     private func remember(_ s: Snippet) {
