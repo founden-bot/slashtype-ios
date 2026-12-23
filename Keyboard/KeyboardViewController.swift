@@ -21,8 +21,18 @@ final class KeyboardViewController: UIInputViewController {
     /// The person pressed Shift themselves: it stays as they left it until the next letter.
     private var shiftChosen = false
 
+    #if DEBUG
+    /// Which way of asking for its height is on trial (written by the app, -height n).
+    private let trial = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: SharedLibrary.group)
+        .flatMap { try? String(contentsOf: $0.appendingPathComponent("height"), encoding: .utf8) }.flatMap(Int.init) ?? 1
+    #else
+    private let trial = 1
+    #endif
+
     override func loadView() {
-        let root = ClickingInputView(frame: .zero, inputViewStyle: .keyboard)
+        guard trial == 3 else { super.loadView(); return }
+        let root = UIInputView(frame: .zero, inputViewStyle: .keyboard)
+        root.translatesAutoresizingMaskIntoConstraints = false
         root.allowsSelfSizing = true
         inputView = root
         view = root
@@ -50,14 +60,21 @@ final class KeyboardViewController: UIInputViewController {
         bar.onPick = { [unowned self] in pick($0) }
         bar.onSearch = { [unowned self] in if query == nil { query = ""; show(.letters) } }
         bar.onClose = { [unowned self] in query = nil; show(.snippets) }
+        if trial != 2 { askForHeight() }
+        if trial == 1 { inputView?.allowsSelfSizing = true }
+        registerForTraitChanges([UITraitVerticalSizeClass.self]) { (c: KeyboardViewController, _: UITraitCollection) in c.view.setNeedsLayout() }
+    }
+
+    private func askForHeight() {
+        guard height == nil else { return }
         height = view.heightAnchor.constraint(equalToConstant: 270)
         height?.priority = .init(999)
         height?.isActive = true
-        registerForTraitChanges([UITraitVerticalSizeClass.self]) { (c: KeyboardViewController, _: UITraitCollection) in c.view.setNeedsLayout() }
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        askForHeight()
         let read = SharedLibrary.load()
         library = read ?? SharedLibrary()
         snippets = library.all
@@ -231,6 +248,6 @@ final class KeyboardViewController: UIInputViewController {
 }
 
 /// Lets the keys click like the iPhone's own when the person has keyboard clicks on.
-private final class ClickingInputView: UIInputView, UIInputViewAudioFeedback {
-    var enableInputClicksWhenVisible: Bool { true }
+extension UIInputView: @retroactive UIInputViewAudioFeedback {
+    public var enableInputClicksWhenVisible: Bool { true }
 }

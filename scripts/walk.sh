@@ -50,6 +50,6 @@ for t in json.load(open("manifest.json")):
 P
 )
 # What the tests said, kept beside the pictures: this run's log is long, and only its end is easy to read from outside.
-(xcrun simctl spawn "$DEVICE" defaults read -g AppleKeyboards; grep -E "Test Case|error:|BOUGHT|TEST" test.log | sort -u; grep -A60 -E "^(TREE|SETTINGS)" test.log | head -300) | cut -c1-600 > "build/$KIND/$KIND-said.txt"
+(xcrun simctl spawn "$DEVICE" defaults read -g AppleKeyboards; grep -E "Test Case|error:|BOUGHT|TEST|SIZE" test.log | sort -u; grep -A60 -E "^(TREE|SETTINGS)" test.log | head -300) | cut -c1-600 > "build/$KIND/$KIND-said.txt"
 grep -E "Test Case.*(passed|failed)|error:" test.log | sort -u | cut -c1-300 | tail -30
 exit $STATUS

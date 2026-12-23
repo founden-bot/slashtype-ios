@@ -35,6 +35,11 @@ final class WalkTests: XCTestCase {
         XCTFail("\(id) did not appear")
     }
     private var written: String { any("practice").value as? String ?? "" }
+    /// What stands in the field, as soon as it does: a busy simulator shows a tap's text late.
+    private func expect(_ text: String, _ why: String, ignoringCase: Bool = false) {
+        for _ in 0 ..< 20 { if ignoringCase ? written.lowercased() == text : written == text { return }; Thread.sleep(forTimeInterval: 0.3) }
+        XCTAssertEqual(written, text, why)
+    }
 
     /// On the practice screen, with Slashtype's keyboard up.
     private func practise(_ arguments: [String] = []) {
@@ -113,25 +118,25 @@ final class WalkTests: XCTestCase {
         practise()
         keep("05-tiles")
         tap("tile-/addr")
-        XCTAssertEqual(written, "48 Maple Street, Apt 3\nPortland, OR 97205", "a tap types the whole snippet")
+        expect("48 Maple Street, Apt 3\nPortland, OR 97205", "a tap types the whole snippet")
         app.buttons["Send"].firstMatch.tap()
         tap("key-abc")
         for k in ["key-slash", "key-l", "key-a", "key-t"] { tap(k) }
         keep("06-typing")
-        XCTAssertEqual(written.lowercased(), "/lat")
+        expect("/lat", "the letters typed", ignoringCase: true)
         tap("key-e")
-        XCTAssertEqual(written, "Running about 10 minutes late, sorry! See you soon.", "a typed keyword becomes its snippet")
+        expect("Running about 10 minutes late, sorry! See you soon.", "a typed keyword becomes its snippet")
         tap("key-space"); tap("key-slash"); tap("key-s")
         tap("chip-/sig")
-        XCTAssertEqual(written, "Running about 10 minutes late, sorry! See you soon. Kind regards,\nEmma\nMaple Studio", "a chosen match takes the place of what was typed")
+        expect("Running about 10 minutes late, sorry! See you soon. Kind regards,\nEmma\nMaple Studio", "a chosen match takes the place of what was typed")
         app.buttons["Send"].firstMatch.tap()
         tap("bar-grid"); tap("bar-search")
         for k in ["key-p", "key-o", "key-r", "key-t"] { tap(k) }
         keep("07-search")
         tap("key-return")
-        XCTAssertEqual(written, "48 Maple Street, Apt 3\nPortland, OR 97205", "the search finds a word of the text")
+        expect("48 Maple Street, Apt 3\nPortland, OR 97205", "the search finds a word of the text")
         for _ in 0 ..< 3 { tap("key-delete") }
-        XCTAssertEqual(written, "48 Maple Street, Apt 3\nPortland, OR 97", "delete takes one character each")
+        expect("48 Maple Street, Apt 3\nPortland, OR 97", "delete takes one character each")
         keep("08-after")
     }
 
@@ -164,6 +169,19 @@ final class WalkTests: XCTestCase {
         start(["-open", "settings"])
         XCTAssertTrue(any("connect").waitForExistence(timeout: 15))
         keep("13-settings")
+    }
+
+    /// The keyboard under each way of asking for its height (KeyboardViewController.trial).
+    func testHeights() {
+        for n in 1 ... 3 {
+            practise(["-height", "\(n)"])
+            print("SIZE trial", n, "tiles", any("bar-search").frame, any("key-abc").frame)
+            keep("trial\(n)-store-01", after: 2)
+            tap("key-abc")
+            for k in ["key-slash", "key-a"] { tap(k) }
+            print("SIZE trial", n, "letters", any("key-q").frame, any("key-space").frame)
+            keep("trial\(n)-store-02", after: 2)
+        }
     }
 
     func testStorePictures() {

@@ -31,7 +31,8 @@ final class KeyButton: UIControl {
         icon.contentMode = .center
         icon.preferredSymbolConfiguration = .init(pointSize: 19, weight: .regular)
         addSubview(cap); cap.addSubview(label); cap.addSubview(icon)
-        ink = Look.ink
+        label.textColor = ink
+        icon.tintColor = ink
         isAccessibilityElement = true
         accessibilityTraits = .keyboardKey
         paint()

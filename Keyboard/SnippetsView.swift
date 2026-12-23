@@ -136,7 +136,8 @@ private final class Tile: UICollectionViewCell {
     func show(_ s: Snippet) {
         title.text = s.title
         keyword.text = s.keyword.count <= 12 ? s.keyword : s.keyword.prefix(11) + "…"
-        preview.text = s.preview
+        // Today's date as it will be typed, not its placeholder.
+        preview.text = s.text.contains("{date") || s.text.contains("{time") ? Placeholders.fill(s.text, clipboard: "").text.replacingOccurrences(of: "\n", with: " ") : s.preview
         accessibilityLabel = "\(s.title), \(s.preview)"
         accessibilityIdentifier = "tile-" + s.keyword
     }
