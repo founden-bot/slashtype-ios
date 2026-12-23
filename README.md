@@ -12,7 +12,7 @@ The project file is made from `project.yml` with [XcodeGen](https://github.com/y
 
 1. Raise `MARKETING_VERSION` in `project.yml` for a version people will see. The build number is the workflow's run number.
 2. Run the `build` workflow (`.github/workflows/build.yml`). `app` makes `Slashtype.ipa`; `iphone` and `ipad` name the tests to run there (`rules` for the unit tests, the names in `UITests/WalkTests.swift` for the walks). Everything it makes is on the release `build-<run number>`: the app, and the pictures of every screen.
-3. The workflow's `pictures` input makes the App Store pictures in every language it names (`scripts/pictures.sh`, invented people of `store/samples.json`); `scripts/frame-pictures.swift <folder of *store-*.png> <out folder> <language>` puts the headlines of `store/headlines.json` on them.
+3. The workflow's `pictures` input makes the App Store pictures in every language it names (`scripts/pictures.sh`, invented people of `store/samples.json`; about eight minutes a language) and puts them on the build's release. `scripts/store-pictures.sh <folder> build-25 build-26 ...` fetches them, sets the headlines of `store/headlines.json` above them and names the languages still missing.
 4. The app is signed when it is uploaded. `store/asc.py` keeps the store page, step by step or as one `update <version> <build> <folder of pictures>`. The words are in `store/listing.json` and `store/whats-new.json`, what App Review is told in `store/review-notes.txt`.
 
 ## Languages
