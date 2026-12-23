@@ -11,6 +11,8 @@ final class BarView: UIView {
     var onPick: (Snippet) -> Void = { _ in }
     var onSearch: () -> Void = {}
     var onClose: () -> Void = {}
+    /// The matches stand as tiles below, so the search field takes the whole strip.
+    var wide = false { didSet { if oldValue != wide { setNeedsLayout() } } }
 
     private let field = UIButton(type: .system)
     private let close = UIButton(type: .system)
@@ -97,7 +99,7 @@ final class BarView: UIView {
         case .browse:
             field.frame = CGRect(x: 6, y: y, width: w - 12, height: h)
         case .search:
-            field.frame = CGRect(x: 6, y: y, width: min(150, w * 0.4), height: h)
+            field.frame = CGRect(x: 6, y: y, width: wide ? w - 50 : min(150, w * 0.4), height: h)
             close.frame = CGRect(x: field.frame.maxX, y: y, width: 38, height: h)
             chips.frame = CGRect(x: close.frame.maxX, y: 0, width: w - close.frame.maxX, height: bounds.height)
         case .typing:

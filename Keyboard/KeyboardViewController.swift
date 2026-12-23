@@ -21,21 +21,9 @@ final class KeyboardViewController: UIInputViewController {
     /// The person pressed Shift themselves: it stays as they left it until the next letter.
     private var shiftChosen = false
 
-    #if DEBUG
-    /// Which way of asking for its height is on trial (written by the app, -height n).
-    private let trial = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: SharedLibrary.group)
-        .flatMap { try? String(contentsOf: $0.appendingPathComponent("height"), encoding: .utf8) }.flatMap(Int.init) ?? 1
-    #else
-    private let trial = 1
-    #endif
-
-    override func loadView() {
-        guard trial == 3 else { super.loadView(); return }
-        let root = SizedInputView(frame: CGRect(x: 0, y: 0, width: 0, height: 270), inputViewStyle: .keyboard)
-        root.allowsSelfSizing = true
-        inputView = root
-        view = root
-    }
+    /// iOS gave more height than the letters need: snippets stand above them.
+    private var roomy = false
+    private var emptyMessage = ""
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -55,21 +43,18 @@ final class KeyboardViewController: UIInputViewController {
             refresh()
         }
         tiles.onKey = { [unowned self] in press($0, longDelete: tiles.deleting.isLong) }
-        tiles.onPick = { [unowned self] in insert($0) }
+        tiles.onPick = { [unowned self] in mode == .letters ? pick($0) : insert($0) }
         bar.onPick = { [unowned self] in pick($0) }
         bar.onSearch = { [unowned self] in if query == nil { query = ""; show(.letters) } }
         bar.onClose = { [unowned self] in query = nil; show(.snippets) }
-        if trial == 1 { inputView?.allowsSelfSizing = true }
         registerForTraitChanges([UITraitVerticalSizeClass.self]) { (c: KeyboardViewController, _: UITraitCollection) in c.view.setNeedsLayout() }
     }
 
-    /// iOS 26 lays a keyboard out at a height of its own first, and takes the one it asks for only once it is on screen
-    /// (developer.apple.com/forums/thread/813579), so it is asked for again then.
+    /// iOS 26 lays a keyboard out at a height of its own first, and may take the one it asks for only once it is on screen
+    /// (developer.apple.com/forums/thread/813579), so it is asked for again then. Whatever it gives is put to use (arrange).
     private func askForHeight() {
-        if trial == 3 { (inputView as? SizedInputView)?.wanted = measures.height; return }
         height?.isActive = false
         height = view.heightAnchor.constraint(equalToConstant: measures.height)
-        height?.priority = .init(999)
         height?.isActive = true
     }
 
@@ -81,17 +66,23 @@ final class KeyboardViewController: UIInputViewController {
         super.viewDidAppear(animated)
         askForHeight()
         DispatchQueue.main.async { [weak self] in self?.askForHeight(); self?.view.superview?.setNeedsLayout() }
+        #if DEBUG
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
+            guard let view = self?.view else { return }
+            NSLog("SIZE keyboard %@ wants %.0f", NSCoder.string(for: view.frame), self?.measures.height ?? 0)
+            for c in view.constraintsAffectingLayout(for: .vertical) { NSLog("SIZE by %@", "\(c)") }
+        }
+        #endif
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        if trial != 2 { askForHeight() }
+        askForHeight()
         let read = SharedLibrary.load()
         library = read ?? SharedLibrary()
         snippets = library.all
         keywords = Set(snippets.map(\.keyword))
-        tiles.snippets = snippets
-        tiles.message = read == nil ? String(localized: "Open the Slashtype app once, and your snippets are here.") : String(localized: "No snippets yet. Add your first one in the Slashtype app.")
+        emptyMessage = read == nil ? String(localized: "Open the Slashtype app once, and your snippets are here.") : String(localized: "No snippets yet. Add your first one in the Slashtype app.")
         letters.showsGlobe = needsInputModeSwitchKey
         tiles.showsGlobe = needsInputModeSwitchKey
         query = nil
@@ -106,9 +97,19 @@ final class KeyboardViewController: UIInputViewController {
         letters.measures = m
         tiles.measures = m
         bar.frame = CGRect(x: 0, y: 0, width: size.width, height: m.bar)
-        let keys = CGRect(x: 0, y: m.bar, width: size.width, height: max(0, size.height - m.bar))
-        letters.frame = keys
-        tiles.frame = keys
+        arrange()
+    }
+
+    /// The letters keep their size and stand at the bottom, as on any keyboard. Room above them shows snippets.
+    private func arrange() {
+        let size = view.bounds.size, m = measures, own = m.height - m.bar
+        let spare = size.height - m.height, wasRoomy = roomy
+        roomy = mode == .letters && spare >= SnippetsView.row
+        letters.frame = CGRect(x: 0, y: max(m.bar, size.height - own), width: size.width, height: min(own, max(0, size.height - m.bar)))
+        tiles.frame = CGRect(x: 0, y: m.bar, width: size.width, height: roomy ? spare : max(0, size.height - m.bar))
+        tiles.hidesKeys = roomy
+        tiles.isHidden = mode == .letters && !roomy
+        if roomy != wasRoomy { refresh() }
     }
 
     override func textDidChange(_ textInput: UITextInput?) {
@@ -120,23 +121,30 @@ final class KeyboardViewController: UIInputViewController {
 
     private func show(_ mode: Mode) {
         self.mode = mode
-        tiles.isHidden = mode != .snippets
         letters.isHidden = mode != .letters
         if mode == .letters { letters.show(.letters) }
+        arrange()
         refresh()
     }
 
     private func refresh() {
         letters.returnTitle = query == nil ? returnTitle : String(localized: "insert")
         if letters.shift != .locked, !shiftChosen { letters.shift = query == nil && startsSentence ? .once : .off }
+        bar.wide = roomy
+        var above = snippets
         if let query {
-            bar.show(.search(query), offers: query.isEmpty ? recent : Array(snippets.filter { $0.matches(query) }.prefix(12)))
+            let found = query.isEmpty ? snippets : snippets.filter { $0.matches(query) }
+            above = found
+            bar.show(.search(query), offers: roomy ? [] : query.isEmpty ? recent : Array(found.prefix(12)))
         } else if mode == .letters {
             let found = KeywordRule.offers(for: KeywordRule.word(endingIn: before), in: snippets)
-            bar.show(.typing, offers: found.isEmpty ? recent : Array(found.prefix(12)))
+            if !found.isEmpty { above = found }
+            roomy ? bar.show(.browse, offers: []) : bar.show(.typing, offers: found.isEmpty ? recent : Array(found.prefix(12)))
         } else {
             bar.show(.browse, offers: [])
         }
+        tiles.message = snippets.isEmpty ? emptyMessage : ""
+        tiles.snippets = above
     }
 
     private var before: String { textDocumentProxy.documentContextBeforeInput ?? "" }
@@ -261,10 +269,4 @@ final class KeyboardViewController: UIInputViewController {
 /// Lets the keys click like the iPhone's own when the person has keyboard clicks on.
 extension UIInputView: @retroactive UIInputViewAudioFeedback {
     public var enableInputClicksWhenVisible: Bool { true }
-}
-
-/// An input view that says its height itself.
-private final class SizedInputView: UIInputView {
-    var wanted: CGFloat = 270 { didSet { invalidateIntrinsicContentSize() } }
-    override var intrinsicContentSize: CGSize { CGSize(width: UIView.noIntrinsicMetric, height: wanted) }
 }

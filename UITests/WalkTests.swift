@@ -127,10 +127,11 @@ final class WalkTests: XCTestCase {
         tap("key-e")
         expect("Running about 10 minutes late, sorry! See you soon.", "a typed keyword becomes its snippet")
         tap("key-space"); tap("key-slash"); tap("key-s")
-        tap("chip-/sig")
+        tap(any("chip-/sig").exists ? "chip-/sig" : "tile-/sig")
         expect("Running about 10 minutes late, sorry! See you soon. Kind regards,\nEmma\nMaple Studio", "a chosen match takes the place of what was typed")
         app.buttons["Send"].firstMatch.tap()
-        tap("bar-grid"); tap("bar-search")
+        if any("bar-grid").exists { tap("bar-grid") }
+        tap("bar-search")
         for k in ["key-p", "key-o", "key-r", "key-t"] { tap(k) }
         keep("07-search")
         tap("key-return")
@@ -171,32 +172,16 @@ final class WalkTests: XCTestCase {
         keep("13-settings")
     }
 
-    /// The keyboard under each way of asking for its height (KeyboardViewController.trial).
-    func testHeights() {
-        for n in 1 ... 3 {
-            practise(["-height", "\(n)"])
-            print("SIZE trial", n, "tiles", any("bar-search").frame, any("key-abc").frame)
-            keep("trial\(n)-store-01", after: 2)
-            tap("key-abc")
-            for k in ["key-slash", "key-a"] { tap(k) }
-            print("SIZE trial", n, "letters", any("key-q").frame, any("key-space").frame)
-            keep("trial\(n)-store-02", after: 2)
-        }
-    }
-
     func testStorePictures() {
-        for n in 1 ... 3 {
-            practise(["-height", "\(n)"])
-            let h = any("key-abc").frame.maxY - any("bar-search").frame.minY
-            print("SIZE pictures with trial", n, "height", h)
-            if h < 340 { break }
-        }
+        practise()
+        print("SIZE tiles", any("bar-search").frame, any("key-abc").frame)
         tap("tile-/addr")
         expect("48 Maple Street, Apt 3\nPortland, OR 97205", "a tap types the whole snippet")
         app.buttons["Send"].firstMatch.tap()
         keep("store-01", after: 2)
         tap("key-abc")
         for k in ["key-slash", "key-l", "key-a", "key-t"] { tap(k) }
+        print("SIZE letters", any("key-q").frame, any("key-space").frame)
         keep("store-02", after: 2)
         start()
         XCTAssertTrue(any("new").waitForExistence(timeout: 15))

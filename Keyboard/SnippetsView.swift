@@ -2,13 +2,16 @@ import UIKit
 
 /// Every snippet as a tile: a tap types it. Below them the few keys a person needs around a snippet.
 final class SnippetsView: UIView, UICollectionViewDataSource, UICollectionViewDelegate {
+    static let row: CGFloat = 62
     var onPick: (Snippet) -> Void = { _ in }
     var onKey: (Key) -> Void = { _ in }
     var globe: (KeyButton) -> Void = { _ in } { didSet { build() } }
     var showsGlobe = true { didSet { if oldValue != showsGlobe { build() } } }
     var measures = Measures.fitting(width: 390, compactHeight: false, pad: false) { didSet { setNeedsLayout() } }
-    var snippets: [Snippet] = [] { didSet { empty.isHidden = !snippets.isEmpty; if oldValue != snippets { grid.reloadData() } } }
+    var snippets: [Snippet] = [] { didSet { empty.isHidden = !snippets.isEmpty; if oldValue != snippets { grid.reloadData(); grid.contentOffset = .zero } } }
     var message = "" { didSet { empty.text = message } }
+    /// Above the letters it is only the tiles.
+    var hidesKeys = false { didSet { if oldValue != hidesKeys { keys.forEach { $0.isHidden = hidesKeys }; setNeedsLayout() } } }
     let deleting = Repeater()
 
     private var keys: [KeyButton] = []
@@ -16,10 +19,9 @@ final class SnippetsView: UIView, UICollectionViewDataSource, UICollectionViewDe
     private lazy var grid = UICollectionView(frame: .zero, collectionViewLayout: UICollectionViewCompositionalLayout { [weak self] _, environment in
         let width = environment.container.effectiveContentSize.width
         let columns = max(2, Int(width / 210))
-        let height: CGFloat = 62
         let item = NSCollectionLayoutItem(layoutSize: .init(widthDimension: .fractionalWidth(1 / CGFloat(columns)), heightDimension: .fractionalHeight(1)))
         item.contentInsets = .init(top: 3, leading: 3, bottom: 3, trailing: 3)
-        let row = NSCollectionLayoutGroup.horizontal(layoutSize: .init(widthDimension: .fractionalWidth(1), heightDimension: .absolute(height)), repeatingSubitem: item, count: columns)
+        let row = NSCollectionLayoutGroup.horizontal(layoutSize: .init(widthDimension: .fractionalWidth(1), heightDimension: .absolute(Self.row)), repeatingSubitem: item, count: columns)
         let section = NSCollectionLayoutSection(group: row)
         section.contentInsets = .init(top: 0, leading: self?.measures.side ?? 3, bottom: 2, trailing: self?.measures.side ?? 3)
         return section
@@ -65,6 +67,7 @@ final class SnippetsView: UIView, UICollectionViewDataSource, UICollectionViewDe
                 }, for: .touchDown)
                 if key == .delete { b.addAction(UIAction { [weak self] _ in self?.deleting.stop() }, for: [.touchUpInside, .touchUpOutside, .touchCancel, .touchDragExit]) }
             }
+            b.isHidden = hidesKeys
             addSubview(b)
             return b
         }
@@ -74,7 +77,7 @@ final class SnippetsView: UIView, UICollectionViewDataSource, UICollectionViewDe
     override func layoutSubviews() {
         super.layoutSubviews()
         let m = measures, keysTop = bounds.height - m.row - 4
-        grid.frame = CGRect(x: 0, y: 0, width: bounds.width, height: max(0, keysTop))
+        grid.frame = CGRect(x: 0, y: 0, width: bounds.width, height: max(0, hidesKeys ? bounds.height : keysTop))
         empty.frame = grid.frame.insetBy(dx: 28, dy: 4)
         let width = bounds.width - m.side * 2, unit = width / 10, small = unit * 1.4
         var x = m.side

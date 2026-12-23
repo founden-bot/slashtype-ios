@@ -12,11 +12,6 @@ final class Library {
 
     init() {
         let samples = UserDefaults.standard.bool(forKey: "samples")
-        #if DEBUG
-        if let folder = SharedLibrary.file?.deletingLastPathComponent() {
-            try? String(max(1, UserDefaults.standard.integer(forKey: "height"))).write(to: folder.appendingPathComponent("height"), atomically: true, encoding: .utf8)
-        }
-        #endif
         if samples { shared = SharedLibrary(snippets: Self.pictured); try? shared.save(); return }
         if let read = SharedLibrary.load() { shared = read; return }
         // A library that is there but cannot be read is set aside, never written over.
