@@ -32,6 +32,8 @@ defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || 
 case "$*" in *testA_*|shop|rules) ;; *)
   xcrun simctl install "$DEVICE" build/derived/Build/Products/Debug-iphonesimulator/Slashtype.app
   xcrun simctl spawn "$DEVICE" defaults write -g AppleKeyboards -array co.slashtype.ios.keyboard "en_US@sw=QWERTY;hw=Automatic" "emoji@sw=Emoji"
+  xcrun simctl spawn "$DEVICE" defaults write -g AppleKeyboardsExpanded -int 1
+  xcrun simctl spawn "$DEVICE" pluginkit -e use -i co.slashtype.ios.keyboard
   xcrun simctl shutdown "$DEVICE"; xcrun simctl boot "$DEVICE"; xcrun simctl bootstatus "$DEVICE" -b > /dev/null
   xcrun simctl spawn "$DEVICE" defaults read -g AppleKeyboards; date -u +"restarted %T" ;; esac
 xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true

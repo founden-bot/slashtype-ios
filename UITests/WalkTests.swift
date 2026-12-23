@@ -185,10 +185,18 @@ final class WalkTests: XCTestCase {
     }
 
     func testStorePictures() {
-        practise()
+        for n in 1 ... 3 {
+            practise(["-height", "\(n)"])
+            let h = any("key-abc").frame.maxY - any("bar-search").frame.minY
+            print("SIZE pictures with trial", n, "height", h)
+            if h < 340 { break }
+        }
+        tap("tile-/addr")
+        expect("48 Maple Street, Apt 3\nPortland, OR 97205", "a tap types the whole snippet")
+        app.buttons["Send"].firstMatch.tap()
         keep("store-01", after: 2)
         tap("key-abc")
-        for k in ["key-slash", "key-a"] { tap(k) }
+        for k in ["key-slash", "key-l", "key-a", "key-t"] { tap(k) }
         keep("store-02", after: 2)
         start()
         XCTAssertTrue(any("new").waitForExistence(timeout: 15))
