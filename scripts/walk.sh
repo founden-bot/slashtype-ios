@@ -1,6 +1,7 @@
 #!/bin/bash
 # Runs the tests on the largest iPhone ("iphone") or iPad ("ipad") simulator, the App Store's picture sizes, and keeps
 # their pictures in build/<kind>. Usage: walk.sh <iphone|ipad> <test>... (UITests/WalkTests.swift; "rules" for the typing rules,
+# "probe" for a quick look at the keyboard (probe.sh),
 # "shop" for the purchase. "shop" runs alone, on iOS 26.0 to 26.2: Apple's test shop does not work from the command line
 # in later simulators, developer.apple.com/forums/thread/826971)
 set -uo pipefail
@@ -25,6 +26,7 @@ xcodebuild build-for-testing -project Slashtype.xcodeproj -scheme Slashtype -der
 wait $BOOT; date -u +"built and booted %T"
 # The on-screen keyboard, not the Mac's.
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
+[ "$*" = probe ] && { ./scripts/probe.sh "$DEVICE"; exit; }
 # Every test but the one that turns the keyboard on in Settings finds it on already, and first in line. The app is
 # installed before that, and the simulator started again after it: iOS drops a keyboard it cannot find from the list.
 case "$*" in *testA_*|shop|rules) ;; *)
