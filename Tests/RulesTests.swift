@@ -28,6 +28,15 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(type("tomw"), "tomw")
     }
 
+    func testAfterALetterWhereWordsHaveNoSpaces() {
+        XCTAssertEqual(type("请寄到/addr"), "请寄到</addr>")
+        XCTAssertEqual(type("ส่งมาที่/addr"), "ส่งมาที่</addr>")
+        XCTAssertEqual(type("住所は/sigです"), "住所は</sig>です")
+        XCTAssertEqual(type("адрес/addr"), "адрес/addr")
+        XCTAssertEqual(KeywordRule.word(endingIn: "请寄到/ad"), "/ad")
+        XCTAssertEqual(KeywordRule.word(endingIn: "src/ad"), "src/ad")
+    }
+
     func testAKeywordThatStartsALongerOneWaits() {
         XCTAssertEqual(type("/mo"), "/mo")
         XCTAssertEqual(type("/mo "), "</mo> ")
