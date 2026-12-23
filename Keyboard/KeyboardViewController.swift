@@ -31,8 +31,7 @@ final class KeyboardViewController: UIInputViewController {
 
     override func loadView() {
         guard trial == 3 else { super.loadView(); return }
-        let root = UIInputView(frame: .zero, inputViewStyle: .keyboard)
-        root.translatesAutoresizingMaskIntoConstraints = false
+        let root = SizedInputView(frame: CGRect(x: 0, y: 0, width: 0, height: 270), inputViewStyle: .keyboard)
         root.allowsSelfSizing = true
         inputView = root
         view = root
@@ -60,21 +59,33 @@ final class KeyboardViewController: UIInputViewController {
         bar.onPick = { [unowned self] in pick($0) }
         bar.onSearch = { [unowned self] in if query == nil { query = ""; show(.letters) } }
         bar.onClose = { [unowned self] in query = nil; show(.snippets) }
-        if trial != 2 { askForHeight() }
         if trial == 1 { inputView?.allowsSelfSizing = true }
         registerForTraitChanges([UITraitVerticalSizeClass.self]) { (c: KeyboardViewController, _: UITraitCollection) in c.view.setNeedsLayout() }
     }
 
+    /// iOS 26 lays a keyboard out at a height of its own first, and takes the one it asks for only once it is on screen
+    /// (developer.apple.com/forums/thread/813579), so it is asked for again then.
     private func askForHeight() {
-        guard height == nil else { return }
-        height = view.heightAnchor.constraint(equalToConstant: 270)
+        if trial == 3 { (inputView as? SizedInputView)?.wanted = measures.height; return }
+        height?.isActive = false
+        height = view.heightAnchor.constraint(equalToConstant: measures.height)
         height?.priority = .init(999)
         height?.isActive = true
     }
 
+    private var measures: Measures {
+        .fitting(width: view.bounds.width, compactHeight: traitCollection.verticalSizeClass == .compact, pad: traitCollection.userInterfaceIdiom == .pad)
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        askForHeight()
+        DispatchQueue.main.async { [weak self] in self?.askForHeight(); self?.view.superview?.setNeedsLayout() }
+    }
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        askForHeight()
+        if trial != 2 { askForHeight() }
         let read = SharedLibrary.load()
         library = read ?? SharedLibrary()
         snippets = library.all
@@ -90,8 +101,8 @@ final class KeyboardViewController: UIInputViewController {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         let size = view.bounds.size
-        let m = Measures.fitting(width: size.width, compactHeight: traitCollection.verticalSizeClass == .compact, pad: traitCollection.userInterfaceIdiom == .pad)
-        if height?.constant != m.height { height?.constant = m.height }
+        let m = measures
+        if let height, height.constant != m.height { height.constant = m.height }
         letters.measures = m
         tiles.measures = m
         bar.frame = CGRect(x: 0, y: 0, width: size.width, height: m.bar)
@@ -250,4 +261,10 @@ final class KeyboardViewController: UIInputViewController {
 /// Lets the keys click like the iPhone's own when the person has keyboard clicks on.
 extension UIInputView: @retroactive UIInputViewAudioFeedback {
     public var enableInputClicksWhenVisible: Bool { true }
+}
+
+/// An input view that says its height itself.
+private final class SizedInputView: UIInputView {
+    var wanted: CGFloat = 270 { didSet { invalidateIntrinsicContentSize() } }
+    override var intrinsicContentSize: CGSize { CGSize(width: UIView.noIntrinsicMetric, height: wanted) }
 }
