@@ -117,5 +117,89 @@
   "ทุกข้อความ\nที่ต้องพิมพ์ซ้ำ ๆ",
   "บันทึกครั้งเดียว\nใช้ได้ทุกที่",
   "ไม่เคยขอ\nการเข้าถึงทั้งหมด"
+ ],
+ "pl": [
+  "Jedno stuknięcie\ni masz cały tekst",
+  "Albo wpisz /skrót\nw dowolnej aplikacji",
+  "Wszystko, co piszesz\nw kółko",
+  "Zapisz raz,\nużywaj wszędzie",
+  "Nigdy nie prosi\no pełny dostęp"
+ ],
+ "cs": [
+  "Jedno klepnutí\na máte celý text",
+  "Nebo napište /zkratku\nv kterékoli aplikaci",
+  "Vše, co píšete\npořád dokola",
+  "Uložte jednou,\npoužívejte všude",
+  "Nikdy nežádá\no plný přístup"
+ ],
+ "hu": [
+  "Egy koppintás,\nés ott a teljes szöveg",
+  "Vagy rövidítéssel,\nbármelyik appban",
+  "Minden, amit újra\nmeg újra beír",
+  "Mentse el egyszer,\nhasználja bárhol",
+  "Soha nem kér\nteljes hozzáférést"
+ ],
+ "ro": [
+  "O singură atingere\nși ai tot textul",
+  "Sau scrii /scurtătura\nîn orice aplicație",
+  "Tot ce scrii\niar și iar",
+  "Salvezi o dată,\nfolosești oriunde",
+  "Nu cere niciodată\nacces complet"
+ ],
+ "tr": [
+  "Tek dokunuşla\nmetnin tamamı",
+  "Ya da /kısaltmayı yazın,\nher uygulamada",
+  "Tekrar tekrar\nyazdığınız her şey",
+  "Bir kez kaydedin,\nher yerde kullanın",
+  "Asla Tam Erişim\nistemez"
+ ],
+ "fi": [
+  "Yksi napautus,\nkoko teksti",
+  "Tai kirjoita /lyhenne\njoka sovelluksessa",
+  "Kaikki, minkä kirjoitat\nyhä uudelleen",
+  "Tallenna kerran,\nkäytä kaikkialla",
+  "Ei koskaan pyydä\ntäyttä käyttöoikeutta"
+ ],
+ "sv": [
+  "Ett tryck skriver\nhela texten",
+  "Eller skriv bara\nförkortningen",
+  "Allt du skriver\nom och om igen",
+  "Spara en gång,\nanvänd överallt",
+  "Ber aldrig om\nfull åtkomst"
+ ],
+ "da": [
+  "Ét tryk skriver\nhele teksten",
+  "Eller skriv bare\nforkortelsen",
+  "Alt det, du skriver\nigen og igen",
+  "Gem det én gang,\nbrug det overalt",
+  "Beder aldrig om\nfuld adgang"
+ ],
+ "nb": [
+  "Ett trykk skriver\nhele teksten",
+  "Eller skriv bare\nforkortelsen",
+  "Alt du skriver\nom og om igjen",
+  "Lagre én gang,\nbruk overalt",
+  "Ber aldri om\nfull tilgang"
+ ],
+ "id": [
+  "Sekali ketuk,\nteks lengkap muncul",
+  "Atau ketik /pintasan\ndi aplikasi apa pun",
+  "Semua yang Anda\nketik berulang kali",
+  "Simpan sekali,\npakai di mana saja",
+  "Tidak pernah minta\nAkses Penuh"
+ ],
+ "vi": [
+  "Một chạm là có\ncả đoạn văn bản",
+  "Hoặc gõ từ viết tắt\ntrong mọi ứng dụng",
+  "Mọi thứ bạn phải\ngõ đi gõ lại",
+  "Lưu một lần,\ndùng ở mọi nơi",
+  "Không bao giờ xin\nquyền truy cập đầy đủ"
+ ],
+ "pt-PT": [
+  "Um toque escreve\no texto inteiro",
+  "Ou escreva o atalho\nem qualquer app",
+  "Tudo o que escreve\nvezes sem conta",
+  "Guarde uma vez,\nuse em todo o lado",
+  "Nunca pede\nacesso total"
  ]
 }

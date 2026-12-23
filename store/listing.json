@@ -229,5 +229,137 @@
    "name": "ข้อความสำเร็จรูปไม่จำกัด",
    "description": "เก็บข้อความได้ไม่จำกัด จ่ายครั้งเดียว"
   }
+ },
+ "pl": {
+  "name": "Slashtype: Klawiatura i skróty",
+  "subtitle": "Szablony i gotowe odpowiedzi",
+  "keywords": "tekst,teksty,tekstowe,wklej,kopiuj,schowek,wiadomości,szybkie,autotekst,szablon,skrót,podpis,frazy",
+  "promotionalText": "Twój adres, podpis, odpowiedź, którą wysyłasz dziesięć razy dziennie: jedno stuknięcie na klawiaturze i cały tekst jest na miejscu, w każdej aplikacji.",
+  "description": "Nie pisz w kółko tego samego. Slashtype to klawiatura z Twoimi własnymi szablonami: stuknij w jeden i masz cały tekst, w Wiadomościach, Mailu, WhatsAppie, na Instagramie, w przeglądarce i w innych aplikacjach.\n\nWYSTARCZY JEDNO STUKNIĘCIE\nTwój adres. Twój e-mail. Dane do płatności, link do rezerwacji, podpis, odpowiedź, którą wysyłasz dziesięć razy dziennie. Zapisujesz raz, wstawiasz wszędzie, a każdy wiersz zostaje na swoim miejscu.\n\nALBO WPISZ SKRÓT\nNadaj szablonowi skrót, na przykład /addr. Wpisz go na klawiaturze Slashtype, a zamieni się w cały tekst. Gdy piszesz, pasujące szablony pojawiają się nad klawiszami.\n\nZNAJDZIESZ GO OD RAZU\nSzukaj po nazwie, skrócie albo dowolnym słowie z tekstu, prosto na klawiaturze. Szablony używane ostatnio są na początku.\n\nWIĘCEJ NIŻ ZWYKŁY TEKST\nDodaj {date} lub {time}, a w tekście pojawi się dzisiejsza data albo godzina. Dodaj {cursor}, a będziesz pisać dalej dokładnie w tym miejscu.\n\nTO, CO PISZESZ, ZOSTAJE NA TWOIM IPHONIE\nSlashtype nigdy nie prosi o pełny dostęp. Bez niego iOS nie wpuszcza klawiatury do internetu, więc nic, co piszesz, nie może opuścić Twojego urządzenia. Nie potrzebujesz konta i nie ma reklam. W polach haseł iOS zawsze używa własnej klawiatury.\n\nZA DARMO ALBO BEZ LIMITU ZA JEDNĄ OPŁATĄ\n10 szablonów jest za darmo, tak długo, jak chcesz. Potrzebujesz więcej? Jedna opłata znosi limit. Bez subskrypcji, a Chmura rodzinna jest w cenie.\n\nMASZ MACA?\nSlashtype wpisuje Twoje szablony także na Macu. Połącz swoją bibliotekę w ustawieniach, a te same szablony będą na tej klawiaturze. To nieobowiązkowe.\n\nWarunki korzystania: https://slashtype.co/legal/terms\nPolityka prywatności: https://slashtype.co/legal/privacy",
+  "iap": {
+   "name": "Szablony bez limitu",
+   "description": "Bez limitu szablonów, płacisz raz"
+  }
+ },
+ "cs": {
+  "name": "Slashtype: Klávesnice s texty",
+  "subtitle": "Šablony a textové zkratky",
+  "keywords": "text,šablona,zkratka,zprávy,odpovědi,rychlé,odpověď,kopírovat,vložit,schránka,fráze,podpis,předlohy",
+  "promotionalText": "Vaše adresa, podpis, odpověď, kterou posíláte desetkrát denně: stačí jedno klepnutí na klávesnici a celý text je na místě, v každé aplikaci.",
+  "description": "Přestaňte psát pořád totéž. Slashtype je klávesnice s vašimi vlastními šablonami: na jednu klepnete a máte celý text, ve Zprávách, Mailu, WhatsAppu, na Instagramu, v prohlížeči i v dalších aplikacích.\n\nSTAČÍ JEDNO KLEPNUTÍ\nVaše adresa. Váš e-mail. Platební údaje, odkaz na rezervaci, podpis, odpověď, kterou posíláte desetkrát denně. Uložíte jednou, vložíte kdekoli a každý řádek zůstane na svém místě.\n\nNEBO NAPIŠTE ZKRATKU\nDejte šabloně zkratku, třeba /addr. Napište ji na klávesnici Slashtype a změní se v celý text. Při psaní se nad klávesami objevují šablony, které se hodí.\n\nNAJDETE JI HNED\nHledejte podle názvu, zkratky nebo kteréhokoli slova z textu, přímo na klávesnici. Naposledy použité šablony jsou první.\n\nVÍC NEŽ OBYČEJNÝ TEXT\nPřidejte {date} nebo {time} a doplní se dnešní datum nebo čas. Přidejte {cursor} a budete psát dál přesně na tom místě.\n\nCO PÍŠETE, ZŮSTÁVÁ VE VAŠEM IPHONU\nSlashtype nikdy nežádá o plný přístup. Bez něj iOS nepustí klávesnici na internet, takže nic z toho, co píšete, nemůže vaše zařízení opustit. Nepotřebujete účet a nejsou tu žádné reklamy. V polích pro hesla používá iOS vždy vlastní klávesnici.\n\nZDARMA, NEBO BEZ OMEZENÍ ZA JEDNU PLATBU\n10 šablon je zdarma, na jak dlouho budete chtít. Chcete víc? Jedna platba omezení zruší. Žádné předplatné a Rodinné sdílení je v ceně.\n\nMÁTE MAC?\nSlashtype píše vaše šablony i na Macu. Připojte v nastavení svou knihovnu a stejné šablony budete mít i na této klávesnici. Je to nepovinné.\n\nPodmínky použití: https://slashtype.co/legal/terms\nZásady ochrany soukromí: https://slashtype.co/legal/privacy",
+  "iap": {
+   "name": "Šablony bez omezení",
+   "description": "Bez limitu šablon, zaplatíte jednou"
+  }
+ },
+ "hu": {
+  "name": "Slashtype: Sablon-billentyűzet",
+  "subtitle": "Szövegsablonok, gyors válaszok",
+  "keywords": "szöveg,szövegek,sablonok,válasz,üzenet,beillesztés,másolás,vágólap,rövidítés,gyorsszöveg,aláírás",
+  "promotionalText": "A címe, az aláírása, a válasz, amelyet naponta tízszer elküld: egy koppintás a billentyűzeten, és ott a teljes szöveg, bármelyik appban.",
+  "description": "Ne gépelje be mindig ugyanazt. A Slashtype egy billentyűzet az Ön saját sablonjaival: koppintson az egyikre, és ott a teljes szöveg az Üzenetekben, a Mailben, a WhatsAppban, az Instagramon, a böngészőben és a többi appban.\n\nEGY KOPPINTÁS, ÉS KÉSZ\nA lakcíme. Az e-mail-címe. Fizetési adatok, egy foglalási link, az aláírása, a válasz, amelyet naponta tízszer elküld. Mentse el egyszer, szúrja be bárhol, és minden sor a helyén marad.\n\nVAGY ÍRJA BE A RÖVIDÍTÉSÉT\nAdjon a sablonnak egy rövidítést, például: /addr. Írja be a Slashtype-billentyűzeten, és a teljes szöveg lesz belőle. Gépelés közben az egyező sablonok megjelennek a billentyűk felett.\n\nGYORSAN MEGTALÁLJA\nKeressen név, rövidítés vagy a szöveg bármelyik szava alapján, közvetlenül a billentyűzeten. A legutóbb használt sablonok állnak elöl.\n\nTÖBB, MINT EGYSZERŰ SZÖVEG\nA {date} vagy a {time} helyére a mai dátum vagy az idő kerül. Ahová a {cursor} kerül, pontosan ott írhat tovább.\n\nAMIT BEÍR, AZ IPHONE-JÁN MARAD\nA Slashtype soha nem kér teljes hozzáférést. Enélkül az iOS nem engedi a billentyűzetet az internetre, így semmi sem hagyhatja el az eszközét abból, amit beír. Nem kell hozzá fiók, és nincs reklám. A jelszómezőkben az iOS mindig a saját billentyűzetét használja.\n\nINGYEN, VAGY EGYETLEN FIZETÉSSEL KORLÁTLANUL\n10 sablon ingyenes, ameddig csak szeretné. Többre van szüksége? Egyetlen fizetés megszünteti a korlátot. Nincs előfizetés, és a Családi megosztás is benne van.\n\nVAN MACJE?\nA Slashtype a Macen is beírja a sablonjait. Csatlakoztassa a könyvtárát a beállításokban, és ugyanazok a sablonok ezen a billentyűzeten is ott lesznek. Ez nem kötelező.\n\nFelhasználási feltételek: https://slashtype.co/legal/terms\nAdatvédelmi szabályzat: https://slashtype.co/legal/privacy",
+  "iap": {
+   "name": "Korlátlan számú sablon",
+   "description": "Nincs sablonkorlát, egyszer kell fizetni"
+  }
+ },
+ "ro": {
+  "name": "Slashtype: Tastatură cu texte",
+  "subtitle": "Șabloane și răspunsuri rapide",
+  "keywords": "text,șablon,mesaje,scurtături,scurtătură,copiază,lipește,copiere,lipire,răspuns,semnătură,clipboard",
+  "promotionalText": "Adresa ta, semnătura, răspunsul pe care îl dai de zece ori pe zi: o atingere pe tastatură și ai tot textul, în orice aplicație.",
+  "description": "Nu mai scrie mereu același lucru. Slashtype este o tastatură cu propriile tale șabloane: atingi unul și ai tot textul, în Mesaje, Mail, WhatsApp, Instagram, browser și celelalte aplicații.\n\nO ATINGERE ȘI GATA\nAdresa de acasă. E-mailul tău. Datele de plată, un link de programare, semnătura, răspunsul pe care îl trimiți de zece ori pe zi. Salvezi o dată, inserezi oriunde, cu fiecare rând la locul lui.\n\nSAU SCRIE SCURTĂTURA\nDă-i șablonului o scurtătură, de exemplu /addr. Scrie-o pe tastatura Slashtype și devine textul întreg. În timp ce scrii, șabloanele potrivite apar deasupra tastelor.\n\nÎL GĂSEȘTI IMEDIAT\nCaută după nume, scurtătură sau orice cuvânt din text, direct pe tastatură. Cele folosite de curând apar primele.\n\nMAI MULT DECÂT TEXT SIMPLU\nAdaugă {date} sau {time} și în text apare data de azi sau ora. Adaugă {cursor} și scrii mai departe exact de acolo.\n\nCE SCRII RĂMÂNE PE IPHONE-UL TĂU\nSlashtype nu cere niciodată acces complet. Fără el, iOS nu lasă tastatura pe internet, așa că nimic din ce scrii nu poate părăsi dispozitivul tău. Nu ai nevoie de cont și nu există reclame. În câmpurile pentru parole, iOS folosește mereu propria tastatură.\n\nGRATUIT SAU NELIMITAT CU O SINGURĂ PLATĂ\n10 șabloane sunt gratuite, oricât timp vrei. Vrei mai multe? O singură plată elimină limita. Fără abonament, iar Partajarea familială este inclusă.\n\nAI UN MAC?\nSlashtype îți scrie șabloanele și pe Mac. Conectează-ți biblioteca din configurările aplicației, iar aceleași șabloane apar și pe această tastatură. Este opțional.\n\nTermeni de utilizare: https://slashtype.co/legal/terms\nPolitica de confidențialitate: https://slashtype.co/legal/privacy",
+  "iap": {
+   "name": "Șabloane nelimitate",
+   "description": "Fără limită de șabloane, plătești o dată"
+  }
+ },
+ "tr": {
+  "name": "Slashtype: Hazır Metin Klavye",
+  "subtitle": "Hızlı Yanıt, Kopyala Yapıştır",
+  "keywords": "mesaj,mesajlar,kısayol,kısaltma,şablon,pano,cevap,metinler,klavyesi,otomatik,yazı,imza,kayıtlı,ifade",
+  "promotionalText": "Adresiniz, imzanız, günde on kez verdiğiniz yanıt: klavyede tek dokunuşla metnin tamamı yazılır, hem de her uygulamada.",
+  "description": "Aynı şeyleri tekrar tekrar yazmayın. Slashtype, kendi hazır metinlerinizin bulunduğu bir klavyedir: birine dokunun, metnin tamamı Mesajlar’a, Mail’e, WhatsApp’a, Instagram’a, tarayıcınıza veya başka bir uygulamaya gelsin.\n\nTEK DOKUNUŞ YETER\nEv adresiniz. E-posta adresiniz. Ödeme bilgileri, randevu bağlantısı, imzanız, günde on kez gönderdiğiniz yanıt. Bir kez kaydedin, istediğiniz yere ekleyin; her satır yerli yerinde kalsın.\n\nYA DA KISALTMASINI YAZIN\nHazır metninize /addr gibi bir kısaltma verin. Slashtype klavyesinde yazdığınızda metnin tamamına dönüşür. Siz yazarken eşleşen hazır metinler tuşların üstünde belirir.\n\nARADIĞINIZI HEMEN BULUN\nDoğrudan klavyede, ada, kısaltmaya veya metindeki herhangi bir kelimeye göre arayın. Son kullandıklarınız en başta durur.\n\nDÜZ METİNDEN FAZLASI\n{date} veya {time} ekleyin, yerine bugünün tarihi veya saat gelsin. {cursor} ekleyin, yazmaya tam oradan devam edin.\n\nYAZDIKLARINIZ IPHONE’UNUZDA KALIR\nSlashtype asla Tam Erişim istemez. Bu izin olmadan iOS, klavyenin internete bağlanmasına izin vermez; yani yazdığınız hiçbir şey aygıtınızdan çıkamaz. Hesap gerekmez, reklam yoktur. Parola alanlarında iOS her zaman kendi klavyesini kullanır.\n\nÜCRETSİZ YA DA TEK ÖDEMEYLE SINIRSIZ\n10 hazır metin, istediğiniz sürece ücretsizdir. Daha fazlası mı lazım? Tek bir ödeme sınırı kaldırır. Abonelik yoktur, Aile Paylaşımı dahildir.\n\nMAC’İNİZ VAR MI?\nSlashtype hazır metinlerinizi Mac’te de yazar. Ayarlar’dan kitaplığınızı bağlayın, aynı hazır metinler bu klavyede de olsun. Bu isteğe bağlıdır.\n\nKullanım koşulları: https://slashtype.co/legal/terms\nGizlilik politikası: https://slashtype.co/legal/privacy",
+  "iap": {
+   "name": "Sınırsız hazır metin",
+   "description": "Hazır metin sınırı yok, tek ödeme"
+  }
+ },
+ "fi": {
+  "name": "Slashtype: Näppäimistö",
+  "subtitle": "Tekstipohjat ja pikavastaukset",
+  "keywords": "teksti,tekstit,viesti,viestit,vastaus,pohja,viestipohja,lyhenne,kopioi,liitä,leikepöytä,pikateksti",
+  "promotionalText": "Osoitteesi, allekirjoituksesi, vastaus, jonka annat kymmenen kertaa päivässä: yksi napautus näppäimistöllä kirjoittaa koko tekstin, kaikissa sovelluksissa.",
+  "description": "Älä kirjoita samaa yhä uudelleen. Slashtype on näppäimistö, jossa ovat omat tekstipohjasi: napauta yhtä, ja koko teksti on paikallaan Viesteissä, Mailissa, WhatsAppissa, Instagramissa, selaimessa ja muissa sovelluksissa.\n\nYKSI NAPAUTUS RIITTÄÄ\nKotiosoitteesi. Sähköpostiosoitteesi. Maksutiedot, varauslinkki, allekirjoitus, vastaus, jonka lähetät kymmenen kertaa päivässä. Tallenna se kerran ja lisää se minne vain, jokainen rivi paikallaan.\n\nTAI KIRJOITA LYHENNE\nAnna tekstipohjalle lyhenne, kuten /addr. Kirjoita se Slashtype-näppäimistöllä, niin se muuttuu koko tekstiksi. Kun kirjoitat, sopivat tekstipohjat näkyvät näppäinten yläpuolella.\n\nLÖYDÄT SEN HETI\nHae nimellä, lyhenteellä tai millä tahansa tekstin sanalla suoraan näppäimistöllä. Viimeksi käyttämäsi ovat ensimmäisinä.\n\nENEMMÄN KUIN PELKKÄÄ TEKSTIÄ\nLisää {date} tai {time}, niin tekstiin tulee päivämäärä tai kellonaika. Lisää {cursor}, niin jatkat kirjoittamista juuri siitä.\n\nKIRJOITTAMASI PYSYY IPHONESSASI\nSlashtype ei koskaan pyydä täyttä käyttöoikeutta. Ilman sitä iOS ei päästä näppäimistöä internetiin, joten mikään kirjoittamasi ei voi lähteä laitteestasi. Et tarvitse tiliä, eikä mainoksia ole. Salasanakentissä iOS käyttää aina omaa näppäimistöään.\n\nILMAINEN, TAI RAJATON YHDELLÄ MAKSULLA\n10 tekstipohjaa on ilmaisia niin pitkään kuin haluat. Tarvitsetko enemmän? Yksi maksu poistaa rajan. Ei tilausta, ja Perhejako sisältyy hintaan.\n\nONKO SINULLA MAC?\nSlashtype kirjoittaa tekstipohjasi myös Macilla. Yhdistä kirjastosi asetuksissa, niin samat tekstipohjat ovat myös tällä näppäimistöllä. Tämä on vapaaehtoista.\n\nKäyttöehdot: https://slashtype.co/legal/terms\nTietosuojakäytäntö: https://slashtype.co/legal/privacy",
+  "iap": {
+   "name": "Rajattomasti tekstipohjia",
+   "description": "Ei rajaa tekstipohjille, maksat kerran"
+  }
+ },
+ "sv": {
+  "name": "Slashtype: Tangentbord & text",
+  "subtitle": "Textgenvägar och snabbsvar",
+  "keywords": "textmallar,textsnuttar,mallar,klistra,kopiera,urklipp,fraser,förkortning,genvägar,autotext,snippet",
+  "promotionalText": "Din adress, din hälsning, svaret du ger tio gånger om dagen: ett tryck på tangentbordet skriver det åt dig, i alla appar.",
+  "description": "Slipp skriva samma sak om och om igen. Slashtype är ett tangentbord med dina egna textsnuttar: tryck på en så står hela texten där, i Meddelanden, Mail, WhatsApp, Instagram, webbläsaren och dina andra appar.\n\nETT TRYCK OCH TEXTEN ÄR DÄR\nDin hemadress. Din mejladress. Betalningsuppgifter, en bokningslänk, en avslutning, svaret du skickar tio gånger om dagen. Spara en gång och tryck var du vill, med varje rad på sin plats.\n\nELLER SKRIV FÖRKORTNINGEN\nGe en textsnutt en förkortning, till exempel /addr. Skriv den på Slashtypes tangentbord så blir den till hela texten. Medan du skriver visas textsnuttarna som passar ovanför tangenterna.\n\nHITTA SNABBT\nSök på namn, förkortning eller vilket ord som helst i texten, direkt på tangentbordet. De du använde senast kommer först.\n\nMER ÄN BARA TEXT\nLägg till {date} eller {time} så fylls dagens datum eller klockslaget i. Lägg till {cursor} så fortsätter du skriva precis där.\n\nDET DU SKRIVER STANNAR PÅ DIN IPHONE\nSlashtype ber aldrig om full åtkomst. Utan den ger iOS inte ett tangentbord något internet, så inget du skriver kan lämna din enhet. Du behöver inget konto och det finns ingen reklam. I lösenordsfält använder iOS alltid sitt eget tangentbord.\n\nGRATIS, ELLER OBEGRÄNSAT FÖR EN BETALNING\n10 textsnuttar är gratis så länge du vill. Vill du ha fler? Lås upp obegränsat med textsnuttar med en enda betalning. Ingen prenumeration, och Familjedelning ingår.\n\nHAR DU EN MAC?\nSlashtype skriver dina textsnuttar på Mac också. Anslut ditt bibliotek i appens inställningar, så finns samma textsnuttar på det här tangentbordet. Det är frivilligt.\n\nAnvändarvillkor: https://slashtype.co/legal/terms\nIntegritetspolicy: https://slashtype.co/legal/privacy",
+  "iap": {
+   "name": "Obegränsat med textsnuttar",
+   "description": "Ingen gräns för textsnuttar, betala en gång"
+  }
+ },
+ "da": {
+  "name": "Slashtype: Tastatur og tekster",
+  "subtitle": "Standardtekster & hurtige svar",
+  "keywords": "tekstgenveje,skabeloner,tekst,genvej,kopier,indsæt,udklip,fraser,forkortelser,autotekst,snippet",
+  "promotionalText": "Din adresse, din hilsen, svaret, du giver ti gange om dagen: Ét tryk på tastaturet skriver det for dig, i alle apps.",
+  "description": "Slip for at skrive det samme igen og igen. Slashtype er et tastatur med dine egne standardtekster: Tryk på en, så står hele teksten der, i Beskeder, Mail, WhatsApp, Instagram, din browser og dine andre apps.\n\nÉT TRYK, OG TEKSTEN ER DER\nDin hjemmeadresse. Din e-mail. Betalingsoplysninger, et bookinglink, en afslutning, svaret, du sender ti gange om dagen. Gem det én gang, og tryk, hvor du vil, med hver linje på sin plads.\n\nELLER SKRIV FORKORTELSEN\nGiv en standardtekst en forkortelse, f.eks. /addr. Skriv den på Slashtype-tastaturet, så bliver den til teksten. Mens du skriver, vises de standardtekster, der passer, over tasterne.\n\nFIND DEN HURTIGT\nSøg på navn, forkortelse eller et hvilket som helst ord i teksten, direkte på tastaturet. Dem, du har brugt senest, kommer først.\n\nMERE END BARE TEKST\nTilføj {date} eller {time}, så bliver dags dato eller klokkeslættet sat ind. Tilføj {cursor}, så skriver du videre præcis dér.\n\nDET, DU SKRIVER, BLIVER PÅ DIN IPHONE\nSlashtype beder aldrig om fuld adgang. Uden den giver iOS ikke et tastatur internet, så intet af det, du skriver, kan forlade din enhed. Du behøver ingen konto, og der er ingen reklamer. I felter til adgangskoder bruger iOS altid sit eget tastatur.\n\nGRATIS, ELLER UBEGRÆNSET FOR ÉN BETALING\n10 standardtekster er gratis, så længe du vil. Vil du have flere? Lås op for ubegrænsede standardtekster med én betaling. Intet abonnement, og Familiedeling er med.\n\nHAR DU EN MAC?\nSlashtype skriver også dine standardtekster på Mac. Tilslut dit bibliotek i appens indstillinger, så er de samme standardtekster på dette tastatur. Det er valgfrit.\n\nVilkår for brug: https://slashtype.co/legal/terms\nPrivatlivspolitik: https://slashtype.co/legal/privacy",
+  "iap": {
+   "name": "Ubegrænsede standardtekster",
+   "description": "Standardtekster uden grænse, betal én gang"
+  }
+ },
+ "no": {
+  "name": "Slashtype: Tastatur og tekster",
+  "subtitle": "Tekstsnarveier og hurtigsvar",
+  "keywords": "tekstsnutter,tekstmaler,tekst,snarvei,svar,kopier,lim,utklipp,fraser,forkortelser,autotekst,snippet",
+  "promotionalText": "Adressen din, hilsenen din, svaret du gir ti ganger om dagen: Ett trykk på tastaturet skriver det for deg, i alle apper.",
+  "description": "Slipp å skrive det samme om og om igjen. Slashtype er et tastatur med dine egne tekstsnutter: Trykk på en, så står hele teksten der, i Meldinger, Mail, WhatsApp, Instagram, nettleseren og de andre appene dine.\n\nETT TRYKK, OG TEKSTEN ER DER\nHjemmeadressen din. E-postadressen din. Betalingsinformasjon, en bookinglenke, en avslutning, svaret du sender ti ganger om dagen. Lagre det én gang og trykk hvor du vil, med hver linje på plass.\n\nELLER SKRIV FORKORTELSEN\nGi en tekstsnutt en forkortelse, for eksempel /addr. Skriv den på Slashtype-tastaturet, så blir den til hele teksten. Mens du skriver, vises tekstsnuttene som passer, over tastene.\n\nFINN DEN RASKT\nSøk på navn, forkortelse eller et hvilket som helst ord i teksten, rett på tastaturet. De du brukte sist, kommer først.\n\nMER ENN BARE TEKST\nLegg til {date} eller {time}, så fylles dagens dato eller klokkeslettet inn. Legg til {cursor}, så skriver du videre akkurat der.\n\nDET DU SKRIVER, BLIR PÅ IPHONEN DIN\nSlashtype ber aldri om full tilgang. Uten den gir ikke iOS et tastatur internett, så ingenting av det du skriver, kan forlate enheten din. Du trenger ingen konto, og det er ingen reklame. I passordfelt bruker iOS alltid sitt eget tastatur.\n\nGRATIS, ELLER UBEGRENSET FOR ÉN BETALING\n10 tekstsnutter er gratis så lenge du vil. Vil du ha flere? Lås opp ubegrenset med tekstsnutter med én betaling. Ikke noe abonnement, og Familiedeling er med.\n\nHAR DU EN MAC?\nSlashtype skriver tekstsnuttene dine på Mac også. Koble til biblioteket ditt i appens innstillinger, så er de samme tekstsnuttene på dette tastaturet. Det er valgfritt.\n\nVilkår for bruk: https://slashtype.co/legal/terms\nPersonvern: https://slashtype.co/legal/privacy",
+  "iap": {
+   "name": "Ubegrenset med tekstsnutter",
+   "description": "Ingen grense for tekstsnutter, betal én gang"
+  }
+ },
+ "id": {
+  "name": "Slashtype: Keyboard Auto Text",
+  "subtitle": "Template Chat & Balasan Cepat",
+  "keywords": "copy,paste,salin,tempel,teks,pesan,pintasan,balas,otomatis,papan,ketik,kalimat,jawaban,snippet",
+  "promotionalText": "Alamat Anda, salam penutup, jawaban yang Anda berikan sepuluh kali sehari: cukup sekali ketuk di keyboard, di semua aplikasi.",
+  "description": "Tidak perlu lagi mengetik hal yang sama berulang kali. Slashtype adalah keyboard berisi template Anda sendiri: ketuk salah satu, dan seluruh teksnya langsung muncul, di Pesan, Mail, WhatsApp, Instagram, browser, dan aplikasi Anda yang lain.\n\nSEKALI KETUK, TEKSNYA MUNCUL\nAlamat rumah Anda. Email Anda. Info pembayaran, tautan booking, salam penutup, balasan yang Anda kirim sepuluh kali sehari. Simpan sekali, ketuk di mana saja, dan setiap baris tetap di tempatnya.\n\nATAU KETIK PINTASANNYA\nBeri template sebuah pintasan, misalnya /addr. Ketik di keyboard Slashtype, dan pintasan itu berubah menjadi teksnya. Selama Anda mengetik, template yang cocok muncul di atas tombol.\n\nCEPAT DITEMUKAN\nCari berdasarkan nama, pintasan, atau kata apa pun dalam teks, langsung di keyboard. Yang terakhir Anda pakai muncul paling depan.\n\nLEBIH DARI SEKADAR TEKS\nTambahkan {date} atau {time}, dan tanggal hari ini atau jam terisi otomatis. Tambahkan {cursor}, dan Anda lanjut mengetik tepat di sana.\n\nYANG ANDA KETIK TETAP DI IPHONE ANDA\nSlashtype tidak pernah meminta Akses Penuh. Tanpa izin itu, iOS tidak memberi keyboard akses internet, jadi tidak ada ketikan Anda yang bisa keluar dari perangkat. Tidak perlu akun dan tidak ada iklan. Di kolom kata sandi, iOS selalu memakai keyboard bawaannya.\n\nGRATIS, ATAU TANPA BATAS DENGAN SEKALI BAYAR\n10 template gratis selama yang Anda mau. Ingin lebih banyak? Buka template tanpa batas dengan sekali bayar. Tanpa langganan, dan sudah termasuk Keluarga Berbagi.\n\nANDA PUNYA MAC?\nSlashtype juga mengetikkan template Anda di Mac. Hubungkan pustaka Anda di pengaturan aplikasi, dan template yang sama ada di keyboard ini. Ini opsional.\n\nPersyaratan Penggunaan: https://slashtype.co/legal/terms\nKebijakan Privasi: https://slashtype.co/legal/privacy",
+  "iap": {
+   "name": "Template tanpa batas",
+   "description": "Jumlah template tanpa batas, sekali bayar"
+  }
+ },
+ "vi": {
+  "name": "Slashtype: Bàn phím gõ tắt",
+  "subtitle": "Tin nhắn mẫu & trả lời nhanh",
+  "keywords": "văn bản,sao chép,dán,copy,paste,tự động,viết,soạn,lưu sẵn,đoạn,câu,chữ ký,địa chỉ,auto text,snippet",
+  "promotionalText": "Địa chỉ của bạn, lời kết, câu trả lời bạn gửi mười lần một ngày: chạm một lần trên bàn phím là có ngay, trong mọi ứng dụng.",
+  "description": "Đừng gõ đi gõ lại cùng một nội dung nữa. Slashtype là bàn phím chứa các văn bản mẫu của riêng bạn: chạm vào một mẫu là cả đoạn văn bản hiện ra, trong Tin nhắn, Mail, WhatsApp, Instagram, trình duyệt và các ứng dụng khác của bạn.\n\nCHẠM MỘT LẦN LÀ CÓ NGAY\nĐịa chỉ nhà. Email. Thông tin chuyển khoản, link đặt lịch, lời kết, câu trả lời bạn gửi mười lần một ngày. Lưu một lần, chạm ở đâu cũng được, dòng nào vẫn ở đúng chỗ dòng đó.\n\nHOẶC GÕ TỪ VIẾT TẮT\nĐặt cho văn bản mẫu một từ viết tắt, ví dụ /diachi. Gõ từ đó trên bàn phím Slashtype là có ngay cả đoạn văn bản. Trong lúc bạn gõ, các văn bản mẫu phù hợp hiện ra phía trên các phím.\n\nTÌM THẬT NHANH\nTìm theo tên, từ viết tắt hoặc bất kỳ từ nào trong nội dung, ngay trên bàn phím. Mẫu nào vừa dùng gần đây sẽ đứng trước.\n\nKHÔNG CHỈ LÀ CHỮ CÓ SẴN\nThêm {date} hoặc {time} để tự điền ngày hôm nay hoặc giờ hiện tại. Thêm {cursor} để gõ tiếp ở đúng chỗ đó.\n\nNHỮNG GÌ BẠN GÕ Ở LẠI TRÊN IPHONE\nSlashtype không bao giờ xin quyền truy cập đầy đủ. Không có quyền đó, iOS không cho bàn phím kết nối internet, nên không có gì bạn gõ có thể rời khỏi thiết bị. Không cần tài khoản và không có quảng cáo. Trong ô mật khẩu, iOS luôn dùng bàn phím của chính iOS.\n\nMIỄN PHÍ, HOẶC KHÔNG GIỚI HẠN VỚI MỘT LẦN TRẢ TIỀN\n10 văn bản mẫu miễn phí, dùng bao lâu cũng được. Cần nhiều hơn? Trả tiền một lần để lưu văn bản mẫu không giới hạn. Không phải gói đăng ký, và có sẵn Chia sẻ trong gia đình.\n\nBẠN CÓ MÁY MAC?\nSlashtype cũng gõ văn bản mẫu của bạn trên máy Mac. Kết nối thư viện trong phần cài đặt của ứng dụng để có cùng các văn bản mẫu đó trên bàn phím này. Việc này là tùy chọn.\n\nĐiều khoản sử dụng: https://slashtype.co/legal/terms\nChính sách quyền riêng tư: https://slashtype.co/legal/privacy",
+  "iap": {
+   "name": "Văn bản mẫu không giới hạn",
+   "description": "Không giới hạn số mẫu, chỉ trả tiền một lần"
+  }
+ },
+ "pt-PT": {
+  "name": "Slashtype: Teclado com atalhos",
+  "subtitle": "Textos e respostas rápidas",
+  "keywords": "modelos,copiar,colar,texto,mensagens,frases,prontas,assinatura,abreviaturas,autotexto,snippet",
+  "promotionalText": "A sua morada, a sua despedida, a resposta que dá dez vezes por dia: um toque no teclado escreve tudo por si, em todas as apps.",
+  "description": "Deixe de escrever sempre o mesmo. O Slashtype é um teclado com os seus próprios modelos de texto: toque num e o texto aparece completo, em Mensagens, Mail, WhatsApp, Instagram, no navegador e nas suas outras apps.\n\nUM TOQUE E JÁ ESTÁ ESCRITO\nA sua morada. O seu e-mail. Dados de pagamento, um link de marcação, uma despedida, a resposta que envia dez vezes por dia. Guarde uma vez e toque onde quiser, com cada linha no seu lugar.\n\nOU ESCREVA O ATALHO\nDê a um modelo um atalho, por exemplo, /addr. Escreva-o no teclado Slashtype e ele transforma-se no texto. Enquanto escreve, os modelos que correspondem aparecem acima das teclas.\n\nENCONTRE DEPRESSA\nPesquise por nome, atalho ou qualquer palavra do texto, no próprio teclado. Os que utilizou mais recentemente aparecem primeiro.\n\nMAIS DO QUE TEXTO SIMPLES\nAdicione {date} ou {time} e a data de hoje ou a hora é preenchida. Adicione {cursor} e continua a escrever exatamente ali.\n\nO QUE ESCREVE FICA NO SEU IPHONE\nO Slashtype nunca pede acesso total. Sem ele, o iOS não dá internet a um teclado, por isso nada do que escreve pode sair do seu dispositivo. Não precisa de conta e não há anúncios. Nos campos de palavra-passe, o iOS utiliza sempre o seu próprio teclado.\n\nGRÁTIS, OU SEM LIMITE COM UM ÚNICO PAGAMENTO\n10 modelos são gratuitos durante o tempo que quiser. Quer mais? Desbloqueie modelos ilimitados com um único pagamento. Sem subscrição e com Partilha com a família incluída.\n\nTEM UM MAC?\nO Slashtype também escreve os seus modelos no Mac. Associe a sua biblioteca nas definições da app e tem os mesmos modelos neste teclado. É opcional.\n\nTermos de utilização: https://slashtype.co/legal/terms\nPolítica de privacidade: https://slashtype.co/legal/privacy",
+  "iap": {
+   "name": "Modelos ilimitados",
+   "description": "Sem limite de modelos, um único pagamento"
+  }
  }
 }

@@ -3,12 +3,14 @@
 
   asc.py listing            words in every language of listing.json, category, age answers, rights, free app, where it is offered
   asc.py purchase           the one in-app purchase: words, price, places
-  asc.py pictures <dir>     the framed PNGs of <dir>: iphone-*.png in the 6.9" slot, ipad-*.png in the 13" slot
+  asc.py pictures <dir>     the framed pictures of <dir>/<store language>/: iphone-* in the 6.9" slot, ipad-* in the 13" slot
   asc.py iap-picture <png>  what App Review sees beside the purchase
   asc.py review             notes for App Review, with the contact of Slashtype's Mac app
   asc.py build <number>     that processed build on the version being prepared
   asc.py submit             the version and the purchase to App Review
   asc.py state              what Apple holds now
+  asc.py update <version> <build> <dir>   a new version from start to submission, once the one before is on sale: the version,
+                            its words with What's New (whats-new.json), the pictures, the build, App Review
 """
 import hashlib, json, os, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -17,6 +19,7 @@ BASE = f"{os.environ['FOUNDEN_BACKEND_URL']}/enterprise/companies/{os.environ['F
 APP, MAC_APP, PRODUCT, USD = "6850892977", "6846371021", "co.slashtype.ios.unlimited", 9.99
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORDS = json.load(open(os.path.join(HERE, "listing.json")))
+NEWS = json.load(open(os.path.join(HERE, "whats-new.json")))
 # Mainland China asks for an ICP filing number.
 CLOSED = {"CHN"}
 
@@ -50,6 +53,7 @@ def places():
 
 def words():
     v, i = version(), info()
+    first = len(call("GET", f"v1/apps/{APP}/appStoreVersions?filter[platform]=IOS")["data"]) == 1  # an app's first version has no news
     patch("apps", APP, {"contentRightsDeclaration": "DOES_NOT_USE_THIRD_PARTY_CONTENT"})
     patch("appInfos", i, relationships={"primaryCategory": rel("appCategories", "UTILITIES"), "secondaryCategory": rel("appCategories", "PRODUCTIVITY")})
     patch("appStoreVersions", v, {"copyright": "2026 O-mega Enterprise, Inc.", "releaseType": "AFTER_APPROVAL"})
@@ -59,6 +63,7 @@ def words():
         a = {"name": w["name"], "subtitle": w["subtitle"], "privacyPolicyUrl": "https://slashtype.co/legal/privacy"}
         b = {**{k: w[k] for k in ("description", "keywords", "promotionalText")}, "supportUrl": "https://slashtype.co/contact", "marketingUrl": "https://slashtype.co"}
         patch("appInfoLocalizations", names[loc], a) if loc in names else make("appInfoLocalizations", {"locale": loc, **a}, {"appInfo": rel("appInfos", i)})
+        if not first: b["whatsNew"] = NEWS[loc]
         texts = texts if loc in texts else {l["attributes"]["locale"]: l["id"] for l in call("GET", f"v1/appStoreVersions/{v}/appStoreVersionLocalizations?limit=50")["data"]}
         patch("appStoreVersionLocalizations", texts[loc], b) if loc in texts else make("appStoreVersionLocalizations", {"locale": loc, **b}, {"appStoreVersion": rel("appStoreVersions", v)})
         print("words", loc, flush=True)
@@ -126,11 +131,15 @@ def upload(kind, body, data):
     patch(kind, made["id"], {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()})
     return made["id"]
 
-def pictures(folder, loc="en-US"):
+def pictures(folder):
+    """One language after another, four at once; a store language without a folder shows the English pictures."""
+    together([lambda l=l: one_language(os.path.join(folder, l), l) for l in sorted(os.listdir(folder)) if l in WORDS])
+
+def one_language(folder, loc):
     text = next(l["id"] for l in call("GET", f"v1/appStoreVersions/{version()}/appStoreVersionLocalizations?limit=50")["data"] if l["attributes"]["locale"] == loc)
     sets = {s["attributes"]["screenshotDisplayType"]: s["id"] for s in call("GET", f"v1/appStoreVersionLocalizations/{text}/appScreenshotSets")["data"]}
     for kind, slot in (("iphone", "APP_IPHONE_67"), ("ipad", "APP_IPAD_PRO_3GEN_129")):
-        names = sorted(f for f in os.listdir(folder) if f.startswith(kind) and f.endswith(".png"))
+        names = sorted(f for f in os.listdir(folder) if f.startswith(kind) and f.endswith((".png", ".jpg")))
         if not names: continue
         s = sets.get(slot) or make("appScreenshotSets", {"screenshotDisplayType": slot}, {"appStoreVersionLocalization": rel("appStoreVersionLocalizations", text)})["id"]
         for old in call("GET", f"v1/appScreenshotSets/{s}/appScreenshots")["data"]: call("DELETE", f"v1/appScreenshots/{old['id']}")
@@ -138,8 +147,8 @@ def pictures(folder, loc="en-US"):
         for name in names:
             data = open(os.path.join(folder, name), "rb").read()
             ids.append(upload("appScreenshots", {"attributes": {"fileName": name, "fileSize": len(data)}, "relationships": {"appScreenshotSet": rel("appScreenshotSets", s)}}, data))
-            print("picture", name, flush=True)
         call("PATCH", f"v1/appScreenshotSets/{s}/relationships/appScreenshots", {"data": [{"type": "appScreenshots", "id": i} for i in ids]})
+    return f"pictures {loc}"
 
 def iap_picture(path):
     p = purchases()[0]; data = open(path, "rb").read()
@@ -182,6 +191,13 @@ def submit():
             if "try again later" not in str(e) or turn == 3: raise
             time.sleep(12)  # Apple is still preparing the version
 
+def update(name, number, folder):
+    held = call("GET", f"v1/apps/{APP}/appStoreVersions?filter[platform]=IOS")["data"]
+    if held[0]["attributes"]["versionString"] != name:
+        if held[0]["attributes"]["appVersionState"] != "READY_FOR_DISTRIBUTION": raise SystemExit(f"{held[0]['attributes']['versionString']} is {held[0]['attributes']['appVersionState']}: wait until it is on sale")
+        make("appStoreVersions", {"platform": "IOS", "versionString": name, "releaseType": "AFTER_APPROVAL"}, {"app": rel("apps", APP)})
+    print(words()); purchase(); pictures(folder); review(); build(number); submit()
+
 def state():
     for x in call("GET", f"v1/apps/{APP}/appStoreVersions?include=build")["data"]:
         print("version", x["attributes"]["versionString"], x["attributes"]["appVersionState"], "build", (x["relationships"].get("build", {}).get("data") or {}).get("id"))
@@ -193,4 +209,4 @@ def state():
 
 if __name__ == "__main__":
     step, rest = sys.argv[1], sys.argv[2:]
-    {"listing": lambda: together((words, age, free, offered)), "purchase": purchase, "pictures": pictures, "iap-picture": iap_picture, "review": review, "build": build, "submit": submit, "state": state}[step](*rest)
+    {"listing": lambda: together((words, age, free, offered)), "purchase": purchase, "pictures": pictures, "iap-picture": iap_picture, "review": review, "build": build, "submit": submit, "update": update, "state": state}[step](*rest)

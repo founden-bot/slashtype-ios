@@ -12,5 +12,9 @@ The project file is made from `project.yml` with [XcodeGen](https://github.com/y
 
 1. Raise `MARKETING_VERSION` in `project.yml` for a version people will see. The build number is the workflow's run number.
 2. Run the `build` workflow (`.github/workflows/build.yml`). `app` makes `Slashtype.ipa`; `iphone` and `ipad` name the tests to run there (`rules` for the unit tests, the names in `UITests/WalkTests.swift` for the walks). Everything it makes is on the release `build-<run number>`: the app, and the pictures of every screen.
-3. `testStorePictures` makes the App Store pictures; `scripts/frame-pictures.swift <folder of store-*.png> <out folder>` puts the headlines on them.
-4. The app is signed when it is uploaded. `store/asc.py` keeps the store page: `listing`, `purchase`, `pictures <folder>`, `iap-picture <png>`, `review`, `build <number>`, `submit`, `state`. The words are in `store/listing.json`, what App Review is told in `store/review-notes.txt`.
+3. The workflow's `pictures` input makes the App Store pictures in every language it names (`scripts/pictures.sh`, invented people of `store/samples.json`); `scripts/frame-pictures.swift <folder of *store-*.png> <out folder> <language>` puts the headlines of `store/headlines.json` on them.
+4. The app is signed when it is uploaded. `store/asc.py` keeps the store page, step by step or as one `update <version> <build> <folder of pictures>`. The words are in `store/listing.json` and `store/whats-new.json`, what App Review is told in `store/review-notes.txt`.
+
+## Languages
+
+29. `Resources/Strings/<language>.lproj` holds the app's and the keyboard's words, `Shared/Alphabet.swift` the letters on the keys and `App/Keywords.swift` the suggested keywords where people have other letters than Latin ones.
