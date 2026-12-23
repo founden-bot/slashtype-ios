@@ -1,5 +1,5 @@
 // App Store pictures: each raw simulator capture set on the brand red with a headline above it, at the capture's own
-// size (6.9" iPhone, 13" iPad). Usage: frame-pictures <raw dir> <out dir> [language]   (iphone-store-01.png -> iphone-01.png)
+// size (6.9" iPhone, 13" iPad). Usage: frame-pictures <raw dir> <out dir> [language]   (iphone-ru-store-01.png -> iphone-01.jpg)
 import CoreGraphics
 import CoreText
 import Foundation
@@ -43,9 +43,10 @@ for name in try FileManager.default.contentsOfDirectory(atPath: raw.path).sorted
     ctx.interpolationQuality = .high
     ctx.draw(shot, in: box)
     ctx.restoreGState()
-    let file = name.replacingOccurrences(of: "-store", with: "")
-    let dest = CGImageDestinationCreateWithURL(out.appendingPathComponent(file) as CFURL, UTType.png.identifier as CFString, 1, nil)!
-    CGImageDestinationAddImage(dest, ctx.makeImage()!, nil)
+    // iphone-ru-store-01.png -> iphone-01.jpg
+    let file = name.prefix { $0 != "-" } + "-" + name.suffix(6).prefix(2) + ".jpg"
+    let dest = CGImageDestinationCreateWithURL(out.appendingPathComponent(String(file)) as CFURL, UTType.jpeg.identifier as CFString, 1, nil)!
+    CGImageDestinationAddImage(dest, ctx.makeImage()!, [kCGImageDestinationLossyCompressionQuality: 0.88] as CFDictionary)
     precondition(CGImageDestinationFinalize(dest))
     print("framed", file)
 }
