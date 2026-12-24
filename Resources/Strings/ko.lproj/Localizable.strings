@@ -65,7 +65,7 @@
 "Terms of use" = "이용약관";
 "Done" = "완료";
 "Your code" = "연결 코드";
-"Sign in on slashtype.co and confirm that you see this code. Then your snippets appear here." = "slashtype.co에 로그인하고 이 코드가 보이는지 확인해 주세요. 그러면 상용구가 여기에 나타나요.";
+"Sign in on slashtype.co and type this code there. Then your snippets appear here." = "slashtype.co에 로그인하고 그 페이지에 이 코드를 입력해 주세요. 그러면 상용구가 여기에 나타나요.";
 "Continue on slashtype.co" = "slashtype.co에서 계속하기";
 "Not connected" = "연결하지 못했어요";
 "Check your internet connection and try again." = "인터넷 연결을 확인하고 다시 시도해 주세요.";

@@ -66,7 +66,7 @@ struct ConnectView: View {
                 if let pairing {
                     Text("Your code").font(.headline).foregroundStyle(.secondary)
                     Text(pairing.code).font(.system(.largeTitle, design: .monospaced).weight(.bold)).textSelection(.enabled)
-                    Text("Sign in on slashtype.co and confirm that you see this code. Then your snippets appear here.").multilineTextAlignment(.center).foregroundStyle(.secondary)
+                    Text("Sign in on slashtype.co and type this code there. Then your snippets appear here.").multilineTextAlignment(.center).foregroundStyle(.secondary)
                     Button { browsing = true } label: { Text("Continue on slashtype.co").fontWeight(.semibold).frame(maxWidth: .infinity).padding(.vertical, 6) }
                         .buttonStyle(.borderedProminent).controlSize(.large)
                 } else if failed {

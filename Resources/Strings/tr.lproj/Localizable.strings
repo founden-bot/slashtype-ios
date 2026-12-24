@@ -65,7 +65,7 @@
 "Terms of use" = "Kullanım koşulları";
 "Done" = "Bitti";
 "Your code" = "Kodunuz";
-"Sign in on slashtype.co and confirm that you see this code. Then your snippets appear here." = "slashtype.co üzerinde oturum açın ve bu kodu gördüğünüzü onaylayın. Ardından hazır metinleriniz burada görünür.";
+"Sign in on slashtype.co and type this code there. Then your snippets appear here." = "slashtype.co üzerinde oturum açın ve bu kodu oraya yazın. Ardından hazır metinleriniz burada görünür.";
 "Continue on slashtype.co" = "slashtype.co üzerinde devam et";
 "Not connected" = "Bağlantı kurulamadı";
 "Check your internet connection and try again." = "İnternet bağlantınızı kontrol edip yeniden deneyin.";

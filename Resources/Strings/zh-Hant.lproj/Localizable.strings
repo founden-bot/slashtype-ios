@@ -65,7 +65,7 @@
 "Terms of use" = "使用條款";
 "Done" = "完成";
 "Your code" = "你的代碼";
-"Sign in on slashtype.co and confirm that you see this code. Then your snippets appear here." = "請登入 slashtype.co，並確認你看到的是這組代碼。接著你的常用文字就會出現在這裡。";
+"Sign in on slashtype.co and type this code there. Then your snippets appear here." = "請登入 slashtype.co，並在頁面上輸入這組代碼。接著你的常用文字就會出現在這裡。";
 "Continue on slashtype.co" = "前往 slashtype.co 繼續";
 "Not connected" = "無法連接";
 "Check your internet connection and try again." = "請檢查網路連線，再試一次。";

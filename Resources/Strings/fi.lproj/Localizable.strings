@@ -65,7 +65,7 @@
 "Terms of use" = "Käyttöehdot";
 "Done" = "Valmis";
 "Your code" = "Koodisi";
-"Sign in on slashtype.co and confirm that you see this code. Then your snippets appear here." = "Kirjaudu osoitteessa slashtype.co ja vahvista, että näet tämän koodin. Sitten tekstipohjasi ilmestyvät tänne.";
+"Sign in on slashtype.co and type this code there. Then your snippets appear here." = "Kirjaudu osoitteessa slashtype.co ja kirjoita tämä koodi siellä. Sitten tekstipohjasi ilmestyvät tänne.";
 "Continue on slashtype.co" = "Jatka osoitteessa slashtype.co";
 "Not connected" = "Ei yhteyttä";
 "Check your internet connection and try again." = "Tarkista internetyhteytesi ja yritä uudelleen.";
