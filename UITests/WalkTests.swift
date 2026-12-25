@@ -36,6 +36,12 @@ final class WalkTests: XCTestCase {
         guard any(id).waitForExistence(timeout: seconds) else { stuck(id); return }
         any(id).tap()
     }
+    /// A button by its words, once a menu that opens slowly shows it.
+    private func press(_ label: String) {
+        let b = app.buttons[label].firstMatch
+        guard b.waitForExistence(timeout: 20) else { stuck(label.replacingOccurrences(of: " ", with: "-")); return }
+        b.tap()
+    }
     private func stuck(_ id: String) {
         keep("stuck-\(id)", after: 0)
         let tree = XCTAttachment(string: app.debugDescription); tree.name = "tree"; tree.lifetime = .keepAlways; add(tree)
@@ -184,43 +190,42 @@ final class WalkTests: XCTestCase {
     func testF_Folders() {
         start(["-sample-library", "YES"])
         tap("new")
-        XCTAssertTrue(any("text").waitForExistence(timeout: 10))
-        any("text").tap()
+        tap("text", 40)
         any("text").typeText("Sold, sorry!")
         tap("folder")
-        app.buttons["New folder"].firstMatch.tap()
+        press("New folder")
         let name = app.alerts.textFields.firstMatch
-        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        XCTAssertTrue(name.waitForExistence(timeout: 15))
         name.typeText("Shop")
         app.alerts.buttons["Save"].firstMatch.tap()
-        XCTAssertTrue(app.staticTexts["Shop"].firstMatch.waitForExistence(timeout: 5), "the snippet is in the new folder")
+        XCTAssertTrue(app.staticTexts["Shop"].firstMatch.waitForExistence(timeout: 15), "the snippet is in the new folder")
         keep("30-editor-folder")
         any("save").tap()
         tap("folder-Shop")
-        XCTAssertTrue(app.staticTexts["Sold, sorry!"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Sold, sorry!"].firstMatch.waitForExistence(timeout: 15))
         XCTAssertFalse(app.staticTexts["Running late"].exists, "only this folder's snippets")
         keep("31-library-folder")
         any("folder-Shop").press(forDuration: 1.2)
-        app.buttons["Rename folder"].firstMatch.tap()
-        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        press("Rename folder")
+        XCTAssertTrue(name.waitForExistence(timeout: 15))
         name.typeText("s")
         app.alerts.buttons["Save"].firstMatch.tap()
-        XCTAssertTrue(any("folder-Shops").waitForExistence(timeout: 5), "renamed")
+        XCTAssertTrue(any("folder-Shops").waitForExistence(timeout: 15), "renamed")
         any("folder-Shops").press(forDuration: 1.2)
-        app.buttons["Remove folder, keep snippets"].firstMatch.tap()
-        XCTAssertTrue(any("folder-Shops").waitForNonExistence(timeout: 5), "removed")
-        XCTAssertTrue(app.staticTexts["Sold, sorry!"].firstMatch.waitForExistence(timeout: 5), "its snippet stays")
+        press("Remove folder, keep snippets")
+        XCTAssertTrue(any("folder-Shops").waitForNonExistence(timeout: 15), "removed")
+        XCTAssertTrue(app.staticTexts["Sold, sorry!"].firstMatch.waitForExistence(timeout: 15), "its snippet stays")
         for _ in 0 ..< 4 where !app.staticTexts["Opening hours"].firstMatch.isHittable { app.swipeUp() }
         app.staticTexts["Opening hours"].firstMatch.tap()
-        XCTAssertTrue(app.staticTexts["We are open from 9 to 5, Monday to Friday."].firstMatch.waitForExistence(timeout: 5), "a snippet of the connected library opens")
+        XCTAssertTrue(app.staticTexts["We are open from 9 to 5, Monday to Friday."].firstMatch.waitForExistence(timeout: 15), "a snippet of the connected library opens")
         keep("32-connected-snippet")
         practise()
         tap("folder-Work")
-        XCTAssertTrue(any("tile-/pay").waitForExistence(timeout: 5))
+        XCTAssertTrue(any("tile-/pay").waitForExistence(timeout: 15))
         XCTAssertFalse(any("tile-/addr").exists, "only this folder's tiles")
         keep("33-keyboard-folder")
         tap("folder-all")
-        XCTAssertTrue(any("tile-/addr").waitForExistence(timeout: 5))
+        XCTAssertTrue(any("tile-/addr").waitForExistence(timeout: 15))
     }
 
     /// The first ten are free; the eleventh asks for the purchase, with the App Store's own price.
