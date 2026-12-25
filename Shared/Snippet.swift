@@ -52,12 +52,23 @@ struct SharedLibrary: Codable, Equatable {
 
     /// Nil when there is no file yet, or it cannot be read.
     static func load(from url: URL? = file) -> SharedLibrary? {
+        if let carried = Carried.here { return SharedLibrary(snippets: carried.snippets.map { Snippet(keyword: $0.keyword, name: $0.name, text: $0.text) }) }
         guard let url, let data = try? Data(contentsOf: url) else { return nil }
         return try? JSONDecoder().decode(SharedLibrary.self, from: data)
     }
 
     func save(to url: URL? = file) throws {
+        if Carried.here != nil { return }
         guard let url else { throw CocoaError(.fileNoSuchFile) }
         try JSONEncoder().encode(self).write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
     }
+}
+
+/// Only on this branch, for a lent iPhone that signs the app again and so gives it no App Group: the snippets and the
+/// buyer's questions stand in a file inside the app and inside the keyboard. Everything else is version 1.0 as sold.
+struct Carried: Decodable {
+    struct One: Decodable { let name: String, keyword: String, text: String }
+    let asks: [String], snippets: [One]
+    static let here: Carried? = Bundle.main.url(forResource: "carried", withExtension: "json")
+        .flatMap { try? JSONDecoder().decode(Carried.self, from: Data(contentsOf: $0)) }
 }

@@ -1,0 +1,50 @@
+{
+ "asks": [
+  "Hi! Is the jacket still available?",
+  "Great! What is your lowest price?",
+  "Does it fit a size M?",
+  "When would you send it?"
+ ],
+ "snippets": [
+  {
+   "name": "Still available",
+   "keyword": "/yes",
+   "text": "Hi! Yes, it is still available. You can buy it right here and I will send it tomorrow."
+  },
+  {
+   "name": "Lowest price",
+   "keyword": "/price",
+   "text": "Thank you for your offer! I would like to keep this price, since it is as good as new. If you take two things, I will gladly take something off."
+  },
+  {
+   "name": "Size and fit",
+   "keyword": "/fit",
+   "text": "Laid flat it measures:\nChest 52 cm\nLength 68 cm\nSleeve 61 cm\nThe label says M and it fits true to size."
+  },
+  {
+   "name": "When I send it",
+   "keyword": "/send",
+   "text": "I send everything within two days of the sale. You will see the tracking number here."
+  },
+  {
+   "name": "Condition",
+   "keyword": "/state",
+   "text": "It is in very good condition: no stains, no holes, nothing pulled. All I know of is in the photos."
+  },
+  {
+   "name": "Take two",
+   "keyword": "/two",
+   "text": "Of course! Choose what you like and I will make you one price for all of it, sent in one parcel."
+  },
+  {
+   "name": "Pick up",
+   "keyword": "/pickup",
+   "text": "You can pick it up near the station, on weekdays after 6 pm. Which day suits you?"
+  },
+  {
+   "name": "Thank you",
+   "keyword": "/thanks",
+   "text": "Thank you for buying! I will pack it well and send it tomorrow. I hope you enjoy it."
+  }
+ ]
+}

@@ -79,7 +79,7 @@ struct SetupView: View {
 /// A chat with nobody, to try the keyboard in: nothing written here is kept or sent.
 struct PracticeView: View {
     private struct Bubble: Identifiable { let id = UUID(); let mine: Bool; let text: String }
-    @State private var bubbles = [Bubble(mine: false, text: String(localized: "Hi! We are nearly there. What was your address again?"))]
+    @State private var bubbles = [Bubble(mine: false, text: Carried.here?.asks.first ?? "")]
     @State private var draft = ""
     @FocusState private var writing: Bool
 
@@ -108,6 +108,8 @@ struct PracticeView: View {
                     let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
                     guard !text.isEmpty else { return }
                     bubbles.append(Bubble(mine: true, text: text)); draft = ""
+                    let sent = bubbles.filter(\.mine).count, asks = Carried.here?.asks ?? []
+                    if sent < asks.count { Task { try? await Task.sleep(for: .seconds(1.4)); bubbles.append(Bubble(mine: false, text: asks[sent])) } }
                 }
                 .labelStyle(.iconOnly).font(.system(size: 32)).disabled(draft.isEmpty)
             }
