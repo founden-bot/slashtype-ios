@@ -103,8 +103,8 @@ struct PracticeView: View {
             HStack(alignment: .bottom, spacing: 8) {
                 TextField("Hold the globe key, choose Slashtype", text: $draft, axis: .vertical)
                     .lineLimit(1 ... 6).focused($writing).submitLabel(.send)
-                    // As in a chat where Return sends.
-                    .onChange(of: draft) { old, new in if new == old + "\n" { draft = old; send() } }
+                    // As in a chat where Return sends. A busy phone reports a snippet and the Return after it in one go.
+                    .onChange(of: draft) { old, new in if new.hasSuffix("\n"), new.count > old.count { draft = String(new.dropLast()); send() } }
                     .padding(.horizontal, 14).padding(.vertical, 9)
                     .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 20)).accessibilityIdentifier("practice")
                 Button("Send", systemImage: "arrow.up.circle.fill") { send() }

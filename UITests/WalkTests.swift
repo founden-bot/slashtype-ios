@@ -37,8 +37,8 @@ final class WalkTests: XCTestCase {
         any(id).tap()
     }
     /// A button by its words, once a menu that opens slowly shows it.
-    private func press(_ label: String) {
-        let b = app.buttons[label].firstMatch
+    private func press(_ label: String, in part: XCUIElementQuery? = nil) {
+        let b = (part?.buttons ?? app.buttons)[label].firstMatch
         guard b.waitForExistence(timeout: 20) else { stuck(label.replacingOccurrences(of: " ", with: "-")); return }
         b.tap()
     }
@@ -188,7 +188,7 @@ final class WalkTests: XCTestCase {
 
     /// Folders: made in the editor, chosen on the keyboard and in the app, renamed and removed; and a connected library's own page.
     func testF_Folders() {
-        start(["-sample-library", "YES"])
+        start()
         tap("new")
         tap("text", 40)
         any("text").typeText("Sold, sorry!")
@@ -197,7 +197,7 @@ final class WalkTests: XCTestCase {
         let name = app.alerts.textFields.firstMatch
         XCTAssertTrue(name.waitForExistence(timeout: 15))
         name.typeText("Shop")
-        app.alerts.buttons["Save"].firstMatch.tap()
+        press("Save", in: app.alerts)
         XCTAssertTrue(app.staticTexts["Shop"].firstMatch.waitForExistence(timeout: 15), "the snippet is in the new folder")
         keep("30-editor-folder")
         any("save").tap()
@@ -209,12 +209,20 @@ final class WalkTests: XCTestCase {
         press("Rename folder")
         XCTAssertTrue(name.waitForExistence(timeout: 15))
         name.typeText("s")
-        app.alerts.buttons["Save"].firstMatch.tap()
+        press("Save", in: app.alerts)
         XCTAssertTrue(any("folder-Shops").waitForExistence(timeout: 15), "renamed")
         any("folder-Shops").press(forDuration: 1.2)
         press("Remove folder, keep snippets")
         XCTAssertTrue(any("folder-Shops").waitForNonExistence(timeout: 15), "removed")
         XCTAssertTrue(app.staticTexts["Sold, sorry!"].firstMatch.waitForExistence(timeout: 15), "its snippet stays")
+        // Connected, but its key is gone: a new snippet is kept on the phone, and the person is told.
+        start(["-sample-library", "YES"])
+        tap("new", 40)
+        tap("text", 40)
+        any("text").typeText("Kept here")
+        any("save").tap()
+        press("OK", in: app.alerts)
+        XCTAssertTrue(app.staticTexts["Kept here"].firstMatch.waitForExistence(timeout: 15), "a snippet the library did not take is on the phone")
         for _ in 0 ..< 4 where !app.staticTexts["Opening hours"].firstMatch.isHittable { app.swipeUp() }
         app.staticTexts["Opening hours"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["We are open from 9 to 5, Monday to Friday."].firstMatch.waitForExistence(timeout: 15), "a snippet of the connected library opens")

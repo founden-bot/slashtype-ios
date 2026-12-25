@@ -65,7 +65,7 @@ final class Cloud {
 
     /// Adds a snippet to the library, so the person's Macs type it too. Nil when it is in, else why not.
     func add(_ s: Snippet) async -> String? {
-        guard let key = Keychain.read() else { return nil }
+        guard let key = Keychain.read() else { return String(localized: "It is saved on your iPhone only.") }
         struct Answer: Decodable { let added: Added }
         struct Added: Decodable { let keyword: String }
         do {
