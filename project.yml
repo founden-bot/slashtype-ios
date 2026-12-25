@@ -23,6 +23,7 @@ targets:
       - path: Shared
       - path: Resources/Assets.xcassets
       - path: Resources/Answers.json
+      - path: Resources/HostAnswers.json
       - path: Resources/PrivacyInfo.xcprivacy
       - path: Resources/Strings
     dependencies: [{ target: SlashtypeKeyboard }]
