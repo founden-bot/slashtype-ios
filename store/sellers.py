@@ -45,7 +45,8 @@ def page(folder):
         else: there[store] = make("appCustomProductPageLocalizations", {"locale": store, "promotionalText": words["promo"]}, {"appCustomProductPageVersion": rel("appCustomProductPageVersions", v["id"])})["id"]
         l, done = there[store], ["words"]
         where = os.path.join(folder, STORES[LANGUAGE[store]][0])
-        names = sorted(f for f in os.listdir(where) if f.endswith(".jpg")) if os.path.isdir(where) else []
+        # The replies that are ready in the app (05, from 1.2) come second: a search shows the first three only.
+        names = sorted((f for f in os.listdir(where) if f.endswith(".jpg")), key=lambda f: 1.5 if f.endswith("05.jpg") else int(f[-6:-4])) if os.path.isdir(where) else []
         if names:
             sets = {s["attributes"]["screenshotDisplayType"]: s["id"] for s in call("GET", f"v1/appCustomProductPageLocalizations/{l}/appScreenshotSets")["data"]}
             s = sets.get("APP_IPHONE_67") or make("appScreenshotSets", {"screenshotDisplayType": "APP_IPHONE_67"}, {"appCustomProductPageLocalization": rel("appCustomProductPageLocalizations", l)})["id"]

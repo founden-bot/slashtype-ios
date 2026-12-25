@@ -372,5 +372,8 @@ final class WalkTests: XCTestCase {
         start(["-open", "welcome"])
         XCTAssertTrue(any("welcome-setup").waitForExistence(timeout: 15))
         keep("sell-04", after: 2)
+        start(["-answersAdded", "NO", "-open", "answers"], samples: false)
+        XCTAssertTrue(any("add-answers").waitForExistence(timeout: 15))
+        keep("sell-05", after: 2)
     }
 }
