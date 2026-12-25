@@ -1,6 +1,8 @@
 #!/bin/bash
 # The App Store pictures in several languages, one after another on one simulator: walk.sh <kind> pictures <language>...
 # makes build/<kind>/<kind>-<language>-store-0N.png. The keyboard and the app both follow the simulator's own language.
+# A language takes 8 minutes on a good day and 20 on a slow machine (25 Dec 2026), when a limit of 7 minutes a test cut Polish
+# off after two pictures: so the test may take 20 minutes, and three or four languages a group end in time.
 set -uo pipefail
 KIND=$1 DEVICE=$2; shift 2
 xcrun simctl install "$DEVICE" build/derived/Build/Products/Debug-iphonesimulator/Slashtype.app
@@ -16,7 +18,7 @@ for L in "$@"; do
   xcrun simctl shutdown "$DEVICE"; xcrun simctl boot "$DEVICE"; xcrun simctl bootstatus "$DEVICE" -b > /dev/null
   xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
   TEST_RUNNER_PICTURES=$L xcodebuild test-without-building -project Slashtype.xcodeproj -scheme Slashtype -derivedDataPath build/derived -destination "id=$DEVICE" \
-    -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 600 \
+    -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 1200 -maximum-test-execution-time-allowance 1500 \
     -retry-tests-on-failure -test-iterations 2 -only-testing:SlashtypeUITests/WalkTests/testStorePictures -resultBundlePath "build/$L.xcresult" 2>&1 | tee "$L.log" | grep --line-buffered -E "Test Case|error:"
   [ "${PIPESTATUS[0]}" = 0 ] || STATUS=1
   mkdir -p "build/one-$L"; xcrun xcresulttool export attachments --path "build/$L.xcresult" --output-path "build/one-$L" > /dev/null || true

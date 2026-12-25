@@ -63,7 +63,7 @@ jobs:
       fail-fast: false
       matrix: { langs: "${{ fromJSON(inputs.pictures) }}" }
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 80
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
       - run: ./scripts/select-xcode.sh && ./scripts/get-xcodegen.sh
