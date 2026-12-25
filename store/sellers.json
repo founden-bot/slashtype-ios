@@ -1,0 +1,338 @@
+{
+ "en": {
+  "asks": [
+   "Hi! Is the jacket still available?",
+   "What is your lowest price?",
+   "Does it fit a size M?"
+  ],
+  "snippets": [
+   {
+    "name": "Still available",
+    "keyword": "/yes",
+    "text": "Hi! Yes, it is still available. You can buy it right here and I will send it tomorrow."
+   },
+   {
+    "name": "Lowest price",
+    "keyword": "/price",
+    "text": "Thank you for your offer! I would like to keep this price, since it is as good as new. If you take two things, I will gladly take something off."
+   },
+   {
+    "name": "Size and fit",
+    "keyword": "/fit",
+    "text": "Laid flat it measures:\nChest 52 cm\nLength 68 cm\nSleeve 61 cm\nIt fits true to size."
+   },
+   {
+    "name": "When I send it",
+    "keyword": "/send",
+    "text": "I send everything within two days of the sale. You will see the tracking number here."
+   },
+   {
+    "name": "Condition",
+    "keyword": "/state",
+    "text": "It is in very good condition: no stains, no holes, nothing pulled. All I know of is in the photos."
+   },
+   {
+    "name": "Take two",
+    "keyword": "/two",
+    "text": "Of course! Choose what you like and I will make you one price for all of it, sent in one parcel."
+   },
+   {
+    "name": "Pick up",
+    "keyword": "/pickup",
+    "text": "You can pick it up near the station, on weekdays after 6 pm. Which day suits you?"
+   },
+   {
+    "name": "Thank you",
+    "keyword": "/thanks",
+    "text": "Thank you for buying! I will pack it well and send it tomorrow. I hope you enjoy it."
+   }
+  ],
+  "headlines": [
+   "Answer every buyer\nwith one tap",
+   "Or type /price\nand it is all there",
+   "Measurements,\nwith every line in place",
+   "Never asks for\nFull Access"
+  ],
+  "promo": "Selling clothes, toys or things you made? Save the answers buyers ask for every day, and one tap writes them in the chat. In your own words. You press send."
+ },
+ "de": {
+  "asks": [
+   "Hi! Ist die Jacke noch da?",
+   "Was ist dein letzter Preis?",
+   "Passt sie bei Größe M?"
+  ],
+  "snippets": [
+   {
+    "name": "Noch da",
+    "keyword": "/da",
+    "text": "Hi! Ja, sie ist noch da. Du kannst sie direkt hier kaufen, dann geht sie morgen raus."
+   },
+   {
+    "name": "Letzter Preis",
+    "keyword": "/preis",
+    "text": "Danke für dein Angebot! Ich möchte beim Preis bleiben, denn sie ist so gut wie neu. Wenn du zwei Teile nimmst, komme ich dir gern entgegen."
+   },
+   {
+    "name": "Maße",
+    "keyword": "/masse",
+    "text": "Flach gemessen:\nBrust 52 cm\nLänge 68 cm\nÄrmel 61 cm\nSie fällt normal aus."
+   },
+   {
+    "name": "Versand",
+    "keyword": "/versand",
+    "text": "Ich verschicke alles innerhalb von zwei Tagen. Die Sendungsnummer siehst du dann hier."
+   },
+   {
+    "name": "Zustand",
+    "keyword": "/zustand",
+    "text": "Sehr guter Zustand: keine Flecken, keine Löcher, nichts gezogen. Alles, was ich weiß, siehst du auf den Fotos."
+   },
+   {
+    "name": "Mehrere Teile",
+    "keyword": "/paket",
+    "text": "Klar! Such dir aus, was dir gefällt, und ich mache dir einen Preis für alles in einem Paket."
+   },
+   {
+    "name": "Abholen",
+    "keyword": "/abholen",
+    "text": "Du kannst sie in der Nähe vom Bahnhof abholen, werktags ab 18 Uhr. Welcher Tag passt dir?"
+   },
+   {
+    "name": "Danke",
+    "keyword": "/danke",
+    "text": "Danke für deinen Kauf! Ich packe alles gut ein und schicke es morgen los. Viel Freude damit!"
+   }
+  ],
+  "headlines": [
+   "Jedem Käufer antworten,\nmit einem Tipp",
+   "Oder /preis tippen,\nund alles steht da",
+   "Alle Maße,\njede Zeile an ihrem Platz",
+   "Fragt nie nach\nvollem Zugriff"
+  ],
+  "promo": "Du verkaufst Kleidung, Spielzeug oder Selbstgemachtes? Speichere die Antworten, die Käufer täglich wollen: Ein Tipp schreibt sie in den Chat. Absenden tust du."
+ },
+ "fr": {
+  "asks": [
+   "Coucou ! La veste est toujours dispo ?",
+   "C'est quoi ton dernier prix ?",
+   "Elle va pour une taille M ?"
+  ],
+  "snippets": [
+   {
+    "name": "Toujours dispo",
+    "keyword": "/dispo",
+    "text": "Coucou ! Oui, elle est toujours disponible. Tu peux l'acheter directement ici et je l'envoie demain."
+   },
+   {
+    "name": "Dernier prix",
+    "keyword": "/prix",
+    "text": "Merci pour ton offre ! Je préfère garder ce prix, car elle est comme neuve. Si tu prends deux articles, je te fais une remise avec plaisir."
+   },
+   {
+    "name": "Mesures",
+    "keyword": "/taille",
+    "text": "Mesures à plat :\nPoitrine 52 cm\nLongueur 68 cm\nManches 61 cm\nElle taille normalement."
+   },
+   {
+    "name": "Envoi",
+    "keyword": "/envoi",
+    "text": "J'envoie tout dans les deux jours qui suivent la vente. Tu verras le numéro de suivi ici."
+   },
+   {
+    "name": "État",
+    "keyword": "/etat",
+    "text": "Très bon état : pas de tache, pas de trou, pas de fil tiré. Tout ce que je sais est sur les photos."
+   },
+   {
+    "name": "Lot",
+    "keyword": "/lot",
+    "text": "Bien sûr ! Choisis ce qui te plaît et je te fais un prix pour le tout, envoyé dans un seul colis."
+   },
+   {
+    "name": "Remise en main propre",
+    "keyword": "/main",
+    "text": "Tu peux venir la chercher près de la gare, en semaine après 18 h. Quel jour t'arrange ?"
+   },
+   {
+    "name": "Merci",
+    "keyword": "/merci",
+    "text": "Merci pour ton achat ! Je l'emballe avec soin et je l'envoie demain. J'espère qu'elle te plaira."
+   }
+  ],
+  "headlines": [
+   "Réponds à chaque\nacheteur d'une touche",
+   "Ou tape /prix\net tout est écrit",
+   "Toutes les mesures,\nligne par ligne",
+   "Ne demande jamais\nl’accès complet"
+  ],
+  "promo": "Tu vends des vêtements, des jouets ou tes créations ? Garde les réponses que les acheteurs demandent chaque jour : une touche les écrit. C'est toi qui envoies."
+ },
+ "nl": {
+  "asks": [
+   "Hoi! Is het jasje nog beschikbaar?",
+   "Wat is je laagste prijs?",
+   "Past het bij maat M?"
+  ],
+  "snippets": [
+   {
+    "name": "Nog beschikbaar",
+    "keyword": "/ja",
+    "text": "Hoi! Ja, het is er nog. Je kunt het gewoon hier kopen, dan verstuur ik het morgen."
+   },
+   {
+    "name": "Laagste prijs",
+    "keyword": "/prijs",
+    "text": "Bedankt voor je bod! Ik houd het graag op deze prijs, want het is zo goed als nieuw. Neem je er twee, dan doe ik er graag iets af."
+   },
+   {
+    "name": "Maten",
+    "keyword": "/maat",
+    "text": "Plat gemeten:\nBorst 52 cm\nLengte 68 cm\nMouw 61 cm\nHet valt normaal."
+   },
+   {
+    "name": "Verzenden",
+    "keyword": "/verzenden",
+    "text": "Ik verstuur alles binnen twee dagen na de verkoop. Je ziet het volgnummer dan hier."
+   },
+   {
+    "name": "Staat",
+    "keyword": "/staat",
+    "text": "In heel goede staat: geen vlekken, geen gaatjes, geen losse draden. Alles wat ik weet staat op de foto's."
+   },
+   {
+    "name": "Meer tegelijk",
+    "keyword": "/samen",
+    "text": "Natuurlijk! Kies wat je leuk vindt, dan maak ik één prijs voor alles samen, in één pakket."
+   },
+   {
+    "name": "Ophalen",
+    "keyword": "/ophalen",
+    "text": "Je kunt het ophalen bij het station, doordeweeks na 18 uur. Welke dag komt je uit?"
+   },
+   {
+    "name": "Bedankt",
+    "keyword": "/bedankt",
+    "text": "Bedankt voor je aankoop! Ik pak het goed in en verstuur het morgen. Veel plezier ermee!"
+   }
+  ],
+  "headlines": [
+   "Elke koper antwoorden\nmet één tik",
+   "Of typ /prijs\nen alles staat er",
+   "Alle maten,\nregel voor regel",
+   "Vraagt nooit om\nvolledige toegang"
+  ],
+  "promo": "Verkoop je kleding, speelgoed of iets wat je zelf maakt? Bewaar de antwoorden waar kopers elke dag om vragen: één tik typt ze in de chat. Versturen doe je zelf."
+ },
+ "it": {
+  "asks": [
+   "Ciao! La giacca è ancora disponibile?",
+   "Qual è il tuo ultimo prezzo?",
+   "Va bene per una taglia M?"
+  ],
+  "snippets": [
+   {
+    "name": "Disponibile",
+    "keyword": "/si",
+    "text": "Ciao! Sì, è ancora disponibile. Puoi comprarla direttamente qui e la spedisco domani."
+   },
+   {
+    "name": "Ultimo prezzo",
+    "keyword": "/prezzo",
+    "text": "Grazie per l'offerta! Preferisco tenere questo prezzo, perché è come nuova. Se prendi due articoli, ti faccio volentieri uno sconto."
+   },
+   {
+    "name": "Misure",
+    "keyword": "/misure",
+    "text": "Misure in piano:\nTorace 52 cm\nLunghezza 68 cm\nManica 61 cm\nVeste regolare."
+   },
+   {
+    "name": "Spedizione",
+    "keyword": "/spedizione",
+    "text": "Spedisco tutto entro due giorni dalla vendita. Il numero di tracciamento lo vedrai qui."
+   },
+   {
+    "name": "Condizioni",
+    "keyword": "/stato",
+    "text": "In ottime condizioni: niente macchie, niente buchi, nessun filo tirato. Quello che so è nelle foto."
+   },
+   {
+    "name": "Più articoli",
+    "keyword": "/lotto",
+    "text": "Certo! Scegli quello che ti piace e ti faccio un prezzo per tutto, in un solo pacco."
+   },
+   {
+    "name": "Ritiro",
+    "keyword": "/ritiro",
+    "text": "Puoi ritirarla vicino alla stazione, nei giorni feriali dopo le 18. Che giorno ti va bene?"
+   },
+   {
+    "name": "Grazie",
+    "keyword": "/grazie",
+    "text": "Grazie per l'acquisto! La preparo con cura e la spedisco domani. Spero che ti piaccia!"
+   }
+  ],
+  "headlines": [
+   "Rispondi a ogni\nacquirente con un tocco",
+   "O scrivi /prezzo\ned è tutto lì",
+   "Tutte le misure,\nriga per riga",
+   "Non chiede mai\nl’accesso completo"
+  ],
+  "promo": "Vendi vestiti, giochi o cose fatte da te? Salva le risposte che chi compra chiede ogni giorno: un tocco le scrive nella chat. A inviare sei tu."
+ },
+ "es": {
+  "asks": [
+   "¡Hola! ¿Sigue disponible la chaqueta?",
+   "¿Cuál es tu último precio?",
+   "¿Le queda bien a una talla M?"
+  ],
+  "snippets": [
+   {
+    "name": "Disponible",
+    "keyword": "/si",
+    "text": "¡Hola! Sí, sigue disponible. Puedes comprarla aquí mismo y la envío mañana."
+   },
+   {
+    "name": "Último precio",
+    "keyword": "/precio",
+    "text": "¡Gracias por tu oferta! Prefiero mantener este precio, porque está como nueva. Si te llevas dos cosas, te hago un descuento con gusto."
+   },
+   {
+    "name": "Medidas",
+    "keyword": "/medidas",
+    "text": "Medidas en plano:\nPecho 52 cm\nLargo 68 cm\nManga 61 cm\nTalla normal."
+   },
+   {
+    "name": "Envío",
+    "keyword": "/envio",
+    "text": "Lo envío todo en los dos días siguientes a la venta. Verás aquí el número de seguimiento."
+   },
+   {
+    "name": "Estado",
+    "keyword": "/estado",
+    "text": "En muy buen estado: sin manchas, sin agujeros, sin enganchones. Todo lo que sé está en las fotos."
+   },
+   {
+    "name": "Lote",
+    "keyword": "/lote",
+    "text": "¡Claro! Elige lo que te guste y te hago un precio por todo, en un solo paquete."
+   },
+   {
+    "name": "Recogida",
+    "keyword": "/recogida",
+    "text": "Puedes recogerla cerca de la estación, entre semana a partir de las 18 h. ¿Qué día te viene bien?"
+   },
+   {
+    "name": "Gracias",
+    "keyword": "/gracias",
+    "text": "¡Gracias por tu compra! La preparo con cuidado y la envío mañana. ¡Espero que te guste!"
+   }
+  ],
+  "headlines": [
+   "Responde a cada\ncomprador con un toque",
+   "O escribe /precio\ny está todo",
+   "Todas las medidas,\nlínea a línea",
+   "Nunca pide\nacceso total"
+  ],
+  "promo": "¿Vendes ropa, juguetes o cosas hechas por ti? Guarda las respuestas que te piden cada día: un toque las escribe en el chat. Tú pulsas enviar."
+ }
+}

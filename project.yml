@@ -96,6 +96,8 @@ targets:
         buildPhase: resources
       - path: store/samples.json
         buildPhase: resources
+      - path: store/sellers.json
+        buildPhase: resources
     dependencies: [{ target: Slashtype }]
     settings:
       base:

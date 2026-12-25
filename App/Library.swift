@@ -81,6 +81,7 @@ final class Library {
 
     /// The library in the App Store pictures: invented people and places, other languages' from store/samples.json.
     private static var pictured: [Snippet] {
+        if let seller = Seller.pictured { return seller.snippets.map { Snippet(keyword: $0.keyword, name: $0.name, text: $0.text) } }
         let own = ProcessInfo.processInfo.environment["SAMPLES"].flatMap { try? JSONDecoder().decode([String].self, from: Data($0.utf8)) } ?? []
         func text(_ n: Int, _ english: String) -> String { own.indices.contains(n) ? own[n] : english }
         let work = String(localized: "Work"), personal = String(localized: "Personal")
@@ -93,4 +94,11 @@ final class Library {
          Snippet(keyword: Keywords.own("/sig"), name: String(localized: "Sign-off"), text: text(4, String(localized: "Kind regards,") + "\nEmma\nMaple Studio"), folder: work),
          Snippet(keyword: Keywords.own("/today"), name: String(localized: "Today's date"), text: "{date}")]
     }
+}
+
+/// The pictures for people who sell things: a buyer's questions and the replies kept for them (store/sellers.json).
+struct Seller: Decodable {
+    struct Reply: Decodable { let name: String, keyword: String, text: String }
+    let asks: [String], snippets: [Reply]
+    static let pictured = ProcessInfo.processInfo.environment["SELLER"].flatMap { try? JSONDecoder().decode(Seller.self, from: Data($0.utf8)) }
 }

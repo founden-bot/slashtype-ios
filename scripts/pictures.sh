@@ -5,6 +5,8 @@
 # off after two pictures: so the test may take 20 minutes, and three or four languages a group end in time.
 set -uo pipefail
 KIND=$1 DEVICE=$2; shift 2
+# "sellers" first: the pictures for people who sell things (store/sellers.json) in place of the store page's own.
+TEST=testStorePictures; [ "$1" = sellers ] && { TEST=testSellerPictures; shift; }
 xcrun simctl install "$DEVICE" build/derived/Build/Products/Debug-iphonesimulator/Slashtype.app
 STATUS=0
 for L in "$@"; do
@@ -19,7 +21,7 @@ for L in "$@"; do
   xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
   TEST_RUNNER_PICTURES=$L xcodebuild test-without-building -project Slashtype.xcodeproj -scheme Slashtype -derivedDataPath build/derived -destination "id=$DEVICE" \
     -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 1200 -maximum-test-execution-time-allowance 1500 \
-    -retry-tests-on-failure -test-iterations 2 -only-testing:SlashtypeUITests/WalkTests/testStorePictures -resultBundlePath "build/$L.xcresult" 2>&1 | tee "$L.log" | grep --line-buffered -E "Test Case|error:"
+    -retry-tests-on-failure -test-iterations 2 -only-testing:SlashtypeUITests/WalkTests/$TEST -resultBundlePath "build/$L.xcresult" 2>&1 | tee "$L.log" | grep --line-buffered -E "Test Case|error:"
   [ "${PIPESTATUS[0]}" = 0 ] || STATUS=1
   mkdir -p "build/one-$L"; xcrun xcresulttool export attachments --path "build/$L.xcresult" --output-path "build/one-$L" > /dev/null || true
   KIND=$KIND L=$L python3 - <<'P'

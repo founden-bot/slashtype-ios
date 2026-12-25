@@ -19,10 +19,14 @@ final class WalkTests: XCTestCase {
 
     private func start(_ arguments: [String] = [], samples: Bool = true) {
         app = XCUIApplication()
+        if let seller { app.launchEnvironment["SELLER"] = seller }
         if !words.samples.isEmpty { app.launchEnvironment["SAMPLES"] = String(decoding: try! JSONEncoder().encode(words.samples), as: UTF8.self) }
         app.launchArguments = (samples ? ["-samples", "YES"] : []) + arguments
         app.launch()
     }
+
+    /// The pictures for people who sell things: the replies and questions of store/sellers.json, as the app reads them.
+    private var seller: String?
 
     private func keep(_ name: String, after pause: Double = 1) {
         Thread.sleep(forTimeInterval: pause)
@@ -306,5 +310,30 @@ final class WalkTests: XCTestCase {
         start(["-open", "welcome"])
         XCTAssertTrue(any("welcome-setup").waitForExistence(timeout: 15))
         keep("store-05", after: 2)
+    }
+
+    /// A buyer's questions answered: with a tap, with a typed keyword, with a text of several lines.
+    func testSellerPictures() throws {
+        struct Reply: Decodable { let keyword: String, text: String }
+        struct Words: Decodable { let snippets: [Reply] }
+        let file = try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "sellers", withExtension: "json")))
+        let all = try XCTUnwrap(JSONSerialization.jsonObject(with: file) as? [String: Any])
+        let mine = try JSONSerialization.data(withJSONObject: XCTUnwrap(all[ProcessInfo.processInfo.environment["PICTURES"] ?? "en"]))
+        let replies = try JSONDecoder().decode(Words.self, from: mine).snippets
+        seller = String(decoding: mine, as: UTF8.self)
+        practise()
+        func answer(_ n: Int) { tap("tile-" + replies[n].keyword); expect(replies[n].text, "a tap types the whole reply"); tap("send") }
+        answer(0)
+        keep("sell-01", after: 2)
+        tap("key-abc")
+        for c in replies[1].keyword.dropFirst().prefix(3).reduce(into: ["slash"], { $0.append(String($1)) }) { tap("key-" + c) }
+        keep("sell-02", after: 2)
+        for _ in 0 ..< 4 { tap("key-delete") }
+        if any("bar-grid").exists { tap("bar-grid") }
+        answer(1); answer(2)
+        keep("sell-03", after: 2)
+        start(["-open", "welcome"])
+        XCTAssertTrue(any("welcome-setup").waitForExistence(timeout: 15))
+        keep("sell-04", after: 2)
     }
 }
