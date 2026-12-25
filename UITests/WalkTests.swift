@@ -336,4 +336,29 @@ final class WalkTests: XCTestCase {
         XCTAssertTrue(any("welcome-setup").waitForExistence(timeout: 15))
         keep("sell-04", after: 2)
     }
+
+    /// A short-term rental guest's questions answered: check-in code with one tap, Wi-Fi with /wifi, checkout steps.
+    func testHostPictures() throws {
+        struct Reply: Decodable { let keyword: String, text: String }
+        struct Words: Decodable { let snippets: [Reply] }
+        let file = try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "hosts", withExtension: "json")))
+        let all = try XCTUnwrap(JSONSerialization.jsonObject(with: file) as? [String: Any])
+        let mine = try JSONSerialization.data(withJSONObject: XCTUnwrap(all[ProcessInfo.processInfo.environment["PICTURES"] ?? "en"]))
+        let replies = try JSONDecoder().decode(Words.self, from: mine).snippets
+        seller = String(decoding: mine, as: UTF8.self)
+        practise()
+        func answer(_ n: Int) { tap("tile-" + replies[n].keyword); expect(replies[n].text, "a tap types the whole reply"); tap("send") }
+        answer(0)
+        keep("host-01", after: 2)
+        tap("key-abc")
+        for c in replies[1].keyword.dropFirst().prefix(3).reduce(into: ["slash"], { $0.append(String($1)) }) { tap("key-" + c) }
+        keep("host-02", after: 2)
+        for _ in 0 ..< 4 { tap("key-delete") }
+        if any("bar-grid").exists { tap("bar-grid") }
+        answer(1); answer(2)
+        keep("host-03", after: 2)
+        start(["-open", "welcome"])
+        XCTAssertTrue(any("welcome-setup").waitForExistence(timeout: 15))
+        keep("host-04", after: 2)
+    }
 }
