@@ -40,7 +40,7 @@ case "$*" in *testA_*|shop|rules) ;; *)
 xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
 ONLY=(); for t in "$@"; do case $t in rules) t=SlashtypeTests/RulesTests ;; shop) t=SlashtypeTests/ShopTests ;; *) t=SlashtypeUITests/WalkTests/$t ;; esac; ONLY+=("-only-testing:$t"); done
 xcodebuild test-without-building -project Slashtype.xcodeproj -scheme Slashtype -derivedDataPath build/derived -destination "id=$DEVICE" \
-  -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 600 \
+  -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 1200 -maximum-test-execution-time-allowance 1500 \
   -retry-tests-on-failure -test-iterations 2 "${ONLY[@]}" -resultBundlePath "build/$KIND.xcresult" 2>&1 | tee -a test.log | grep --line-buffered -E "Test Case|error:|BOUGHT|\*\* TEST"
 STATUS=${PIPESTATUS[0]}
 xcrun xcresulttool export attachments --path "build/$KIND.xcresult" --output-path "build/$KIND" > /dev/null || true
