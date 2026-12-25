@@ -1,6 +1,7 @@
 import SafariServices
 import StoreKit
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct SettingsView: View {
     @Environment(Library.self) private var library
@@ -50,7 +51,7 @@ struct SettingsView: View {
     }
 }
 
-/// The code this phone shows and slashtype.co asks the person to confirm.
+/// The code this phone shows and slashtype.co asks the person for. The page opens over it, so the button copies it first.
 struct ConnectView: View {
     @Environment(Cloud.self) private var cloud
     @Environment(\.dismiss) private var dismiss
@@ -66,9 +67,9 @@ struct ConnectView: View {
                 if let pairing {
                     Text("Your code").font(.headline).foregroundStyle(.secondary)
                     Text(pairing.code).font(.system(.largeTitle, design: .monospaced).weight(.bold)).textSelection(.enabled)
-                    Text("Sign in on slashtype.co and type this code there. Then your snippets appear here.").multilineTextAlignment(.center).foregroundStyle(.secondary)
-                    Button { browsing = true } label: { Text("Continue on slashtype.co").fontWeight(.semibold).frame(maxWidth: .infinity).padding(.vertical, 6) }
-                        .buttonStyle(.borderedProminent).controlSize(.large)
+                    Text("The button copies this code. Sign in on slashtype.co and paste it there. Then your snippets appear here.").multilineTextAlignment(.center).foregroundStyle(.secondary)
+                    Button { copy(pairing.code); browsing = true } label: { Text("Continue on slashtype.co").fontWeight(.semibold).frame(maxWidth: .infinity).padding(.vertical, 6) }
+                        .buttonStyle(.borderedProminent).controlSize(.large).accessibilityIdentifier("copy-and-continue")
                 } else if failed {
                     ContentUnavailableView { Label("Not connected", systemImage: "wifi.slash") } description: { Text("Check your internet connection and try again.") } actions: { Button("Try again") { failed = false; attempt += 1 } }
                 } else { ProgressView() }
@@ -86,6 +87,11 @@ struct ConnectView: View {
             }
         }
     }
+}
+
+/// On this device alone, and no longer than the code works (20 minutes).
+private func copy(_ code: String) {
+    UIPasteboard.general.setItems([[UTType.utf8PlainText.identifier: code]], options: [.localOnly: true, .expirationDate: Date.now.addingTimeInterval(20 * 60)])
 }
 
 struct Browser: UIViewControllerRepresentable {

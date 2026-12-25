@@ -65,7 +65,7 @@
 "Terms of use" = "使用条款";
 "Done" = "完成";
 "Your code" = "你的代码";
-"Sign in on slashtype.co and type this code there. Then your snippets appear here." = "请登录 slashtype.co，并在页面上输入这个代码。之后你的快捷短语就会出现在这里。";
+"The button copies this code. Sign in on slashtype.co and paste it there. Then your snippets appear here." = "下方按钮会复制这个代码。请登录 slashtype.co，并在页面上粘贴。之后你的快捷短语就会出现在这里。";
 "Continue on slashtype.co" = "前往 slashtype.co 继续";
 "Not connected" = "未能连接";
 "Check your internet connection and try again." = "请检查网络连接，然后重试。";

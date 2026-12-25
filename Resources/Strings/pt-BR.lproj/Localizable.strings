@@ -65,7 +65,7 @@
 "Terms of use" = "Termos de uso";
 "Done" = "OK";
 "Your code" = "Seu código";
-"Sign in on slashtype.co and type this code there. Then your snippets appear here." = "Entre em slashtype.co e digite este código lá. Então seus textos aparecem aqui.";
+"The button copies this code. Sign in on slashtype.co and paste it there. Then your snippets appear here." = "O botão copia este código. Entre em slashtype.co e cole o código lá. Então seus textos aparecem aqui.";
 "Continue on slashtype.co" = "Continuar em slashtype.co";
 "Not connected" = "Não conectado";
 "Check your internet connection and try again." = "Verifique sua conexão com a internet e tente de novo.";

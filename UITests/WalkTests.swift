@@ -180,6 +180,10 @@ final class WalkTests: XCTestCase {
         start(["-open", "settings"])
         XCTAssertTrue(any("connect").waitForExistence(timeout: 15))
         keep("13-settings")
+        tap("connect")
+        tap("copy-and-continue", 30)
+        // slashtype.co opens over the code, which the button copied.
+        keep("14-connect-page", after: 6)
     }
 
     func testStorePictures() {
