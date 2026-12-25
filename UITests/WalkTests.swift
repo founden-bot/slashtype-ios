@@ -273,7 +273,6 @@ final class WalkTests: XCTestCase {
         press("Close")
         tap("answer-/price"); tap("answer-/fit")
         tap("add-answers")
-        tap("folder-Selling")
         XCTAssertTrue(app.staticTexts["Still available"].firstMatch.waitForExistence(timeout: 15))
         XCTAssertTrue(app.staticTexts["Size and fit"].exists, "the one chosen instead")
         XCTAssertFalse(app.staticTexts["Lowest price"].exists, "not the one left out")

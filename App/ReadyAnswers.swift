@@ -20,6 +20,8 @@ struct ReadyAnswersView: View {
     @State private var chosen: Set<String> = []
     @State private var full = false
     let ready: ReadyAnswers
+    /// Called once they are in the library.
+    let done: () -> Void
 
     var body: some View {
         NavigationStack {
@@ -69,6 +71,7 @@ struct ReadyAnswersView: View {
             library.put(s)
         }
         added = true
+        done()
         dismiss()
     }
 }

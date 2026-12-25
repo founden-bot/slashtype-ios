@@ -122,6 +122,7 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(read.all.map(\.text), ["1\n2", "y"])
         XCTAssertEqual(read.snippets[0].preview, "1 2")
         XCTAssertEqual(Snippet(keyword: "/late", text: "").title, "Late")
+        XCTAssertEqual(Snippet(keyword: "/fit", text: "Chest: {cursor}\nLength: \nSleeve: ").preview, "Chest: Length: Sleeve:")
     }
 
     /// The replies for people who sell: complete in each language, every keyword one a person can type and use.

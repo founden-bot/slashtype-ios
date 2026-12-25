@@ -98,7 +98,7 @@ struct LibraryView: View {
                 case .welcome: WelcomeView { path = NavigationPath([Place.setup]) }
                 case .paywall: PaywallView(reachedLimit: true)
                 case .settings: SettingsView()
-                case .answers: if let ready = ReadyAnswers.mine { ReadyAnswersView(ready: ready) }
+                case .answers: if let ready = ReadyAnswers.mine { ReadyAnswersView(ready: ready) { chosen = ready.folder } }
                 }
             }
         }
