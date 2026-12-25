@@ -6,7 +6,7 @@
 set -uo pipefail
 KIND=$1 DEVICE=$2; shift 2
 # "sellers" first: the pictures for people who sell things (store/sellers.json) in place of the store page's own.
-TEST=testStorePictures; [ "$1" = sellers ] && { TEST=testSellerPictures; shift; }
+TEST=testStorePictures; [ "$1" = sellers ] && { TEST=testSellerPictures; shift; }; [ "$1" = hosts ] && { TEST=testHostPictures; shift; }
 xcrun simctl install "$DEVICE" build/derived/Build/Products/Debug-iphonesimulator/Slashtype.app
 STATUS=0
 for L in "$@"; do
