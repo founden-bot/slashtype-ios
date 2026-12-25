@@ -7,7 +7,7 @@
   asc.py iap-picture <png>  what App Review sees beside the purchase
   asc.py review             notes for App Review, with the contact of Slashtype's Mac app
   asc.py build <number>     that processed build on the version being prepared
-  asc.py submit             the version and the purchase to App Review
+  asc.py submit             the version to App Review, and the purchase when it is new or has new words
   asc.py state              what Apple holds now
   asc.py update <version> <build> <dir>   a new version from start to submission, once the one before is on sale: the version,
                             its words with What's New (whats-new.json), the pictures, the build, App Review
@@ -174,7 +174,7 @@ def build(number):
     call("PATCH", f"v1/appStoreVersions/{version()}/relationships/build", {"data": {"type": "builds", "id": b[0]["id"]}})
 
 def submit():
-    """The version and the purchase in one submission: Apple wants an app's first purchase with a version."""
+    """The version, and the purchase while a version of it waits: Apple wants an app's first purchase with a version."""
     held = call("GET", f"v1/reviewSubmissions?filter[app]={APP}&filter[platform]=IOS")["data"]
     sub = next((r["id"] for r in held if r["attributes"]["state"] == "READY_FOR_REVIEW"), None) or make("reviewSubmissions", {"platform": "IOS"}, {"app": rel("apps", APP)})["id"]
     def add(name, id):
@@ -183,8 +183,9 @@ def submit():
             if "already" not in str(e).lower(): raise
             print("already in it:", name, flush=True)
     add("appStoreVersion", version())
-    for p in purchases():
-        if p["attributes"]["state"] != "APPROVED": add("inAppPurchaseVersion", call("GET", f"v2/inAppPurchases/{p['id']}/versions")["data"][0]["id"])
+    for p in purchases():  # on sale and "APPROVED" while words added since wait in a newer version of it, which goes in too
+        newest = max(call("GET", f"v2/inAppPurchases/{p['id']}/versions")["data"], key=lambda v: v["attributes"]["version"])
+        if newest["attributes"]["state"] != "APPROVED": add("inAppPurchaseVersion", newest["id"])
     for turn in range(4):
         try: print("submitted:", patch("reviewSubmissions", sub, {"submitted": True})["data"]["attributes"]["state"]); return
         except RuntimeError as e:
@@ -201,7 +202,7 @@ def update(name, number, folder):
 def state():
     for x in call("GET", f"v1/apps/{APP}/appStoreVersions?include=build")["data"]:
         print("version", x["attributes"]["versionString"], x["attributes"]["appVersionState"], "build", (x["relationships"].get("build", {}).get("data") or {}).get("id"))
-    for p in purchases(): print("purchase", p["attributes"]["productId"], p["attributes"]["state"])
+    for p in purchases(): print("purchase", p["attributes"]["productId"], p["attributes"]["state"], [f"{v['attributes']['version']} {v['attributes']['state']}" for v in call("GET", f"v2/inAppPurchases/{p['id']}/versions")["data"]])
     for b in call("GET", f"v1/builds?filter[app]={APP}&limit=5")["data"]: print("build", b["attributes"]["version"], b["attributes"]["processingState"])
     for r in call("GET", f"v1/reviewSubmissions?filter[app]={APP}&filter[platform]=IOS")["data"]:
         items = call("GET", f"v1/reviewSubmissions/{r['id']}/items?limit=50")["data"]
