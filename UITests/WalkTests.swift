@@ -285,9 +285,8 @@ final class WalkTests: XCTestCase {
         tap("tile-/yes")
         expect("Hi! Yes, it is still available. You can buy it right here and I will send it tomorrow.", "a tap types the reply")
         // A new library in another language: room for seven beside its first three.
-        for language in ["en", "de", "fr"] {
-            start(["-answersAdded", "NO", "-welcomed", "YES", "-AppleLanguages", "(\(language))"], samples: false)
-            keep("45-first-\(language)", after: 2)
+        for language in ["en", "de", "fr", "nl", "it", "es"] {
+            if language == "en" { start(["-answersAdded", "NO", "-welcomed", "YES"], samples: false); keep("45-first-en", after: 2) }
             start(["-answersAdded", "NO", "-open", "answers", "-AppleLanguages", "(\(language))"], samples: false)
             keep("46-answers-\(language)", after: 2)
         }
