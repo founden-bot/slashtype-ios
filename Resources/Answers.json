@@ -29,7 +29,7 @@
    {
     "name": "Condition",
     "keyword": "/state",
-    "text": "It is in very good condition: no stains, no holes. Everything I know of is in the photos."
+    "text": "It is in good condition, and everything I know of is in the photos. Would you like to see any part up close?"
    },
    {
     "name": "Take two",
@@ -78,7 +78,7 @@
    {
     "name": "Zustand",
     "keyword": "/zustand",
-    "text": "Sehr guter Zustand: keine Flecken, keine Löcher. Alles, was ich weiß, siehst du auf den Fotos."
+    "text": "Der Zustand ist gut, und alles, was ich weiß, siehst du auf den Fotos. Möchtest du etwas aus der Nähe sehen?"
    },
    {
     "name": "Mehrere Teile",
@@ -127,7 +127,7 @@
    {
     "name": "État",
     "keyword": "/etat",
-    "text": "Très bon état : pas de tache, pas de trou. Tout ce que je sais est sur les photos."
+    "text": "L'article est en bon état et tout ce que je sais est sur les photos. Voulez-vous voir un détail de plus près ?"
    },
    {
     "name": "Lot",
@@ -176,7 +176,7 @@
    {
     "name": "Staat",
     "keyword": "/staat",
-    "text": "In heel goede staat: geen vlekken, geen gaatjes. Alles wat ik weet staat op de foto's."
+    "text": "Het is in goede staat en alles wat ik weet staat op de foto's. Wil je iets van dichtbij zien?"
    },
    {
     "name": "Meer tegelijk",
@@ -225,7 +225,7 @@
    {
     "name": "Condizioni",
     "keyword": "/stato",
-    "text": "In ottime condizioni: niente macchie, niente buchi. Quello che so è nelle foto."
+    "text": "È in buone condizioni e tutto quello che so è nelle foto. Vuoi vedere qualcosa da vicino?"
    },
    {
     "name": "Più articoli",
@@ -274,7 +274,7 @@
    {
     "name": "Estado",
     "keyword": "/estado",
-    "text": "En muy buen estado: sin manchas, sin agujeros. Todo lo que sé está en las fotos."
+    "text": "Está en buen estado y todo lo que sé está en las fotos. ¿Quieres ver algo más de cerca?"
    },
    {
     "name": "Lote",
