@@ -1,0 +1,296 @@
+{
+ "en": {
+  "title": "Answers for buyers",
+  "row": "Do you sell things online? Eight replies, ready to use.",
+  "lead": "The replies people who sell things write every day. Choose the ones you want. You can change every word later.",
+  "folder": "Selling",
+  "add": "Add to my snippets",
+  "answers": [
+   {
+    "name": "Still available",
+    "keyword": "/yes",
+    "text": "Hi! Yes, it is still available. You can buy it right here and I will send it tomorrow."
+   },
+   {
+    "name": "Lowest price",
+    "keyword": "/price",
+    "text": "Thank you for your offer! I would like to keep this price for now. If you take two things, I will gladly take something off."
+   },
+   {
+    "name": "Size and fit",
+    "keyword": "/fit",
+    "text": "Laid flat it measures:\nChest: {cursor}\nLength: \nSleeve: "
+   },
+   {
+    "name": "When I send it",
+    "keyword": "/send",
+    "text": "I send everything within two days of the sale. You will see the tracking number here."
+   },
+   {
+    "name": "Condition",
+    "keyword": "/state",
+    "text": "It is in very good condition: no stains, no holes. Everything I know of is in the photos."
+   },
+   {
+    "name": "Take two",
+    "keyword": "/two",
+    "text": "Of course! Choose what you like and I will make you one price for all of it, sent in one parcel."
+   },
+   {
+    "name": "Pick up",
+    "keyword": "/pickup",
+    "text": "Yes, you can pick it up. Which day and what time suit you?"
+   },
+   {
+    "name": "Thank you for buying",
+    "keyword": "/sold",
+    "text": "Thank you for buying! I will pack it well and send it tomorrow. I hope you enjoy it."
+   }
+  ]
+ },
+ "de": {
+  "title": "Antworten für Käufer",
+  "row": "Verkaufst du online? Acht Antworten, fertig zum Benutzen.",
+  "lead": "Die Antworten, die man beim Verkaufen jeden Tag schreibt. Wähle aus, was du brauchst. Jedes Wort kannst du später ändern.",
+  "folder": "Verkaufen",
+  "add": "Zu meinen Texten",
+  "answers": [
+   {
+    "name": "Noch da",
+    "keyword": "/da",
+    "text": "Hi! Ja, der Artikel ist noch da. Du kannst ihn direkt hier kaufen, dann geht er morgen raus."
+   },
+   {
+    "name": "Letzter Preis",
+    "keyword": "/preis",
+    "text": "Danke für dein Angebot! Ich möchte erst einmal bei diesem Preis bleiben. Wenn du zwei Teile nimmst, komme ich dir gern entgegen."
+   },
+   {
+    "name": "Maße",
+    "keyword": "/masse",
+    "text": "Flach gemessen:\nBrust: {cursor}\nLänge: \nÄrmel: "
+   },
+   {
+    "name": "Versand",
+    "keyword": "/versand",
+    "text": "Ich verschicke alles innerhalb von zwei Tagen. Die Sendungsnummer siehst du dann hier."
+   },
+   {
+    "name": "Zustand",
+    "keyword": "/zustand",
+    "text": "Sehr guter Zustand: keine Flecken, keine Löcher. Alles, was ich weiß, siehst du auf den Fotos."
+   },
+   {
+    "name": "Mehrere Teile",
+    "keyword": "/paket",
+    "text": "Klar! Such dir aus, was dir gefällt, und ich mache dir einen Preis für alles in einem Paket."
+   },
+   {
+    "name": "Abholen",
+    "keyword": "/abholen",
+    "text": "Ja, du kannst den Artikel abholen. Welcher Tag und welche Uhrzeit passen dir?"
+   },
+   {
+    "name": "Danke für den Kauf",
+    "keyword": "/danke",
+    "text": "Danke für deinen Kauf! Ich packe alles gut ein und schicke es morgen los. Viel Freude damit!"
+   }
+  ]
+ },
+ "fr": {
+  "title": "Réponses aux acheteurs",
+  "row": "Vous vendez en ligne ? Huit réponses prêtes à l'emploi.",
+  "lead": "Les réponses qu'on écrit tous les jours quand on vend. Choisissez celles qu'il vous faut. Vous pourrez en changer chaque mot plus tard.",
+  "folder": "Ventes",
+  "add": "Ajouter à mes textes",
+  "answers": [
+   {
+    "name": "Toujours dispo",
+    "keyword": "/dispo",
+    "text": "Coucou ! Oui, l'article est toujours disponible. Tu peux l'acheter directement ici et je l'envoie demain."
+   },
+   {
+    "name": "Dernier prix",
+    "keyword": "/prix",
+    "text": "Merci pour ton offre ! Je préfère garder ce prix pour l'instant. Si tu prends deux articles, je te fais une remise avec plaisir."
+   },
+   {
+    "name": "Mesures",
+    "keyword": "/taille",
+    "text": "Mesures à plat :\nPoitrine : {cursor}\nLongueur : \nManches : "
+   },
+   {
+    "name": "Envoi",
+    "keyword": "/envoi",
+    "text": "J'envoie tout dans les deux jours qui suivent la vente. Tu verras le numéro de suivi ici."
+   },
+   {
+    "name": "État",
+    "keyword": "/etat",
+    "text": "Très bon état : pas de tache, pas de trou. Tout ce que je sais est sur les photos."
+   },
+   {
+    "name": "Lot",
+    "keyword": "/lot",
+    "text": "Bien sûr ! Choisis ce qui te plaît et je te fais un prix pour le tout, envoyé dans un seul colis."
+   },
+   {
+    "name": "Remise en main propre",
+    "keyword": "/main",
+    "text": "Oui, la remise en main propre est possible. Quel jour et à quelle heure ça t'arrange ?"
+   },
+   {
+    "name": "Merci pour l'achat",
+    "keyword": "/merci",
+    "text": "Merci pour ton achat ! Je l'emballe avec soin et je l'envoie demain. J'espère qu'il te plaira."
+   }
+  ]
+ },
+ "nl": {
+  "title": "Antwoorden voor kopers",
+  "row": "Verkoop je spullen online? Acht antwoorden, klaar voor gebruik.",
+  "lead": "De antwoorden die je als verkoper elke dag schrijft. Kies wat je nodig hebt. Je kunt later elk woord veranderen.",
+  "folder": "Verkopen",
+  "add": "Toevoegen aan mijn teksten",
+  "answers": [
+   {
+    "name": "Nog beschikbaar",
+    "keyword": "/ja",
+    "text": "Hoi! Ja, het is er nog. Je kunt het gewoon hier kopen, dan verstuur ik het morgen."
+   },
+   {
+    "name": "Laagste prijs",
+    "keyword": "/prijs",
+    "text": "Bedankt voor je bod! Ik houd het voorlopig graag op deze prijs. Neem je er twee, dan doe ik er graag iets af."
+   },
+   {
+    "name": "Maten",
+    "keyword": "/maat",
+    "text": "Plat gemeten:\nBorst: {cursor}\nLengte: \nMouw: "
+   },
+   {
+    "name": "Verzenden",
+    "keyword": "/verzenden",
+    "text": "Ik verstuur alles binnen twee dagen na de verkoop. Je ziet het volgnummer dan hier."
+   },
+   {
+    "name": "Staat",
+    "keyword": "/staat",
+    "text": "In heel goede staat: geen vlekken, geen gaatjes. Alles wat ik weet staat op de foto's."
+   },
+   {
+    "name": "Meer tegelijk",
+    "keyword": "/samen",
+    "text": "Natuurlijk! Kies wat je leuk vindt, dan maak ik één prijs voor alles samen, in één pakket."
+   },
+   {
+    "name": "Ophalen",
+    "keyword": "/ophalen",
+    "text": "Ja, ophalen kan. Welke dag en hoe laat komt je uit?"
+   },
+   {
+    "name": "Bedankt voor je aankoop",
+    "keyword": "/bedankt",
+    "text": "Bedankt voor je aankoop! Ik pak het goed in en verstuur het morgen. Veel plezier ermee!"
+   }
+  ]
+ },
+ "it": {
+  "title": "Risposte per chi compra",
+  "row": "Vendi online? Otto risposte pronte da usare.",
+  "lead": "Le risposte che chi vende scrive ogni giorno. Scegli quelle che ti servono. Potrai cambiare ogni parola più tardi.",
+  "folder": "Vendite",
+  "add": "Aggiungi ai miei testi",
+  "answers": [
+   {
+    "name": "Disponibile",
+    "keyword": "/si",
+    "text": "Ciao! Sì, l'articolo è ancora disponibile. Puoi comprarlo direttamente qui e lo spedisco domani."
+   },
+   {
+    "name": "Ultimo prezzo",
+    "keyword": "/prezzo",
+    "text": "Grazie per l'offerta! Per ora preferisco tenere questo prezzo. Se prendi due articoli, ti faccio volentieri uno sconto."
+   },
+   {
+    "name": "Misure",
+    "keyword": "/misure",
+    "text": "Misure in piano:\nTorace: {cursor}\nLunghezza: \nManica: "
+   },
+   {
+    "name": "Spedizione",
+    "keyword": "/spedizione",
+    "text": "Spedisco tutto entro due giorni dalla vendita. Il numero di tracciamento lo vedrai qui."
+   },
+   {
+    "name": "Condizioni",
+    "keyword": "/stato",
+    "text": "In ottime condizioni: niente macchie, niente buchi. Quello che so è nelle foto."
+   },
+   {
+    "name": "Più articoli",
+    "keyword": "/lotto",
+    "text": "Certo! Scegli quello che ti piace e ti faccio un prezzo per tutto, in un solo pacco."
+   },
+   {
+    "name": "Ritiro",
+    "keyword": "/ritiro",
+    "text": "Sì, puoi ritirarlo di persona. Che giorno e a che ora ti va bene?"
+   },
+   {
+    "name": "Grazie per l'acquisto",
+    "keyword": "/grazie",
+    "text": "Grazie per l'acquisto! Lo preparo con cura e lo spedisco domani. Spero che ti piaccia!"
+   }
+  ]
+ },
+ "es": {
+  "title": "Respuestas para compradores",
+  "row": "¿Vendes por internet? Ocho respuestas listas para usar.",
+  "lead": "Las respuestas que se escriben cada día al vender. Elige las que necesites. Después puedes cambiar cada palabra.",
+  "folder": "Ventas",
+  "add": "Añadir a mis textos",
+  "answers": [
+   {
+    "name": "Disponible",
+    "keyword": "/si",
+    "text": "¡Hola! Sí, el artículo sigue disponible. Puedes comprarlo aquí mismo y lo envío mañana."
+   },
+   {
+    "name": "Último precio",
+    "keyword": "/precio",
+    "text": "¡Gracias por tu oferta! De momento prefiero mantener este precio. Si te llevas dos cosas, te hago un descuento con gusto."
+   },
+   {
+    "name": "Medidas",
+    "keyword": "/medidas",
+    "text": "Medidas en plano:\nPecho: {cursor}\nLargo: \nManga: "
+   },
+   {
+    "name": "Envío",
+    "keyword": "/envio",
+    "text": "Lo envío todo en los dos días siguientes a la venta. Verás aquí el número de seguimiento."
+   },
+   {
+    "name": "Estado",
+    "keyword": "/estado",
+    "text": "En muy buen estado: sin manchas, sin agujeros. Todo lo que sé está en las fotos."
+   },
+   {
+    "name": "Lote",
+    "keyword": "/lote",
+    "text": "¡Claro! Elige lo que te guste y te hago un precio por todo, en un solo paquete."
+   },
+   {
+    "name": "Recogida",
+    "keyword": "/recogida",
+    "text": "Sí, puedes recogerlo en persona. ¿Qué día y a qué hora te viene bien?"
+   },
+   {
+    "name": "Gracias por la compra",
+    "keyword": "/gracias",
+    "text": "¡Gracias por tu compra! Lo preparo con cuidado y lo envío mañana. ¡Espero que te guste!"
+   }
+  ]
+ }
+}

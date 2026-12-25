@@ -123,4 +123,19 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(read.snippets[0].preview, "1 2")
         XCTAssertEqual(Snippet(keyword: "/late", text: "").title, "Late")
     }
+
+    /// The replies for people who sell: complete in each language, every keyword one a person can type and use.
+    func testReadyAnswers() {
+        XCTAssertEqual(Set(ReadyAnswers.all.keys), ["en", "de", "fr", "nl", "it", "es"])
+        for (language, ready) in ReadyAnswers.all {
+            XCTAssertEqual(ready.answers.count, 8, language)
+            XCTAssertEqual(Set(ready.answers.map(\.keyword)).count, 8, language)
+            XCTAssertLessThanOrEqual(ready.folder.count, 24, language)
+            for a in ready.answers {
+                XCTAssertNotNil(a.keyword.range(of: "^/[a-z]{2,12}$", options: .regularExpression), "\(language) \(a.keyword)")
+                XCTAssertFalse(a.name.isEmpty || a.text.isEmpty, "\(language) \(a.keyword)")
+                XCTAssertFalse(["/late", "/thanks", "/today"].contains(a.keyword), "\(language) \(a.keyword) is a new library's own")
+            }
+        }
+    }
 }

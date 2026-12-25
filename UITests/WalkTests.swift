@@ -255,6 +255,45 @@ final class WalkTests: XCTestCase {
         XCTAssertTrue(any("tile-/addr").waitForExistence(timeout: 15))
     }
 
+    /// The replies for people who sell: as many as fit are ticked, one more meets the limit, and they land in a folder
+    /// of their own, on the keyboard too.
+    func testG_ReadyAnswers() {
+        practise()
+        start(["-answersAdded", "NO"])
+        for _ in 0 ..< 4 where !any("answers").exists || !any("answers").isHittable { app.swipeUp() }
+        keep("40-library-answers")
+        tap("answers")
+        XCTAssertTrue(any("answer-/yes").waitForExistence(timeout: 15))
+        XCTAssertTrue(any("answer-/yes").isSelected && any("answer-/price").isSelected, "eight of ten are used, so two are ticked")
+        XCTAssertFalse(any("answer-/fit").isSelected, "and no third")
+        keep("41-answers")
+        tap("answer-/fit")
+        XCTAssertTrue(any("buy").waitForExistence(timeout: 15), "a third meets the limit")
+        keep("42-answers-limit")
+        press("Close")
+        tap("answer-/price"); tap("answer-/fit")
+        tap("add-answers")
+        tap("folder-Selling")
+        XCTAssertTrue(app.staticTexts["Still available"].firstMatch.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["Size and fit"].exists, "the one chosen instead")
+        XCTAssertFalse(app.staticTexts["Lowest price"].exists, "not the one left out")
+        keep("43-library-selling")
+        tap("try")
+        XCTAssertTrue(keyboardIsUp())
+        keepsItsHeight()
+        tap("folder-Selling")
+        keep("44-keyboard")
+        tap("tile-/yes")
+        expect("Hi! Yes, it is still available. You can buy it right here and I will send it tomorrow.", "a tap types the reply")
+        // A new library in another language: room for seven beside its first three.
+        for language in ["en", "de", "fr"] {
+            start(["-answersAdded", "NO", "-welcomed", "YES", "-AppleLanguages", "(\(language))"], samples: false)
+            keep("45-first-\(language)", after: 2)
+            start(["-answersAdded", "NO", "-open", "answers", "-AppleLanguages", "(\(language))"], samples: false)
+            keep("46-answers-\(language)", after: 2)
+        }
+    }
+
     /// The first ten are free; the eleventh asks for the purchase, with the App Store's own price.
     func testC_TheLimit() throws {
         shop = try? SKTestSession(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "Slashtype", withExtension: "storekit")))
