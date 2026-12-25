@@ -130,3 +130,6 @@
 "next" = "далее";
 "join" = "войти";
 "continue" = "продолжить";
+"Press Return after it" = "Затем нажать «Ввод»";
+"For a message that goes out with the same tap, in apps where Return sends." = "Сообщение уходит тем же касанием в приложениях, где «Ввод» отправляет.";
+"Save a text you copied" = "Сохранить скопированный текст";

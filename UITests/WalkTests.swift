@@ -151,6 +151,35 @@ final class WalkTests: XCTestCase {
         keep("08-after")
     }
 
+    /// A copied text saved with Apple's Paste button, set to press Return: one tap on the keyboard sends it.
+    func testE_CopiedTextThatSendsItself() {
+        practise()
+        UIPasteboard.general.string = "Yes, still available"
+        start()
+        let paste = app.buttons["Paste"].firstMatch
+        XCTAssertTrue(paste.waitForExistence(timeout: 15))
+        keep("20-library-paste")
+        paste.tap()
+        if !any("save").waitForExistence(timeout: 10) { stuck("editor-after-paste") }
+        XCTAssertEqual(any("text").value as? String, "Yes, still available", "the editor holds what was copied")
+        let toggle = app.switches["enter"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        toggle.switches.firstMatch.exists ? toggle.switches.firstMatch.tap() : toggle.tap()
+        XCTAssertEqual(toggle.value as? String, "1", "the switch is on")
+        keep("21-editor-return")
+        any("save").tap()
+        XCTAssertTrue(app.staticTexts["Yes, still available"].firstMatch.waitForExistence(timeout: 10), "the new snippet is in the list")
+        tap("try")
+        XCTAssertTrue(keyboardIsUp())
+        keep("22-tile-return")
+        tap("tile-/yes")
+        XCTAssertTrue(app.staticTexts["Yes, still available"].firstMatch.waitForExistence(timeout: 10), "the message went out by itself")
+        expect("", "the field is empty again")
+        keep("23-sent")
+        tap("tile-/addr")
+        expect("48 Maple Street, Apt 3\nPortland, OR 97205", "a snippet without it stays in the field")
+    }
+
     /// The first ten are free; the eleventh asks for the purchase, with the App Store's own price.
     func testC_TheLimit() throws {
         shop = try? SKTestSession(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "Slashtype", withExtension: "storekit")))

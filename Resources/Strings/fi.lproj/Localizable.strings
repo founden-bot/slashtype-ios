@@ -130,3 +130,6 @@
 "next" = "seuraava";
 "join" = "liity";
 "continue" = "jatka";
+"Press Return after it" = "Paina lopuksi rivinvaihtoa";
+"For a message that goes out with the same tap, in apps where Return sends." = "Viesti lähtee samalla napautuksella apeissa, joissa rivinvaihto lähettää.";
+"Save a text you copied" = "Tallenna kopioimasi teksti";

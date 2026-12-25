@@ -130,3 +130,6 @@
 "next" = "dalej";
 "join" = "dołącz";
 "continue" = "kontynuuj";
+"Press Return after it" = "Potem naciśnij Return";
+"For a message that goes out with the same tap, in apps where Return sends." = "Wiadomość wychodzi tym samym stuknięciem w aplikacjach, w których Return wysyła.";
+"Save a text you copied" = "Zachowaj skopiowany tekst";

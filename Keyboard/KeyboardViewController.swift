@@ -254,7 +254,11 @@ final class KeyboardViewController: UIInputViewController {
         let filled = Placeholders.fill(text, clipboard: "")
         textDocumentProxy.insertText(filled.text)
         if filled.cursorBack > 0 { textDocumentProxy.adjustTextPosition(byCharacterOffset: -filled.cursorBack) }
-        if let after { textDocumentProxy.insertText(after) }
+        // Return takes the place of a space or Return that ended the keyword. Not when the person still has to write inside it.
+        let sends = s.enter == true && filled.cursorBack == 0
+        if let after, !(sends && after.allSatisfy(\.isWhitespace)) { textDocumentProxy.insertText(after) }
+        // A moment later: apps such as web chats take the text in first, and then what Return does with it.
+        if sends { DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in self?.textDocumentProxy.insertText("\n") } }
         remember(s)
     }
 

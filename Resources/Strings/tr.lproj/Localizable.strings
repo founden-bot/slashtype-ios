@@ -130,3 +130,6 @@
 "next" = "sonraki";
 "join" = "katıl";
 "continue" = "devam et";
+"Press Return after it" = "Ardından Return’e bas";
+"For a message that goes out with the same tap, in apps where Return sends." = "Return’ün gönderdiği uygulamalarda mesaj aynı dokunuşla gider.";
+"Save a text you copied" = "Kopyaladığınız metni kaydedin";

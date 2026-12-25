@@ -130,3 +130,6 @@
 "next" = "ถัดไป";
 "join" = "เข้าร่วม";
 "continue" = "ต่อไป";
+"Press Return after it" = "กด Return ต่อให้เลย";
+"For a message that goes out with the same tap, in apps where Return sends." = "ข้อความจะถูกส่งในแตะเดียว ในแอปที่ปุ่ม Return ใช้ส่งข้อความ";
+"Save a text you copied" = "บันทึกข้อความที่คัดลอกไว้";

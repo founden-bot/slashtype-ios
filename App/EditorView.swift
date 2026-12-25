@@ -13,13 +13,14 @@ struct EditorView: View {
     @State private var saving = false
     @State private var notice: String?
     @FocusState private var focus: Field?
-    private let isNew: Bool
+    /// As it was when the editor opened: saving puts it in the library, and the editor stays as it is while it closes.
+    @State private var isNew: Bool
 
     enum Field { case text, name, keyword }
 
-    init(snippet: Snippet) {
+    init(snippet: Snippet, isNew: Bool) {
         _snippet = State(initialValue: snippet)
-        isNew = snippet.text.isEmpty
+        _isNew = State(initialValue: isNew)
     }
 
     var body: some View {
@@ -38,6 +39,9 @@ struct EditorView: View {
                     .padding(.top, 4)
                 }
                 Section {
+                    Toggle("Press Return after it", isOn: Binding(get: { snippet.enter == true }, set: { snippet.enter = $0 ? true : nil })).accessibilityIdentifier("enter")
+                } footer: { Text("For a message that goes out with the same tap, in apps where Return sends.") }
+                Section {
                     TextField("Name, such as Home address", text: $snippet.name).focused($focus, equals: .name).accessibilityIdentifier("name")
                     TextField(suggested, text: $snippet.keyword)
                         .font(.body.monospaced()).textInputAutocapitalization(.never).autocorrectionDisabled().focused($focus, equals: .keyword).accessibilityIdentifier("keyword")
@@ -55,7 +59,7 @@ struct EditorView: View {
                         .disabled(snippet.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || saving).accessibilityIdentifier("save")
                 }
             }
-            .onAppear { if isNew, !UserDefaults.standard.bool(forKey: "samples") { focus = .text } }
+            .onAppear { if isNew, snippet.text.isEmpty, !UserDefaults.standard.bool(forKey: "samples") { focus = .text } }
             .alert("Saved on your iPhone", isPresented: Binding(get: { notice != nil }, set: { if !$0 { notice = nil; dismiss() } })) { Button("OK") {} } message: { Text(notice ?? "") }
         }
     }

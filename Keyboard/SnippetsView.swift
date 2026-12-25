@@ -106,6 +106,8 @@ final class SnippetsView: UIView, UICollectionViewDataSource, UICollectionViewDe
 
 private final class Tile: UICollectionViewCell {
     private let title = UILabel(), keyword = UILabel(), preview = UILabel()
+    /// Shown on a snippet that presses Return after itself.
+    private let sends = UIImageView(image: UIImage(systemName: "return", withConfiguration: UIImage.SymbolConfiguration(pointSize: 11, weight: .semibold)))
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -117,8 +119,12 @@ private final class Tile: UICollectionViewCell {
         keyword.setContentCompressionResistancePriority(.required, for: .horizontal)
         preview.font = .systemFont(ofSize: 13)
         preview.textColor = .secondaryLabel
-        let top = UIStackView(arrangedSubviews: [title, keyword])
+        sends.tintColor = .secondaryLabel
+        sends.setContentCompressionResistancePriority(.required, for: .horizontal)
+        sends.setContentHuggingPriority(.required, for: .horizontal)
+        let top = UIStackView(arrangedSubviews: [title, keyword, sends])
         top.spacing = 6
+        top.alignment = .center
         let all = UIStackView(arrangedSubviews: [top, preview])
         all.axis = .vertical
         all.spacing = 2
@@ -141,7 +147,8 @@ private final class Tile: UICollectionViewCell {
         keyword.text = s.keyword.count <= 12 ? s.keyword : s.keyword.prefix(11) + "…"
         // Today's date as it will be typed, not its placeholder.
         preview.text = s.text.contains("{date") || s.text.contains("{time") ? Placeholders.fill(s.text, clipboard: "").text.replacingOccurrences(of: "\n", with: " ") : s.preview
-        accessibilityLabel = "\(s.title), \(s.preview)"
+        sends.isHidden = s.enter != true
+        accessibilityLabel = "\(s.title), \(s.preview)" + (s.enter == true ? ", " + String(localized: "return") : "")
         accessibilityIdentifier = "tile-" + s.keyword
     }
 

@@ -130,3 +130,6 @@
 "next" = "далі";
 "join" = "увійти";
 "continue" = "продовжити";
+"Press Return after it" = "Потім натиснути «Ввід»";
+"For a message that goes out with the same tap, in apps where Return sends." = "Повідомлення йде тим самим дотиком у програмах, де «Ввід» надсилає.";
+"Save a text you copied" = "Зберегти скопійований текст";

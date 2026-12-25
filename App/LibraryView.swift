@@ -60,13 +60,11 @@ struct LibraryView: View {
                     Button("Settings", systemImage: "gearshape") { sheet = .settings }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("New snippet", systemImage: "plus") {
-                        if library.canAdd || cloud.isConnected { editing = Snippet(keyword: "", text: "") } else { sheet = .paywall }
-                    }
+                    Button("New snippet", systemImage: "plus") { write() }
                     .accessibilityIdentifier("new")
                 }
             }
-            .sheet(item: $editing) { EditorView(snippet: $0) }
+            .sheet(item: $editing) { s in EditorView(snippet: s, isNew: !library.snippets.contains { $0.id == s.id }) }
             .sheet(item: $sheet) { which in
                 switch which {
                 case .welcome: WelcomeView { path = [.setup] }
@@ -86,12 +84,17 @@ struct LibraryView: View {
         .onChange(of: phase) { _, now in if now == .active { keyboardOn = KeyboardState.isOn } }
     }
 
+    private func write(_ text: String = "") {
+        if library.canAdd || cloud.isConnected { editing = Snippet(keyword: "", text: text) } else { sheet = .paywall }
+    }
+
     @ViewBuilder private var top: some View {
         Section {
             if keyboardOn {
                 NavigationLink(value: Place.practice) {
                     Label("Try your keyboard", systemImage: "bubble.left.and.text.bubble.right")
                 }
+                .accessibilityIdentifier("try")
             } else {
                 NavigationLink(value: Place.setup) {
                     Label {
@@ -102,6 +105,16 @@ struct LibraryView: View {
                     } icon: { Image(systemName: "keyboard").foregroundStyle(.white).padding(7).background(.tint, in: .rect(cornerRadius: 8)) }
                 }
                 .accessibilityIdentifier("setup")
+            }
+            // Apple's own Paste button: a tap on it hands over what was copied, and iOS asks nothing.
+            HStack {
+                Label("Save a text you copied", systemImage: "doc.on.clipboard")
+                Spacer(minLength: 8)
+                PasteButton(payloadType: String.self) { texts in
+                    guard let text = texts.first(where: { !$0.allSatisfy(\.isWhitespace) }) else { return }
+                    Task { @MainActor in write(text) }
+                }
+                .labelStyle(.titleOnly).buttonBorderShape(.capsule)
             }
         }
     }

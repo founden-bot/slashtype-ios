@@ -102,13 +102,12 @@ struct PracticeView: View {
         .safeAreaInset(edge: .bottom) {
             HStack(alignment: .bottom, spacing: 8) {
                 TextField("Hold the globe key, choose Slashtype", text: $draft, axis: .vertical)
-                    .lineLimit(1 ... 6).focused($writing).padding(.horizontal, 14).padding(.vertical, 9)
+                    .lineLimit(1 ... 6).focused($writing).submitLabel(.send)
+                    // As in a chat where Return sends.
+                    .onChange(of: draft) { old, new in if new == old + "\n" { draft = old; send() } }
+                    .padding(.horizontal, 14).padding(.vertical, 9)
                     .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 20)).accessibilityIdentifier("practice")
-                Button("Send", systemImage: "arrow.up.circle.fill") {
-                    let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-                    guard !text.isEmpty else { return }
-                    bubbles.append(Bubble(mine: true, text: text)); draft = ""
-                }
+                Button("Send", systemImage: "arrow.up.circle.fill") { send() }
                 .labelStyle(.iconOnly).font(.system(size: 32)).disabled(draft.isEmpty).accessibilityIdentifier("send")
             }
             .padding(.horizontal, 12).padding(.vertical, 8).background(.bar)
@@ -116,5 +115,11 @@ struct PracticeView: View {
         .navigationTitle("Try it")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { writing = true }
+    }
+
+    private func send() {
+        let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return }
+        bubbles.append(Bubble(mine: true, text: text)); draft = ""
     }
 }

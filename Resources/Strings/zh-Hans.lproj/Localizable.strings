@@ -130,3 +130,6 @@
 "next" = "下一项";
 "join" = "加入";
 "continue" = "继续";
+"Press Return after it" = "输入后按换行键";
+"For a message that goes out with the same tap, in apps where Return sends." = "在按换行键即发送的 App 中，点一下就能把消息发出去。";
+"Save a text you copied" = "保存已复制的文字";

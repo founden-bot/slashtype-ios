@@ -6,6 +6,9 @@ struct Snippet: Codable, Identifiable, Equatable, Hashable {
     var keyword: String
     var name = ""
     var text: String
+    /// Return is pressed after it, which sends the message in apps where Return sends. Optional, so a library an older
+    /// version wrote is read as it is.
+    var enter: Bool?
 
     /// What a list or a tile calls it: its name, else its own first words.
     var title: String {

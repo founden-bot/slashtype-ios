@@ -56,6 +56,16 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(KeywordRule.word(endingIn: "Call "), "")
     }
 
+    /// A library an older version wrote has no "enter"; it is read as it is, and the choice survives being saved.
+    func testReturnAfterASnippet() throws {
+        let old = Data(#"{"snippets":[{"id":"6F9619FF-8B86-D011-B42D-00C04FC964FF","keyword":"/a","name":"A","text":"b"}],"synced":[],"unlimited":true}"#.utf8)
+        var library = try JSONDecoder().decode(SharedLibrary.self, from: old)
+        XCTAssertNil(library.snippets[0].enter)
+        XCTAssertTrue(library.unlimited)
+        library.snippets[0].enter = true
+        XCTAssertEqual(try JSONDecoder().decode(SharedLibrary.self, from: JSONEncoder().encode(library)).snippets[0].enter, true)
+    }
+
     func testPlaceholders() {
         XCTAssertEqual(Placeholders.fill("Dear {cursor}, hi", clipboard: nil), .init(text: "Dear , hi", cursorBack: 4))
         XCTAssertFalse(Placeholders.fill("On {date}", clipboard: nil).text.contains("{"))
