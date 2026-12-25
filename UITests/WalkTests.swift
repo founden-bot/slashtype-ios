@@ -299,6 +299,36 @@ final class WalkTests: XCTestCase {
         }
     }
 
+    /// The replies for short-term rental hosts: as many as fit are ticked, one more meets the limit, and they land in
+    /// the Hosting folder, on the keyboard too.
+    func testI_HostAnswers() {
+        practise()
+        start(["-hostAnswersAdded", "NO"])
+        for _ in 0 ..< 4 where !any("host-answers").exists || !any("host-answers").isHittable { app.swipeUp() }
+        keep("45-library-host-answers")
+        tap("host-answers")
+        XCTAssertTrue(any("answer-/checkin").waitForExistence(timeout: 15))
+        XCTAssertTrue(any("answer-/checkin").isSelected && any("answer-/wifi").isSelected, "eight of ten are used, so two are ticked")
+        XCTAssertFalse(any("answer-/checkout").isSelected, "and no third")
+        keep("46-host-answers")
+        tap("answer-/checkout")
+        XCTAssertTrue(any("buy").waitForExistence(timeout: 15), "a third meets the limit")
+        press("Close")
+        tap("answer-/wifi"); tap("answer-/checkout")
+        tap("add-answers")
+        XCTAssertTrue(app.staticTexts["Check-in & code"].firstMatch.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["Checkout steps"].exists, "the one chosen instead")
+        XCTAssertFalse(app.staticTexts["Wi-Fi details"].exists, "not the one left out")
+        keep("47-library-hosting")
+        tap("try")
+        XCTAssertTrue(keyboardIsUp())
+        keepsItsHeight()
+        tap("folder-Hosting")
+        keep("48-keyboard-hosting")
+        tap("tile-/checkin")
+        expect("Welcome to [property]! Check-in opens at 3:00 PM.\nDoor code: [code]\nParking: [parking]\nMessage me once you are inside!", "a tap types the check-in reply")
+    }
+
     /// The first ten are free; the eleventh asks for the purchase, with the App Store's own price.
     func testC_TheLimit() throws {
         shop = try? SKTestSession(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "Slashtype", withExtension: "storekit")))
