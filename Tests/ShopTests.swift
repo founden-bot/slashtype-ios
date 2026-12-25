@@ -13,7 +13,7 @@ final class ShopTests: XCTestCase {
         session.disableDialogs = true
         let library = Library(), shop = Shop(library: library)
         await shop.load()
-        XCTAssertEqual(shop.unlimited?.displayPrice, "$9.99")
+        XCTAssertEqual(shop.unlimited?.displayPrice, "$19.99")
         let before = await shop.readOwned()
         XCTAssertFalse(before)
         while library.canAdd { library.put(Snippet(keyword: "/t\(library.snippets.count)", text: "x")) }

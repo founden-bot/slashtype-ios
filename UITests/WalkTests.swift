@@ -242,7 +242,7 @@ final class WalkTests: XCTestCase {
         keep("10-library")
         tap("new")
         XCTAssertTrue(any("buy").waitForExistence(timeout: 15))
-        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS '9.99'")).firstMatch.waitForExistence(timeout: 30), "the App Store's price")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS '19.99'")).firstMatch.waitForExistence(timeout: 30), "the App Store's price")
         keep("11-limit")
         // Buying itself is tested inside the app (ShopTests): from here Apple's sandbox asks for a sign-in.
     }

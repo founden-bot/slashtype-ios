@@ -3,6 +3,7 @@
 
   asc.py listing            words in every language of listing.json, category, age answers, rights, free app, where it is offered
   asc.py purchase           the one in-app purchase: words, price, places
+  asc.py price              its price in every country (prices.json), from now on
   asc.py pictures <dir>     the framed pictures of <dir>/<store language>/: iphone-* in the 6.9" slot, ipad-* in the 13" slot
   asc.py iap-picture <png>  what App Review sees beside the purchase
   asc.py review             notes for App Review, with the contact of Slashtype's Mac app
@@ -16,7 +17,7 @@ import hashlib, json, os, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 BASE = f"{os.environ['FOUNDEN_BACKEND_URL']}/enterprise/companies/{os.environ['FOUNDEN_COMPANY_ID']}/app-store/api/"
-APP, MAC_APP, PRODUCT, USD = "6850892977", "6846371021", "co.slashtype.ios.unlimited", 9.99
+APP, MAC_APP, PRODUCT, USD = "6850892977", "6846371021", "co.slashtype.ios.unlimited", 19.99
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORDS = json.load(open(os.path.join(HERE, "listing.json")))
 NEWS = json.load(open(os.path.join(HERE, "whats-new.json")))
@@ -123,6 +124,30 @@ def purchase():
         "relationships": {"inAppPurchase": rel("inAppPurchases", i), "availableTerritories": {"data": [{"type": "territories", "id": t} for t in places()]}}}})
     print(PRODUCT, i, call("GET", f"v2/inAppPurchases/{i}")["data"]["attributes"]["state"])
 
+def price():
+    """store/prices.json on the purchase, from now on: the US price, and a lower one where people earn less."""
+    want = json.load(open(os.path.join(HERE, "prices.json")))
+    i = purchases()[0]["id"]
+    pts = call("GET", f"v2/inAppPurchases/{i}/pricePoints?filter[territory]=USA&limit=200"); points = pts["data"]
+    while pts.get("links", {}).get("next"): pts = call("GET", pts["links"]["next"].split("apple.com/", 1)[1]); points += pts["data"]
+    cost = lambda p: float(p["attributes"]["customerPrice"])
+    base = min(points, key=lambda p: abs(cost(p) - want["usd"]))
+    # Prices people know: whole dollars less a cent.
+    usual = [p for p in points if round(cost(p) % 1, 2) == 0.99]
+    sold = set(places())
+    level = {t: min(usual, key=lambda p: abs(cost(p) - want["usd"] * s)) for t, s in want["share"].items() if t in sold}
+    def there(p):
+        d = call("GET", f"v1/inAppPurchasePricePoints/{p['id']}/equalizations?limit=200&include=territory")
+        return p["id"], {x["relationships"]["territory"]["data"]["id"]: x for x in d["data"]}
+    with ThreadPoolExecutor(4) as pool: local = dict(pool.map(there, {p["id"]: p for p in level.values()}.values()))
+    chosen = {"USA": base["id"], **{t: local[p["id"]][t]["id"] for t, p in level.items() if t in local[p["id"]]}}
+    call("POST", "v1/inAppPurchasePriceSchedules", {"data": {"type": "inAppPurchasePriceSchedules", "relationships": {
+        "inAppPurchase": rel("inAppPurchases", i), "baseTerritory": rel("territories", "USA"),
+        "manualPrices": {"data": [{"type": "inAppPurchasePrices", "id": f"${{{t}}}"} for t in chosen]}}},
+        "included": [{"type": "inAppPurchasePrices", "id": f"${{{t}}}", "attributes": {"startDate": None}, "relationships": {
+            "inAppPurchaseV2": rel("inAppPurchases", i), "inAppPurchasePricePoint": rel("inAppPurchasePricePoints", p)}} for t, p in chosen.items()]})
+    print("US", cost(base), "| of its own in", len(chosen) - 1, "places, such as", {t: local[level[t]["id"]][t]["attributes"]["customerPrice"] for t in ("DEU", "BRA", "IDN", "TUR", "JPN") if t in level})
+
 def upload(kind, body, data):
     made = call("POST", f"v1/{kind}", {"data": {"type": kind, **body}})["data"]
     for op in made["attributes"]["uploadOperations"]:
@@ -210,4 +235,4 @@ def state():
 
 if __name__ == "__main__":
     step, rest = sys.argv[1], sys.argv[2:]
-    {"listing": lambda: together((words, age, free, offered)), "purchase": purchase, "pictures": pictures, "iap-picture": iap_picture, "review": review, "build": build, "submit": submit, "update": update, "state": state}[step](*rest)
+    {"listing": lambda: together((words, age, free, offered)), "purchase": purchase, "price": price, "pictures": pictures, "iap-picture": iap_picture, "review": review, "build": build, "submit": submit, "update": update, "state": state}[step](*rest)
