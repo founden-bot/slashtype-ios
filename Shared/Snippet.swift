@@ -20,9 +20,9 @@ struct Snippet: Codable, Identifiable, Equatable, Hashable {
         return bare.isEmpty ? keyword : bare.prefix(1).uppercased() + bare.dropFirst()
     }
 
-    /// The text on one line, for a preview.
+    /// The text on one line, for a preview, without the mark for where the cursor goes.
     var preview: String {
-        text.prefix(160).split(whereSeparator: \.isNewline).joined(separator: " ").trimmingCharacters(in: .whitespaces)
+        text.prefix(160).replacingOccurrences(of: "{cursor}", with: "").split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }
 
     func matches(_ query: String) -> Bool {

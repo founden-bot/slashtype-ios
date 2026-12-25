@@ -1,0 +1,338 @@
+{
+ "en": {
+  "asks": [
+   "Hi! What is the door code for check-in?",
+   "Could you send the Wi-Fi password?",
+   "What time is checkout tomorrow?"
+  ],
+  "snippets": [
+   {
+    "name": "Check-in & code",
+    "keyword": "/checkin",
+    "text": "Welcome to Harbor Loft! Check-in opens at 3:00 PM.\nDoor code: 4829#\nParking: Spot #4 behind the building.\nMessage me once you are inside!"
+   },
+   {
+    "name": "Wi-Fi details",
+    "keyword": "/wifi",
+    "text": "Here is the Wi-Fi for your stay:\nNetwork: HarborLoft_5G\nPassword: coastal2027\nThe TV is already connected to it."
+   },
+   {
+    "name": "Checkout steps",
+    "keyword": "/checkout",
+    "text": "Checkout is tomorrow by 11:00 AM.\nBefore you leave:\n- Leave towels in the bath\n- Turn off lights and AC\n- Lock the front door\nSafe travels!"
+   },
+   {
+    "name": "Parking spot",
+    "keyword": "/parking",
+    "text": "Your reserved spot is #4 behind the building. No permit is needed and the side gate stays open."
+   },
+   {
+    "name": "Early check-in",
+    "keyword": "/early",
+    "text": "Our cleaners finish just before 3:00 PM. If the place is ready early, I will message you right away at no extra charge."
+   },
+   {
+    "name": "House rules",
+    "keyword": "/rules",
+    "text": "Quick reminders: quiet hours are 10:00 PM to 8:00 AM, no smoking indoors, and please keep guests to your booking count."
+   },
+   {
+    "name": "Late checkout",
+    "keyword": "/late",
+    "text": "Standard checkout is 11:00 AM, and I can offer until 12:30 PM tomorrow since our next arrival is late afternoon."
+   },
+   {
+    "name": "Thank you",
+    "keyword": "/review",
+    "text": "Thank you for staying at Harbor Loft and leaving it in great shape! I left you a positive review and hope to host you again."
+   }
+  ],
+  "headlines": [
+   "Send check-in codes\nwith one tap",
+   "Or type /wifi\nand it is all there",
+   "Wi-Fi & checkout,\nin your own words",
+   "Never asks for\nFull Access"
+  ],
+  "promo": "Hosting a short-term rental? Save check-in codes, Wi-Fi, parking and checkout replies, and one tap writes them in any guest chat. You press send."
+ },
+ "de": {
+  "asks": [
+   "Hi! Wie ist der Türcode für den Check-in?",
+   "Kannst du mir das WLAN-Passwort schicken?",
+   "Wann ist morgen der Check-out?"
+  ],
+  "snippets": [
+   {
+    "name": "Check-in & Code",
+    "keyword": "/checkin",
+    "text": "Willkommen im Hafen-Loft! Check-in ab 15:00 Uhr.\nTürcode: 4829#\nParkplatz: Platz Nr. 4 hinter dem Haus.\nSchreib mir kurz, wenn du drin bist!"
+   },
+   {
+    "name": "WLAN-Daten",
+    "keyword": "/wlan",
+    "text": "Hier ist das WLAN für deinen Aufenthalt:\nNetzwerk: HafenLoft_5G\nPasswort: kueste2027\nDer Fernseher ist bereits verbunden."
+   },
+   {
+    "name": "Check-out",
+    "keyword": "/checkout",
+    "text": "Check-out ist morgen bis 11:00 Uhr.\nVor der Abreise:\n- Handtücher ins Bad legen\n- Licht und Heizung aus\n- Haustür abschließen\nGute Heimreise!"
+   },
+   {
+    "name": "Parkplatz",
+    "keyword": "/parken",
+    "text": "Dein fester Parkplatz ist Nr. 4 hinter dem Haus. Du brauchst keinen Ausweis, das Tor ist offen."
+   },
+   {
+    "name": "Früher Check-in",
+    "keyword": "/frueh",
+    "text": "Die Reinigung endet kurz vor 15:00 Uhr. Wenn wir früher fertig sind, melde ich mich sofort bei dir."
+   },
+   {
+    "name": "Hausregeln",
+    "keyword": "/regeln",
+    "text": "Kurze Hinweise: Ruhezeit ab 22:00 Uhr, bitte drinnen nicht rauchen und nur angemeldete Gäste."
+   },
+   {
+    "name": "Später Check-out",
+    "keyword": "/spaet",
+    "text": "Regulärer Check-out ist 11:00 Uhr. Morgen kannst du gern bis 12:30 Uhr bleiben."
+   },
+   {
+    "name": "Danke",
+    "keyword": "/danke",
+    "text": "Danke für deinen Aufenthalt im Hafen-Loft! Ich habe dir eine gute Bewertung dagelassen."
+   }
+  ],
+  "headlines": [
+   "Check-in-Codes mit\neinem Tipp senden",
+   "Oder /wlan tippen,\nund alles steht da",
+   "WLAN & Check-out,\nin deinen Worten",
+   "Fragt nie nach\nvollem Zugriff"
+  ],
+  "promo": "Du vermietest eine Ferienwohnung? Speichere Türcodes, WLAN, Parken und Check-out: Ein Tipp schreibt sie in jeden Gäste-Chat. Absenden tust du."
+ },
+ "fr": {
+  "asks": [
+   "Bonjour ! Quel est le code de la porte ?",
+   "Peux-tu m'envoyer le mot de passe Wi-Fi ?",
+   "À quelle heure est le départ demain ?"
+  ],
+  "snippets": [
+   {
+    "name": "Arrivée & code",
+    "keyword": "/arrivee",
+    "text": "Bienvenue au Loft du Port ! Arrivée dès 15h00.\nCode porte : 4829#\nParking : place n°4 derrière l'immeuble.\nÉcris-moi dès que tu es installé !"
+   },
+   {
+    "name": "Code Wi-Fi",
+    "keyword": "/wifi",
+    "text": "Voici le Wi-Fi pour ton séjour :\nRéseau : LoftPort_5G\nMot de passe : littoral2027\nLa TV est déjà connectée."
+   },
+   {
+    "name": "Départ",
+    "keyword": "/depart",
+    "text": "Le départ est demain avant 11h00.\nAvant de partir :\n- Serviettes dans la salle de bain\n- Éteindre lumières et clim\n- Fermer la porte à clé\nBon retour !"
+   },
+   {
+    "name": "Parking",
+    "keyword": "/parking",
+    "text": "Ta place réservée est la n°4 derrière l'immeuble. Aucun badge requis, le portail reste ouvert."
+   },
+   {
+    "name": "Arrivée tôt",
+    "keyword": "/tot",
+    "text": "Le ménage se termine juste avant 15h00. Si le logement est prêt plus tôt, je te préviens aussitôt."
+   },
+   {
+    "name": "Règlement",
+    "keyword": "/regles",
+    "text": "Petits rappels : calme de 22h à 8h, logement non-fumeur et uniquement les voyageurs inscrits."
+   },
+   {
+    "name": "Départ tardif",
+    "keyword": "/tard",
+    "text": "Le départ habituel est à 11h00, mais tu peux rester jusqu'à 12h30 demain sans frais."
+   },
+   {
+    "name": "Merci",
+    "keyword": "/merci",
+    "text": "Merci pour ton séjour au Loft du Port ! Je t'ai laissé un très bon avis et espère te revoir bientôt."
+   }
+  ],
+  "headlines": [
+   "Codes d'accès\nd'une seule touche",
+   "Ou tape /wifi\net tout est écrit",
+   "Wi-Fi et départ,\navec tes mots",
+   "Ne demande jamais\nl'accès complet"
+  ],
+  "promo": "Tu loues un logement saisonnier ? Enregistre codes d'accès, Wi-Fi, parking et départ : une touche écrit tout dans le chat. C'est toi qui envoies."
+ },
+ "nl": {
+  "asks": [
+   "Hoi! Wat is de deurcode voor het inchecken?",
+   "Kun je het wifi-wachtwoord sturen?",
+   "Hoe laat is het uitchecken morgen?"
+  ],
+  "snippets": [
+   {
+    "name": "Inchecken & code",
+    "keyword": "/checkin",
+    "text": "Welkom in Haven Loft! Inchecken vanaf 15:00.\nDeurcode: 4829#\nParkeren: plek #4 achter het gebouw.\nStuur even een berichtje als je binnen bent!"
+   },
+   {
+    "name": "Wifi-gegevens",
+    "keyword": "/wifi",
+    "text": "Hier is de wifi voor je verblijf:\nNetwerk: HavenLoft_5G\nWachtwoord: kust2027\nDe tv is al verbonden."
+   },
+   {
+    "name": "Uitchecken",
+    "keyword": "/uitcheck",
+    "text": "Uitchecken is morgen vóór 11:00.\nVoor vertrek:\n- Handdoeken in de badkamer\n- Lichten en verwarming uit\n- Voordeur op slot\nGoede reis!"
+   },
+   {
+    "name": "Parkeren",
+    "keyword": "/parkeren",
+    "text": "Je eigen plek is nr. 4 achter het gebouw. Geen vergunning nodig, de poort staat open."
+   },
+   {
+    "name": "Vroeg inchecken",
+    "keyword": "/vroeg",
+    "text": "De schoonmaak is vlak voor 15:00 klaar. Als het eerder lukt, laat ik het je direct weten."
+   },
+   {
+    "name": "Huisregels",
+    "keyword": "/regels",
+    "text": "Korte huisregels: stil tussen 22:00 en 08:00, niet roken binnen en alleen aangemelde gasten."
+   },
+   {
+    "name": "Laat uitchecken",
+    "keyword": "/laat",
+    "text": "Normaal uitchecken is 11:00. Morgen mag je zonder extra kosten tot 12:30 blijven."
+   },
+   {
+    "name": "Bedankt",
+    "keyword": "/bedankt",
+    "text": "Bedankt voor je verblijf in Haven Loft! Ik heb een mooie recensie voor je achtergelaten."
+   }
+  ],
+  "headlines": [
+   "Stuur deurcodes met\néén enkele tik",
+   "Of typ /wifi\nen alles staat er",
+   "Wifi & uitchecken,\nin je eigen woorden",
+   "Vraagt nooit om\nvolledige toegang"
+  ],
+  "promo": "Verhuur je een vakantiewoning? Bewaar deurcodes, wifi, parkeren en uitchecken: één tik zet alles in de chat met je gast. Jij drukt op verzenden."
+ },
+ "it": {
+  "asks": [
+   "Ciao! Qual è il codice della porta?",
+   "Mi mandi la password del Wi-Fi?",
+   "A che ora è il check-out domani?"
+  ],
+  "snippets": [
+   {
+    "name": "Check-in & codice",
+    "keyword": "/checkin",
+    "text": "Benvenuto al Loft del Porto! Check-in dalle 15:00.\nCodice porta: 4829#\nParcheggio: posto n. 4 dietro l'edificio.\nScrivimi appena sei dentro!"
+   },
+   {
+    "name": "Dati Wi-Fi",
+    "keyword": "/wifi",
+    "text": "Ecco il Wi-Fi per il soggiorno:\nRete: LoftPorto_5G\nPassword: costa2027\nLa TV è già collegata."
+   },
+   {
+    "name": "Check-out",
+    "keyword": "/checkout",
+    "text": "Il check-out è domani entro le 11:00.\nPrima di partire:\n- Asciugamani in bagno\n- Spegnere luci e clima\n- Chiudere la porta\nBuon viaggio!"
+   },
+   {
+    "name": "Parcheggio",
+    "keyword": "/parcheggio",
+    "text": "Il tuo posto riservato è il n. 4 dietro l'edificio. Non serve permesso, il cancello è aperto."
+   },
+   {
+    "name": "Check-in anticipato",
+    "keyword": "/presto",
+    "text": "Le pulizie terminano poco prima delle 15:00. Se è pronto prima ti avviso subito senza costi extra."
+   },
+   {
+    "name": "Regole casa",
+    "keyword": "/regole",
+    "text": "Piccoli promemoria: silenzio dalle 22:00 alle 08:00, vietato fumare e solo ospiti prenotati."
+   },
+   {
+    "name": "Check-out tardi",
+    "keyword": "/tardi",
+    "text": "Il check-out standard è alle 11:00, domani puoi restare fino alle 12:30 senza supplemento."
+   },
+   {
+    "name": "Grazie",
+    "keyword": "/grazie",
+    "text": "Grazie per aver scelto Loft del Porto! Ti ho lasciato una recensione positiva, a presto."
+   }
+  ],
+  "headlines": [
+   "Codici check-in\ncon un solo tocco",
+   "O scrivi /wifi\ned è tutto lì",
+   "Wi-Fi e check-out,\ncon le tue parole",
+   "Non chiede mai\nl'accesso completo"
+  ],
+  "promo": "Gestisci affitti brevi? Salva codici di accesso, Wi-Fi, parcheggio e check-out: un tocco li scrive in ogni chat con gli ospiti. Invii sempre tu."
+ },
+ "es": {
+  "asks": [
+   "¡Hola! ¿Cuál es el código de la puerta?",
+   "¿Me pasas la clave del Wi-Fi?",
+   "¿A qué hora es la salida mañana?"
+  ],
+  "snippets": [
+   {
+    "name": "Entrada y código",
+    "keyword": "/entrada",
+    "text": "¡Bienvenido a Loft del Puerto! Entrada desde las 15:00.\nCódigo puerta: 4829#\nParking: plaza #4 detrás del edificio.\n¡Avísame al entrar!"
+   },
+   {
+    "name": "Clave Wi-Fi",
+    "keyword": "/wifi",
+    "text": "Aquí tienes el Wi-Fi de tu estancia:\nRed: LoftPuerto_5G\nClave: costa2027\nLa TV ya está conectada."
+   },
+   {
+    "name": "Salida",
+    "keyword": "/salida",
+    "text": "La salida es mañana antes de las 11:00.\nAntes de salir:\n- Toallas en el baño\n- Apagar luces y aire\n- Cerrar con llave\n¡Buen viaje!"
+   },
+   {
+    "name": "Parking",
+    "keyword": "/parking",
+    "text": "Tu plaza reservada es la #4 detrás del edificio. No hace falta permiso y la puerta está abierta."
+   },
+   {
+    "name": "Entrada antes",
+    "keyword": "/antes",
+    "text": "La limpieza termina justo antes de las 15:00. Si está listo antes, te aviso enseguida sin coste."
+   },
+   {
+    "name": "Normas",
+    "keyword": "/normas",
+    "text": "Recordatorio rápido: silencio de 22:00 a 08:00, prohibido fumar dentro y solo huéspedes de la reserva."
+   },
+   {
+    "name": "Salida tarde",
+    "keyword": "/tarde",
+    "text": "La salida habitual es a las 11:00, pero mañana puedes quedarte hasta las 12:30 sin cargo."
+   },
+   {
+    "name": "Gracias",
+    "keyword": "/gracias",
+    "text": "¡Gracias por alojarte en Loft del Puerto! Ya te dejé una gran reseña, esperamos verte pronto."
+   }
+  ],
+  "headlines": [
+   "Códigos de entrada\ncon un solo toque",
+   "O escribe /wifi\ny está todo ahí",
+   "Wi-Fi y salida,\ncon tus palabras",
+   "Nunca pide\nacceso total"
+  ],
+  "promo": "¿Alquilas un alojamiento turístico? Guarda códigos, Wi-Fi, parking y salida: un toque los escribe en cualquier chat con huéspedes. Tú envías."
+ }
+}

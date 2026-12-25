@@ -255,6 +255,80 @@ final class WalkTests: XCTestCase {
         XCTAssertTrue(any("tile-/addr").waitForExistence(timeout: 15))
     }
 
+    /// The replies for people who sell: as many as fit are ticked, one more meets the limit, and they land in a folder
+    /// of their own, on the keyboard too.
+    func testG_ReadyAnswers() {
+        practise()
+        start(["-answersAdded", "NO"])
+        for _ in 0 ..< 4 where !any("answers").exists || !any("answers").isHittable { app.swipeUp() }
+        keep("40-library-answers")
+        tap("answers")
+        XCTAssertTrue(any("answer-/yes").waitForExistence(timeout: 15))
+        XCTAssertTrue(any("answer-/yes").isSelected && any("answer-/price").isSelected, "eight of ten are used, so two are ticked")
+        XCTAssertFalse(any("answer-/fit").isSelected, "and no third")
+        keep("41-answers")
+        tap("answer-/fit")
+        XCTAssertTrue(any("buy").waitForExistence(timeout: 15), "a third meets the limit")
+        keep("42-answers-limit")
+        press("Close")
+        tap("answer-/price"); tap("answer-/fit")
+        tap("add-answers")
+        XCTAssertTrue(app.staticTexts["Still available"].firstMatch.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["Size and fit"].exists, "the one chosen instead")
+        XCTAssertFalse(app.staticTexts["Lowest price"].exists, "not the one left out")
+        keep("43-library-selling")
+        tap("try")
+        XCTAssertTrue(keyboardIsUp())
+        keepsItsHeight()
+        tap("folder-Selling")
+        keep("44-keyboard")
+        tap("tile-/yes")
+        expect("Hi! Yes, it is still available. You can buy it right here and I will send it tomorrow.", "a tap types the reply")
+    }
+
+    /// The ready replies as someone new sees them, seven of the eight ticked beside a library's first three: the fifth
+    /// picture for people who sell things, in each of their languages.
+    func testH_ReadyAnswersPictures() {
+        let first = (1 ... 3).map { "{\"name\": \"\($0)\", \"keyword\": \"/n\($0)\", \"text\": \"\($0)\"}" }.joined(separator: ",")
+        seller = "{\"asks\": [], \"snippets\": [\(first)]}"
+        for language in ["en", "de", "fr", "nl", "it", "es"] {
+            start(["-answersAdded", "NO", "-open", "answers", "-AppleLanguages", "(\(language))"])
+            XCTAssertTrue(any("add-answers").waitForExistence(timeout: 20), language)
+            XCTAssertTrue(any("add-answers").isEnabled, "\(language): some are ticked")
+            keep("\(language)-sell-05", after: 2)
+        }
+    }
+
+    /// The replies for short-term rental hosts: as many as fit are ticked, one more meets the limit, and they land in
+    /// the Hosting folder, on the keyboard too.
+    func testI_HostAnswers() {
+        practise()
+        start(["-hostAnswersAdded", "NO"])
+        for _ in 0 ..< 4 where !any("host-answers").exists || !any("host-answers").isHittable { app.swipeUp() }
+        keep("45-library-host-answers")
+        tap("host-answers")
+        XCTAssertTrue(any("answer-/checkin").waitForExistence(timeout: 15))
+        XCTAssertTrue(any("answer-/checkin").isSelected && any("answer-/wifi").isSelected, "eight of ten are used, so two are ticked")
+        XCTAssertFalse(any("answer-/checkout").isSelected, "and no third")
+        keep("46-host-answers")
+        tap("answer-/checkout")
+        XCTAssertTrue(any("buy").waitForExistence(timeout: 15), "a third meets the limit")
+        press("Close")
+        tap("answer-/wifi"); tap("answer-/checkout")
+        tap("add-answers")
+        XCTAssertTrue(app.staticTexts["Check-in & code"].firstMatch.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["Checkout steps"].exists, "the one chosen instead")
+        XCTAssertFalse(app.staticTexts["Wi-Fi details"].exists, "not the one left out")
+        keep("47-library-hosting")
+        tap("try")
+        XCTAssertTrue(keyboardIsUp())
+        keepsItsHeight()
+        tap("folder-Hosting")
+        keep("48-keyboard-hosting")
+        tap("tile-/checkin")
+        expect("Welcome to [property]! Check-in opens at 3:00 PM.\nDoor code: [code]\nParking: [parking]\nMessage me once you are inside!", "a tap types the check-in reply")
+    }
+
     /// The first ten are free; the eleventh asks for the purchase, with the App Store's own price.
     func testC_TheLimit() throws {
         shop = try? SKTestSession(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "Slashtype", withExtension: "storekit")))
