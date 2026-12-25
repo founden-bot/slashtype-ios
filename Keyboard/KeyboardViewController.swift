@@ -7,6 +7,8 @@ import UIKit
 final class KeyboardViewController: UIInputViewController {
     private enum Mode { case snippets, letters }
 
+    /// Holds everything the keyboard shows, pinned to the four edges of iOS's own view.
+    private let board = UIView()
     private let bar = BarView()
     private let tiles = SnippetsView()
     private let letters = LettersView()
@@ -30,7 +32,7 @@ final class KeyboardViewController: UIInputViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        [bar, tiles, letters].forEach(view.addSubview)
+        [bar, tiles, letters].forEach(board.addSubview)
         askForHeight()
         let wire: (KeyButton) -> Void = { [unowned self] b in b.addTarget(self, action: #selector(handleInputModeList(from:with:)), for: .allTouchEvents) }
         letters.globe = wire
@@ -58,13 +60,19 @@ final class KeyboardViewController: UIInputViewController {
         registerForTraitChanges([UITraitVerticalSizeClass.self]) { (c: KeyboardViewController, _: UITraitCollection) in c.view.setNeedsLayout() }
     }
 
-    /// Asked for once, before iOS first shows the keyboard, and one step below required: iOS holds the view at a height of
-    /// its own while it opens, and a required wish it cannot meet there is dropped for good. Asking anew at every opening
-    /// (up to 1.1's build 46) made iOS add its own height each time, until the keyboard covered the whole screen.
+    /// iOS takes a keyboard's height from what is laid out inside its view, so the board carries it, tied to the view's four
+    /// edges. A height asked of the view itself, as up to 1.1's build 56, is passed over: iOS then used one of its own (452
+    /// points on an iPhone) and added 228 more at each opening, until the keyboard covered the dialog it was typing into.
+    /// One step below required, since iOS holds the view at other heights for a moment while it opens.
     private func askForHeight() {
-        let wish = view.heightAnchor.constraint(equalToConstant: measures.height)
+        board.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(board)
+        let wish = board.heightAnchor.constraint(equalToConstant: measures.height)
         wish.priority = .init(999)
-        wish.isActive = true
+        NSLayoutConstraint.activate([
+            board.leadingAnchor.constraint(equalTo: view.leadingAnchor), board.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            board.topAnchor.constraint(equalTo: view.topAnchor), board.bottomAnchor.constraint(equalTo: view.bottomAnchor), wish,
+        ])
         height = wish
     }
 
