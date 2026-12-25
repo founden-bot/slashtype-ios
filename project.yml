@@ -98,6 +98,8 @@ targets:
         buildPhase: resources
       - path: store/sellers.json
         buildPhase: resources
+      - path: store/hosts.json
+        buildPhase: resources
     dependencies: [{ target: Slashtype }]
     settings:
       base:
