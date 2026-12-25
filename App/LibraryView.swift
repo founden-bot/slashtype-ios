@@ -7,6 +7,7 @@ struct LibraryView: View {
     @Environment(\.scenePhase) private var phase
     @AppStorage("welcomed") private var welcomed = false
     @AppStorage("answersAdded") private var answersAdded = false
+    @AppStorage("hostAnswersAdded") private var hostAnswersAdded = false
     @State private var query = ""
     @State private var editing: Snippet?
     @State private var sheet: Sheet?
@@ -15,7 +16,7 @@ struct LibraryView: View {
     @State private var path = NavigationPath()
     @State private var chosen: String?
 
-    enum Sheet: String, Identifiable { case welcome, paywall, settings, answers; var id: String { rawValue } }
+    enum Sheet: String, Identifiable { case welcome, paywall, settings, answers, hostAnswers; var id: String { rawValue } }
     enum Place: String, Hashable { case setup, practice }
 
     var body: some View {
@@ -50,17 +51,31 @@ struct LibraryView: View {
                         if !library.shared.unlimited { Text("\(library.snippets.count) of \(SharedLibrary.freeLimit) free").monospacedDigit() }
                     }
                 }
-                if query.isEmpty, folder == nil, !answersAdded, library.canAdd, let ready = ReadyAnswers.mine {
+                if query.isEmpty, folder == nil, library.canAdd,
+                   (!answersAdded && ReadyAnswers.mine != nil) || (!hostAnswersAdded && ReadyAnswers.hostsMine != nil) {
                     Section {
-                        Button { sheet = .answers } label: {
-                            Label {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(verbatim: ready.title).foregroundStyle(Color.primary)
-                                    Text(verbatim: ready.row).font(.subheadline).foregroundStyle(Color.secondary)
-                                }
-                            } icon: { Image(systemName: "tag") }
+                        if !answersAdded, let ready = ReadyAnswers.mine {
+                            Button { sheet = .answers } label: {
+                                Label {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(verbatim: ready.title).foregroundStyle(Color.primary)
+                                        Text(verbatim: ready.row).font(.subheadline).foregroundStyle(Color.secondary)
+                                    }
+                                } icon: { Image(systemName: "tag") }
+                            }
+                            .accessibilityIdentifier("answers")
                         }
-                        .accessibilityIdentifier("answers")
+                        if !hostAnswersAdded, let ready = ReadyAnswers.hostsMine {
+                            Button { sheet = .hostAnswers } label: {
+                                Label {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(verbatim: ready.title).foregroundStyle(Color.primary)
+                                        Text(verbatim: ready.row).font(.subheadline).foregroundStyle(Color.secondary)
+                                    }
+                                } icon: { Image(systemName: "house") }
+                            }
+                            .accessibilityIdentifier("host-answers")
+                        }
                     }
                 }
                 if cloud.isConnected {
@@ -98,7 +113,8 @@ struct LibraryView: View {
                 case .welcome: WelcomeView { path = NavigationPath([Place.setup]) }
                 case .paywall: PaywallView(reachedLimit: true)
                 case .settings: SettingsView()
-                case .answers: if let ready = ReadyAnswers.mine { ReadyAnswersView(ready: ready) { chosen = ready.folder } }
+                case .answers: if let ready = ReadyAnswers.mine { ReadyAnswersView(ready: ready, storageKey: "answersAdded") { chosen = ready.folder } }
+                case .hostAnswers: if let ready = ReadyAnswers.hostsMine { ReadyAnswersView(ready: ready, storageKey: "hostAnswersAdded") { chosen = ready.folder } }
                 }
             }
         }
