@@ -31,6 +31,7 @@ final class KeyboardViewController: UIInputViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         [bar, tiles, letters].forEach(view.addSubview)
+        askForHeight()
         let wire: (KeyButton) -> Void = { [unowned self] b in b.addTarget(self, action: #selector(handleInputModeList(from:with:)), for: .allTouchEvents) }
         letters.globe = wire
         tiles.globe = wire
@@ -57,12 +58,14 @@ final class KeyboardViewController: UIInputViewController {
         registerForTraitChanges([UITraitVerticalSizeClass.self]) { (c: KeyboardViewController, _: UITraitCollection) in c.view.setNeedsLayout() }
     }
 
-    /// iOS 26 lays a keyboard out at a height of its own first, and may take the one it asks for only once it is on screen
-    /// (developer.apple.com/forums/thread/813579), so it is asked for again then. Whatever it gives is put to use (arrange).
+    /// Asked for once, before iOS first shows the keyboard, and one step below required: iOS holds the view at a height of
+    /// its own while it opens, and a required wish it cannot meet there is dropped for good. Asking anew at every opening
+    /// (up to 1.1's build 46) made iOS add its own height each time, until the keyboard covered the whole screen.
     private func askForHeight() {
-        height?.isActive = false
-        height = view.heightAnchor.constraint(equalToConstant: measures.height)
-        height?.isActive = true
+        let wish = view.heightAnchor.constraint(equalToConstant: measures.height)
+        wish.priority = .init(999)
+        wish.isActive = true
+        height = wish
     }
 
     private var measures: Measures {
@@ -71,8 +74,6 @@ final class KeyboardViewController: UIInputViewController {
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        askForHeight()
-        DispatchQueue.main.async { [weak self] in self?.askForHeight(); self?.view.superview?.setNeedsLayout() }
         #if DEBUG
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
             guard let view = self?.view else { return }
@@ -84,7 +85,6 @@ final class KeyboardViewController: UIInputViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        askForHeight()
         let read = SharedLibrary.load()
         library = read ?? SharedLibrary()
         snippets = library.all

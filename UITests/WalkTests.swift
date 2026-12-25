@@ -65,6 +65,14 @@ final class WalkTests: XCTestCase {
         start(["-open", "practice"] + arguments)
         if !keyboardIsUp() { stuck("slashtype-keyboard") }
     }
+    /// Each opening of the keyboard once made it taller, until it covered the dialog it was typing into.
+    private func keepsItsHeight() {
+        guard any("bar-search").waitForExistence(timeout: 10) else { return }
+        Thread.sleep(forTimeInterval: 1.5)
+        let top = any("bar-search").frame.minY, screen = app.frame.height
+        print("HEIGHT keyboard from", top, "of", screen)
+        XCTAssertGreaterThan(top, screen * 0.58, "the keyboard keeps to its half of the screen")
+    }
     private func keyboardIsUp() -> Bool {
         let field = any("practice")
         XCTAssertTrue(field.waitForExistence(timeout: 20))
@@ -192,10 +200,13 @@ final class WalkTests: XCTestCase {
         tap("new")
         tap("text", 40)
         any("text").typeText("Sold, sorry!")
+        // Below the fold where the form is short, as on an iPad with the keyboard up.
+        for _ in 0 ..< 3 where !any("folder").isHittable { any("text").swipeUp() }
         tap("folder")
         press("New folder")
         let name = app.alerts.textFields.firstMatch
         XCTAssertTrue(name.waitForExistence(timeout: 15))
+        keepsItsHeight()
         name.typeText("Shop")
         press("Save", in: app.alerts)
         XCTAssertTrue(app.staticTexts["Shop"].firstMatch.waitForExistence(timeout: 15), "the snippet is in the new folder")
@@ -208,6 +219,7 @@ final class WalkTests: XCTestCase {
         any("folder-Shop").press(forDuration: 1.2)
         press("Rename folder")
         XCTAssertTrue(name.waitForExistence(timeout: 15))
+        keepsItsHeight()
         name.typeText("s")
         press("Save", in: app.alerts)
         XCTAssertTrue(any("folder-Shops").waitForExistence(timeout: 15), "renamed")
@@ -228,6 +240,7 @@ final class WalkTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["We are open from 9 to 5, Monday to Friday."].firstMatch.waitForExistence(timeout: 15), "a snippet of the connected library opens")
         keep("32-connected-snippet")
         practise()
+        keepsItsHeight()
         tap("folder-Work")
         XCTAssertTrue(any("tile-/pay").waitForExistence(timeout: 15))
         XCTAssertFalse(any("tile-/addr").exists, "only this folder's tiles")
