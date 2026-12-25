@@ -1,25 +1,33 @@
 import SwiftUI
 
-/// Replies for people who sell things, in the languages Resources/Answers.json has: what they write to buyers every day.
+/// Ready starter replies for common daily uses (online sellers and short-term rental hosts), in six languages.
 struct ReadyAnswers: Decodable {
     struct Answer: Decodable, Identifiable { let name: String, keyword: String, text: String; var id: String { keyword } }
     let title: String, row: String, lead: String, folder: String, add: String
     let answers: [Answer]
 
-    static let all: [String: ReadyAnswers] = Bundle.main.url(forResource: "Answers", withExtension: "json")
-        .flatMap { try? JSONDecoder().decode([String: ReadyAnswers].self, from: Data(contentsOf: $0)) } ?? [:]
-    /// In the language the app is shown in, or nil where there are none.
+    private static func load(_ resource: String) -> [String: ReadyAnswers] {
+        Bundle.main.url(forResource: resource, withExtension: "json")
+            .flatMap { try? JSONDecoder().decode([String: ReadyAnswers].self, from: Data(contentsOf: $0)) } ?? [:]
+    }
+
+    static let all: [String: ReadyAnswers] = load("Answers")
+    static let allHosts: [String: ReadyAnswers] = load("HostAnswers")
+
+    /// Seller replies in the language the app is shown in, or nil where there are none.
     static let mine = Bundle.main.preferredLocalizations.first.flatMap { all[$0] }
+    /// Short-term rental host replies in the language the app is shown in, or nil where there are none.
+    static let hostsMine = Bundle.main.preferredLocalizations.first.flatMap { allHosts[$0] }
 }
 
 /// The list of them, each with a tick: as many as the free app has room for are ticked from the start.
 struct ReadyAnswersView: View {
     @Environment(Library.self) private var library
     @Environment(\.dismiss) private var dismiss
-    @AppStorage("answersAdded") private var added = false
     @State private var chosen: Set<String> = []
     @State private var full = false
     let ready: ReadyAnswers
+    var storageKey: String = "answersAdded"
     /// Called once they are in the library.
     let done: () -> Void
 
@@ -70,7 +78,7 @@ struct ReadyAnswersView: View {
             if library.problem(keyword: s.keyword, for: s.id) != nil { s.keyword = library.freeKeyword(name: s.name, text: s.text, for: s.id) }
             library.put(s)
         }
-        added = true
+        UserDefaults.standard.set(true, forKey: storageKey)
         done()
         dismiss()
     }
