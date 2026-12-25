@@ -133,3 +133,11 @@
 "Press Return after it" = "入力後に改行キーを押す";
 "For a message that goes out with the same tap, in apps where Return sends." = "改行キーで送信するアプリでは、ワンタップでそのまま送信できます。";
 "Save a text you copied" = "コピーした文章を保存";
+"Folder" = "フォルダ";
+"None" = "なし";
+"New folder" = "新規フォルダ";
+"All" = "すべて";
+"Rename folder" = "フォルダ名を変更";
+"Remove folder, keep snippets" = "フォルダを削除（定型文は残す）";
+"Work" = "仕事";
+"Personal" = "プライベート";

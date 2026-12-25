@@ -10,6 +10,7 @@ c) Back in the app, open "Try it" (or any other app, such as Notes), touch and h
 d) Tap a snippet: its text is typed. Tap ABC for the letters: type /late and it becomes "Running about 10 minutes late, sorry! See you soon."
 e) New in 1.1: copy any text, open the app and tap Paste under "Save a text you copied" (Apple's own paste button, so the app reads the clipboard only at that tap): a new snippet opens with that text in it.
 f) New in 1.1: open a snippet and switch on "Press Return after it". From then on the keyboard presses Return once after typing it, as the person would to send a chat message or a search. It acts only on the person's own tap or keyword, once each time.
+g) New in 1.1: a snippet can be kept in a folder (in the snippet: Folder). The folders are the buttons at the top of the keyboard and of the list in the app.
 
 3. THE KEYBOARD (guidelines 4.4 and 4.4.1)
 It types letters, numbers and symbols, has Shift, Delete, Space and Return, and a Next Keyboard key wherever iOS asks for one. It works with no network. RequestsOpenAccess is false: it never asks for Full Access and has no network access at all. It only reads the snippets file its own app wrote to the shared App Group. It shows no advertising, no purchase and no marketing, and starts no other app. It stores the keywords of the last snippets used, on the device, to show them first; it stores nothing else of what is typed.

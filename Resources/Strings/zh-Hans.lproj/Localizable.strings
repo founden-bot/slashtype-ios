@@ -133,3 +133,11 @@
 "Press Return after it" = "输入后按换行键";
 "For a message that goes out with the same tap, in apps where Return sends." = "在按换行键即发送的 App 中，点一下就能把消息发出去。";
 "Save a text you copied" = "保存已复制的文字";
+"Folder" = "文件夹";
+"None" = "无";
+"New folder" = "新建文件夹";
+"All" = "全部";
+"Rename folder" = "重命名文件夹";
+"Remove folder, keep snippets" = "移除文件夹，保留短语";
+"Work" = "工作";
+"Personal" = "个人";

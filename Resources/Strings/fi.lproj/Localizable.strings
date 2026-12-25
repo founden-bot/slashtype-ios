@@ -133,3 +133,11 @@
 "Press Return after it" = "Paina lopuksi rivinvaihtoa";
 "For a message that goes out with the same tap, in apps where Return sends." = "Viesti lähtee samalla napautuksella apeissa, joissa rivinvaihto lähettää.";
 "Save a text you copied" = "Tallenna kopioimasi teksti";
+"Folder" = "Kansio";
+"None" = "Ei mitään";
+"New folder" = "Uusi kansio";
+"All" = "Kaikki";
+"Rename folder" = "Nimeä kansio uudelleen";
+"Remove folder, keep snippets" = "Poista kansio, säilytä tekstipohjat";
+"Work" = "Työ";
+"Personal" = "Omat";

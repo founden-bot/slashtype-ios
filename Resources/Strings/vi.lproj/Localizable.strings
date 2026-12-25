@@ -133,3 +133,11 @@
 "Press Return after it" = "Nhấn Return sau đó";
 "For a message that goes out with the same tap, in apps where Return sends." = "Để tin nhắn được gửi ngay trong một lần chạm, ở ứng dụng dùng phím Return để gửi.";
 "Save a text you copied" = "Lưu văn bản vừa sao chép";
+"Folder" = "Thư mục";
+"None" = "Không có";
+"New folder" = "Thư mục mới";
+"All" = "Tất cả";
+"Rename folder" = "Đổi tên thư mục";
+"Remove folder, keep snippets" = "Bỏ thư mục, giữ lại các mẫu";
+"Work" = "Công việc";
+"Personal" = "Cá nhân";

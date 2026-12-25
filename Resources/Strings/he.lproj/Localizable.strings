@@ -133,3 +133,11 @@
 "Press Return after it" = "הקשה על Return בסוף";
 "For a message that goes out with the same tap, in apps where Return sends." = "כדי שההודעה תישלח באותה הקשה, ביישומים שבהם Return שולח.";
 "Save a text you copied" = "שמירת טקסט שהעתקתם";
+"Folder" = "תיקייה";
+"None" = "ללא";
+"New folder" = "תיקייה חדשה";
+"All" = "הכול";
+"Rename folder" = "שינוי שם התיקייה";
+"Remove folder, keep snippets" = "הסרת התיקייה, התבניות נשארות";
+"Work" = "עבודה";
+"Personal" = "אישי";

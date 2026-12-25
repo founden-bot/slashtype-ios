@@ -133,3 +133,11 @@
 "Press Return after it" = "Press Return after it";
 "For a message that goes out with the same tap, in apps where Return sends." = "For a message that goes out with the same tap, in apps where Return sends.";
 "Save a text you copied" = "Save a text you copied";
+"Folder" = "Folder";
+"None" = "None";
+"New folder" = "New folder";
+"All" = "All";
+"Rename folder" = "Rename folder";
+"Remove folder, keep snippets" = "Remove folder, keep snippets";
+"Work" = "Work";
+"Personal" = "Personal";

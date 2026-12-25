@@ -133,3 +133,11 @@
 "Press Return after it" = "Tocar em Retorno depois";
 "For a message that goes out with the same tap, in apps where Return sends." = "Para a mensagem sair com o mesmo toque, nos apps em que Retorno envia.";
 "Save a text you copied" = "Salvar um texto copiado";
+"Folder" = "Pasta";
+"None" = "Nenhuma";
+"New folder" = "Nova pasta";
+"All" = "Todos";
+"Rename folder" = "Renomear pasta";
+"Remove folder, keep snippets" = "Remover pasta, manter textos";
+"Work" = "Trabalho";
+"Personal" = "Pessoal";

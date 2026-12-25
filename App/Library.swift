@@ -12,7 +12,13 @@ final class Library {
 
     init() {
         let samples = UserDefaults.standard.bool(forKey: "samples")
-        if samples { shared = SharedLibrary(snippets: Self.pictured); try? shared.save(); return }
+        if samples {
+            shared = SharedLibrary(snippets: Self.pictured)
+            // What a connected library looks like, for the walk (UITests).
+            if UserDefaults.standard.bool(forKey: "sample-library") { shared.synced = [Snippet(keyword: "/hours", name: "Opening hours", text: "We are open from 9 to 5, Monday to Friday.")] }
+            try? shared.save()
+            return
+        }
         if let read = SharedLibrary.load() { shared = read; return }
         // A library that is there but cannot be read is set aside, never written over.
         if let file = SharedLibrary.file, FileManager.default.fileExists(atPath: file.path) {
@@ -24,6 +30,7 @@ final class Library {
 
     var snippets: [Snippet] { shared.snippets }
     var synced: [Snippet] { shared.synced.filter { s in !shared.snippets.contains { $0.keyword == s.keyword } } }
+    var folders: [String] { shared.folders }
     var left: Int { max(0, SharedLibrary.freeLimit - shared.snippets.count) }
     var canAdd: Bool { shared.unlimited || left > 0 }
 
@@ -52,12 +59,13 @@ final class Library {
     func delete(_ snippet: Snippet) { shared.snippets.removeAll { $0.id == snippet.id }; save() }
     func move(from: IndexSet, to: Int) { shared.snippets.move(fromOffsets: from, toOffset: to); save() }
     func set(unlimited: Bool) { if shared.unlimited != unlimited { shared.unlimited = unlimited; save() } }
-    /// Return after a snippet of the connected library, on this phone only.
-    func set(enter: Bool, synced keyword: String) {
+    /// What a snippet of the connected library does on this phone only: Return after it, and its folder.
+    func change(synced keyword: String, _ edit: (inout Snippet) -> Void) {
         guard let i = shared.synced.firstIndex(where: { $0.keyword == keyword }) else { return }
-        shared.synced[i].enter = enter ? true : nil
+        edit(&shared.synced[i])
         save()
     }
+    func move(folder: String, to new: String?) { shared.move(folder: folder, to: new); save() }
     func set(synced: [Snippet]) { if shared.synced != synced { shared.synced = synced; save() } }
 
     private func save() {
@@ -75,13 +83,14 @@ final class Library {
     private static var pictured: [Snippet] {
         let own = ProcessInfo.processInfo.environment["SAMPLES"].flatMap { try? JSONDecoder().decode([String].self, from: Data($0.utf8)) } ?? []
         func text(_ n: Int, _ english: String) -> String { own.indices.contains(n) ? own[n] : english }
-        return [Snippet(keyword: Keywords.own("/addr"), name: String(localized: "Home address"), text: text(0, "48 Maple Street, Apt 3\nPortland, OR 97205")),
-         Snippet(keyword: Keywords.own("/late"), name: String(localized: "Running late"), text: String(localized: "Running about 10 minutes late, sorry! See you soon.")),
-         Snippet(keyword: Keywords.own("/email"), name: String(localized: "My email"), text: text(1, "emma.stone.studio@example.com")),
-         Snippet(keyword: Keywords.own("/meet"), name: String(localized: "Book a call"), text: text(2, String(localized: "Pick any time that suits you here:") + " cal.example.com/emma"), enter: true),
-         Snippet(keyword: Keywords.own("/pay"), name: String(localized: "Payment details"), text: text(3, String(localized: "You can pay by transfer to:") + "\nMaple Studio LLC\nDE12 3456 7890 1234 5678 90")),
+        let work = String(localized: "Work"), personal = String(localized: "Personal")
+        return [Snippet(keyword: Keywords.own("/addr"), name: String(localized: "Home address"), text: text(0, "48 Maple Street, Apt 3\nPortland, OR 97205"), folder: personal),
+         Snippet(keyword: Keywords.own("/late"), name: String(localized: "Running late"), text: String(localized: "Running about 10 minutes late, sorry! See you soon."), folder: personal),
+         Snippet(keyword: Keywords.own("/email"), name: String(localized: "My email"), text: text(1, "emma.stone.studio@example.com"), folder: personal),
+         Snippet(keyword: Keywords.own("/meet"), name: String(localized: "Book a call"), text: text(2, String(localized: "Pick any time that suits you here:") + " cal.example.com/emma"), enter: true, folder: work),
+         Snippet(keyword: Keywords.own("/pay"), name: String(localized: "Payment details"), text: text(3, String(localized: "You can pay by transfer to:") + "\nMaple Studio LLC\nDE12 3456 7890 1234 5678 90"), folder: work),
          Snippet(keyword: Keywords.own("/thanks"), name: String(localized: "Thank you"), text: String(localized: "Thank you so much, I really appreciate it!")),
-         Snippet(keyword: Keywords.own("/sig"), name: String(localized: "Sign-off"), text: text(4, String(localized: "Kind regards,") + "\nEmma\nMaple Studio")),
+         Snippet(keyword: Keywords.own("/sig"), name: String(localized: "Sign-off"), text: text(4, String(localized: "Kind regards,") + "\nEmma\nMaple Studio"), folder: work),
          Snippet(keyword: Keywords.own("/today"), name: String(localized: "Today's date"), text: "{date}")]
     }
 }

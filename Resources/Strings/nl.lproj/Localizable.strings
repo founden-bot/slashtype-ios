@@ -133,3 +133,11 @@
 "Press Return after it" = "Daarna op Return tikken";
 "For a message that goes out with the same tap, in apps where Return sends." = "Voor een bericht dat met dezelfde tik weggaat, in apps waar Return verstuurt.";
 "Save a text you copied" = "Bewaar een gekopieerde tekst";
+"Folder" = "Map";
+"None" = "Geen";
+"New folder" = "Nieuwe map";
+"All" = "Alle";
+"Rename folder" = "Wijzig naam van map";
+"Remove folder, keep snippets" = "Verwijder map, bewaar teksten";
+"Work" = "Werk";
+"Personal" = "Privé";

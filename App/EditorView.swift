@@ -45,6 +45,7 @@ struct EditorView: View {
                     TextField("Name, such as Home address", text: $snippet.name).focused($focus, equals: .name).accessibilityIdentifier("name")
                     TextField(suggested, text: $snippet.keyword)
                         .font(.body.monospaced()).textInputAutocapitalization(.never).autocorrectionDisabled().focused($focus, equals: .keyword).accessibilityIdentifier("keyword")
+                    FolderRow(folder: $snippet.folder, known: library.folders)
                 } header: { Text("Name and keyword") } footer: {
                     if let problem { Text(problem).foregroundStyle(.red) } else { Text("Type the keyword on the Slashtype keyboard and it becomes the text. Leave it empty and we choose one.") }
                 }

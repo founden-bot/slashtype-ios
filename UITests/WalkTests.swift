@@ -180,6 +180,49 @@ final class WalkTests: XCTestCase {
         expect("48 Maple Street, Apt 3\nPortland, OR 97205", "a snippet without it stays in the field")
     }
 
+    /// Folders: made in the editor, chosen on the keyboard and in the app, renamed and removed; and a connected library's own page.
+    func testF_Folders() {
+        start(["-sample-library", "YES"])
+        tap("new")
+        XCTAssertTrue(any("text").waitForExistence(timeout: 10))
+        any("text").tap()
+        any("text").typeText("Sold, sorry!")
+        tap("folder")
+        app.buttons["New folder"].firstMatch.tap()
+        let name = app.alerts.textFields.firstMatch
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.typeText("Shop")
+        app.alerts.buttons["Save"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Shop"].firstMatch.waitForExistence(timeout: 5), "the snippet is in the new folder")
+        keep("30-editor-folder")
+        any("save").tap()
+        tap("folder-Shop")
+        XCTAssertTrue(app.staticTexts["Sold, sorry!"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["Running late"].exists, "only this folder's snippets")
+        keep("31-library-folder")
+        any("folder-Shop").press(forDuration: 1.2)
+        app.buttons["Rename folder"].firstMatch.tap()
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.typeText("s")
+        app.alerts.buttons["Save"].firstMatch.tap()
+        XCTAssertTrue(any("folder-Shops").waitForExistence(timeout: 5), "renamed")
+        any("folder-Shops").press(forDuration: 1.2)
+        app.buttons["Remove folder, keep snippets"].firstMatch.tap()
+        XCTAssertTrue(any("folder-Shops").waitForNonExistence(timeout: 5), "removed")
+        XCTAssertTrue(app.staticTexts["Sold, sorry!"].firstMatch.waitForExistence(timeout: 5), "its snippet stays")
+        for _ in 0 ..< 4 where !app.staticTexts["Opening hours"].firstMatch.isHittable { app.swipeUp() }
+        app.staticTexts["Opening hours"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["We are open from 9 to 5, Monday to Friday."].firstMatch.waitForExistence(timeout: 5), "a snippet of the connected library opens")
+        keep("32-connected-snippet")
+        practise()
+        tap("folder-Work")
+        XCTAssertTrue(any("tile-/pay").waitForExistence(timeout: 5))
+        XCTAssertFalse(any("tile-/addr").exists, "only this folder's tiles")
+        keep("33-keyboard-folder")
+        tap("folder-all")
+        XCTAssertTrue(any("tile-/addr").waitForExistence(timeout: 5))
+    }
+
     /// The first ten are free; the eleventh asks for the purchase, with the App Store's own price.
     func testC_TheLimit() throws {
         shop = try? SKTestSession(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "Slashtype", withExtension: "storekit")))

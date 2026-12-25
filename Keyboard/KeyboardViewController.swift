@@ -16,6 +16,9 @@ final class KeyboardViewController: UIInputViewController {
     private var library = SharedLibrary()
     private var snippets: [Snippet] = []
     private var keywords: Set<String> = []
+    private var folders: [String] = []
+    /// The folder the tiles are of; nil is all of them, as each time the keyboard opens.
+    private var folder: String?
     private var height: NSLayoutConstraint?
     private var lastSpace = Date.distantPast
     /// The person pressed Shift themselves: it stays as they left it until the next letter.
@@ -48,6 +51,7 @@ final class KeyboardViewController: UIInputViewController {
         tiles.onKey = { [unowned self] in press($0, longDelete: tiles.deleting.isLong) }
         tiles.onPick = { [unowned self] in mode == .letters ? pick($0) : insert($0) }
         bar.onPick = { [unowned self] in pick($0) }
+        bar.onFolder = { [unowned self] in folder = $0; refresh() }
         bar.onSearch = { [unowned self] in if query == nil { query = ""; show(.letters) } }
         bar.onClose = { [unowned self] in query = nil; show(.snippets) }
         registerForTraitChanges([UITraitVerticalSizeClass.self]) { (c: KeyboardViewController, _: UITraitCollection) in c.view.setNeedsLayout() }
@@ -85,6 +89,8 @@ final class KeyboardViewController: UIInputViewController {
         library = read ?? SharedLibrary()
         snippets = library.all
         keywords = Set(snippets.map(\.keyword))
+        folders = library.folders
+        folder = nil
         emptyMessage = read == nil ? String(localized: "Open the Slashtype app once, and your snippets are here.") : String(localized: "No snippets yet. Add your first one in the Slashtype app.")
         letters.showsGlobe = needsInputModeSwitchKey
         tiles.showsGlobe = needsInputModeSwitchKey
@@ -145,7 +151,8 @@ final class KeyboardViewController: UIInputViewController {
             if !found.isEmpty { above = found }
             roomy ? bar.show(.browse, offers: []) : bar.show(.typing, offers: found.isEmpty ? recent : Array(found.prefix(12)))
         } else {
-            bar.show(.browse, offers: [])
+            if let folder { above = snippets.filter { $0.folder == folder } }
+            bar.show(folders.isEmpty ? .browse : .folders(folders, chosen: folder), offers: [])
         }
         tiles.message = snippets.isEmpty ? emptyMessage : ""
         tiles.snippets = above

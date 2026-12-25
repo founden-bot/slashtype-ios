@@ -133,3 +133,11 @@
 "Press Return after it" = "Appuyer ensuite sur Retour";
 "For a message that goes out with the same tap, in apps where Return sends." = "Pour un message qui part du même geste, dans les apps où Retour envoie.";
 "Save a text you copied" = "Enregistrer un texte copié";
+"Folder" = "Dossier";
+"None" = "Aucun";
+"New folder" = "Nouveau dossier";
+"All" = "Tous";
+"Rename folder" = "Renommer le dossier";
+"Remove folder, keep snippets" = "Retirer le dossier, garder les textes";
+"Work" = "Travail";
+"Personal" = "Perso";

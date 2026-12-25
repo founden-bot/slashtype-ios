@@ -10,7 +10,9 @@ struct LibraryView: View {
     @State private var editing: Snippet?
     @State private var sheet: Sheet?
     @State private var keyboardOn = KeyboardState.isOn
-    @State private var path: [Place] = []
+    /// Of any kind: a place, or a snippet of the connected library.
+    @State private var path = NavigationPath()
+    @State private var chosen: String?
 
     enum Sheet: String, Identifiable { case welcome, paywall, settings; var id: String { rawValue } }
     enum Place: String, Hashable { case setup, practice }
@@ -22,12 +24,24 @@ struct LibraryView: View {
                 if library.saveFailed {
                     Label("Your last change could not be saved. Check that this iPhone has free space.", systemImage: "exclamationmark.triangle").foregroundStyle(.red)
                 }
+                if query.isEmpty, !library.folders.isEmpty {
+                    Section { FolderBar(chosen: Binding(get: { folder }, set: { chosen = $0 })) }
+                        .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0)).listRowBackground(Color.clear)
+                }
                 Section {
-                    ForEach(library.snippets.filter { $0.matches(query) }) { s in
+                    ForEach(library.snippets.filter(shows)) { s in
                         Button { editing = s } label: { Row(snippet: s) }
                             .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { library.delete(s) } }
+                            .contextMenu {
+                                if !library.folders.isEmpty {
+                                    Picker("Folder", selection: Binding(get: { s.folder }, set: { var moved = s; moved.folder = $0; library.put(moved) })) {
+                                        Text("None").tag(String?.none)
+                                        ForEach(library.folders, id: \.self) { Text(verbatim: $0).tag(String?.some($0)) }
+                                    }
+                                }
+                            }
                     }
-                    .onMove(perform: query.isEmpty ? { library.move(from: $0, to: $1) } : nil)
+                    .onMove(perform: query.isEmpty && folder == nil ? { library.move(from: $0, to: $1) } : nil)
                 } header: {
                     HStack {
                         Text("Your snippets")
@@ -37,7 +51,7 @@ struct LibraryView: View {
                 }
                 if cloud.isConnected {
                     Section {
-                        ForEach(library.synced.filter { $0.matches(query) }) { s in
+                        ForEach(library.synced.filter(shows)) { s in
                             NavigationLink(value: s) { Row(snippet: s) }
                         }
                     } header: { Text("From your Slashtype library") } footer: {
@@ -67,7 +81,7 @@ struct LibraryView: View {
             .sheet(item: $editing) { s in EditorView(snippet: s, isNew: !library.snippets.contains { $0.id == s.id }) }
             .sheet(item: $sheet) { which in
                 switch which {
-                case .welcome: WelcomeView { path = [.setup] }
+                case .welcome: WelcomeView { path = NavigationPath([Place.setup]) }
                 case .paywall: PaywallView(reachedLimit: true)
                 case .settings: SettingsView()
                 }
@@ -76,7 +90,7 @@ struct LibraryView: View {
         .onAppear {
             if let place = UserDefaults.standard.string(forKey: "open") {
                 welcomed = true
-                if let p = Place(rawValue: place) { path = [p] }
+                if let p = Place(rawValue: place) { path = NavigationPath([p]) }
                 if let s = Sheet(rawValue: place) { sheet = s }
                 if place == "new" { editing = Snippet(keyword: "", text: "") }
                 if place == "snippet" { editing = library.snippets.first { $0.enter == true } }
@@ -86,8 +100,12 @@ struct LibraryView: View {
     }
 
     private func write(_ text: String = "") {
-        if library.canAdd || cloud.isConnected { editing = Snippet(keyword: "", text: text) } else { sheet = .paywall }
+        if library.canAdd || cloud.isConnected { editing = Snippet(keyword: "", text: text, folder: folder) } else { sheet = .paywall }
     }
+
+    /// The folder being looked at, as long as it is there. A search goes through all of them.
+    private var folder: String? { chosen.flatMap { library.folders.contains($0) ? $0 : nil } }
+    private func shows(_ s: Snippet) -> Bool { query.isEmpty ? folder == nil || s.folder == folder : s.matches(query) }
 
     @ViewBuilder private var top: some View {
         Section {
@@ -141,11 +159,13 @@ struct Row: View {
 struct SyncedView: View {
     @Environment(Library.self) private var library
     let snippet: Snippet
+    private var now: Snippet { library.shared.synced.first { $0.keyword == snippet.keyword } ?? snippet }
     var body: some View {
         List {
             Section { Text(snippet.text).textSelection(.enabled) } header: { Text(snippet.keyword).textCase(nil).font(.subheadline.monospaced()) }
             Section {
-                Toggle("Press Return after it", isOn: Binding(get: { library.shared.synced.first { $0.keyword == snippet.keyword }?.enter == true }, set: { library.set(enter: $0, synced: snippet.keyword) }))
+                FolderRow(folder: Binding(get: { now.folder }, set: { f in library.change(synced: snippet.keyword) { $0.folder = f } }), known: library.folders)
+                Toggle("Press Return after it", isOn: Binding(get: { now.enter == true }, set: { on in library.change(synced: snippet.keyword) { $0.enter = on ? true : nil } }))
             } footer: { Text("For a message that goes out with the same tap, in apps where Return sends.") }
             Section { Button("Copy", systemImage: "doc.on.doc") { UIPasteboard.general.string = snippet.text } }
         }

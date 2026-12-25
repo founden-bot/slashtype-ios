@@ -133,3 +133,11 @@
 "Press Return after it" = "Ardından Return’e bas";
 "For a message that goes out with the same tap, in apps where Return sends." = "Return’ün gönderdiği uygulamalarda mesaj aynı dokunuşla gider.";
 "Save a text you copied" = "Kopyaladığınız metni kaydedin";
+"Folder" = "Klasör";
+"None" = "Yok";
+"New folder" = "Yeni klasör";
+"All" = "Tümü";
+"Rename folder" = "Klasörün adını değiştir";
+"Remove folder, keep snippets" = "Klasörü kaldır, metinleri tut";
+"Work" = "İş";
+"Personal" = "Kişisel";

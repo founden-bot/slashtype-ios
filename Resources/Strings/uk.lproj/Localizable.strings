@@ -133,3 +133,11 @@
 "Press Return after it" = "Потім натиснути «Ввід»";
 "For a message that goes out with the same tap, in apps where Return sends." = "Повідомлення йде тим самим дотиком у програмах, де «Ввід» надсилає.";
 "Save a text you copied" = "Зберегти скопійований текст";
+"Folder" = "Папка";
+"None" = "Немає";
+"New folder" = "Нова папка";
+"All" = "Усі";
+"Rename folder" = "Перейменувати папку";
+"Remove folder, keep snippets" = "Прибрати папку, залишити шаблони";
+"Work" = "Робота";
+"Personal" = "Особисте";

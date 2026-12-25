@@ -133,3 +133,11 @@
 "Press Return after it" = "กด Return ต่อให้เลย";
 "For a message that goes out with the same tap, in apps where Return sends." = "ข้อความจะถูกส่งในแตะเดียว ในแอปที่ปุ่ม Return ใช้ส่งข้อความ";
 "Save a text you copied" = "บันทึกข้อความที่คัดลอกไว้";
+"Folder" = "โฟลเดอร์";
+"None" = "ไม่มี";
+"New folder" = "โฟลเดอร์ใหม่";
+"All" = "ทั้งหมด";
+"Rename folder" = "เปลี่ยนชื่อโฟลเดอร์";
+"Remove folder, keep snippets" = "เอาโฟลเดอร์ออก เก็บข้อความไว้";
+"Work" = "งาน";
+"Personal" = "ส่วนตัว";

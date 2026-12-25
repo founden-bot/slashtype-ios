@@ -133,3 +133,11 @@
 "Press Return after it" = "Utána Return megnyomása";
 "For a message that goes out with the same tap, in apps where Return sends." = "Az üzenet ugyanazzal a koppintással elmegy azokban az appokban, ahol a Return küld.";
 "Save a text you copied" = "Kimásolt szöveg mentése";
+"Folder" = "Mappa";
+"None" = "Nincs";
+"New folder" = "Új mappa";
+"All" = "Összes";
+"Rename folder" = "Mappa átnevezése";
+"Remove folder, keep snippets" = "Mappa eltávolítása, sablonok megtartása";
+"Work" = "Munka";
+"Personal" = "Személyes";

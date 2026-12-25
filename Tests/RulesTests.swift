@@ -57,6 +57,19 @@ final class RulesTests: XCTestCase {
     }
 
     /// A library an older version wrote has no "enter"; it is read as it is, and the choice survives being saved.
+    func testFolders() {
+        var lib = SharedLibrary(snippets: [Snippet(keyword: "/b", text: "1", folder: "Work"), Snippet(keyword: "/a", text: "2")], synced: [Snippet(keyword: "/c", text: "3", folder: "home")])
+        XCTAssertEqual(lib.folders, ["home", "Work"], "in the order of the alphabet, whatever the capitals")
+        XCTAssertTrue(lib.snippets[0].matches("wor"), "a search finds a folder's snippets")
+        lib.move(folder: "home", to: "Work")
+        XCTAssertEqual(lib.folders, ["Work"])
+        lib.move(folder: "Work", to: nil)
+        XCTAssertEqual(lib.folders, [], "a folder is gone with its last snippet, and the snippets stay")
+        XCTAssertEqual(lib.all.count, 3)
+        XCTAssertEqual(Folders.name("  work ", among: ["Work"]), "Work", "one folder, however it is typed")
+        XCTAssertNil(Folders.name("  ", among: []))
+    }
+
     func testReturnAfterASnippet() throws {
         let old = Data(#"{"snippets":[{"id":"6F9619FF-8B86-D011-B42D-00C04FC964FF","keyword":"/a","name":"A","text":"b"}],"synced":[],"unlimited":true}"#.utf8)
         var library = try JSONDecoder().decode(SharedLibrary.self, from: old)

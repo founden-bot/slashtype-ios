@@ -133,3 +133,11 @@
 "Press Return after it" = "Tryk på Retur bagefter";
 "For a message that goes out with the same tap, in apps where Return sends." = "Til en besked, der sendes med samme tryk, i apps, hvor Retur sender.";
 "Save a text you copied" = "Gem en tekst, du har kopieret";
+"Folder" = "Mappe";
+"None" = "Ingen";
+"New folder" = "Ny mappe";
+"All" = "Alle";
+"Rename folder" = "Omdøb mappe";
+"Remove folder, keep snippets" = "Fjern mappen, behold teksterne";
+"Work" = "Arbejde";
+"Personal" = "Privat";

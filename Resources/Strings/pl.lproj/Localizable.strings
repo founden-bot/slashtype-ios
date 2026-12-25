@@ -133,3 +133,11 @@
 "Press Return after it" = "Potem naciśnij Return";
 "For a message that goes out with the same tap, in apps where Return sends." = "Wiadomość wychodzi tym samym stuknięciem w aplikacjach, w których Return wysyła.";
 "Save a text you copied" = "Zachowaj skopiowany tekst";
+"Folder" = "Folder";
+"None" = "Brak";
+"New folder" = "Nowy folder";
+"All" = "Wszystkie";
+"Rename folder" = "Zmień nazwę folderu";
+"Remove folder, keep snippets" = "Usuń folder, zachowaj szablony";
+"Work" = "Praca";
+"Personal" = "Prywatne";

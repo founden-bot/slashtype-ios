@@ -133,3 +133,11 @@
 "Press Return after it" = "Premi Invio alla fine";
 "For a message that goes out with the same tap, in apps where Return sends." = "Per un messaggio che parte con lo stesso tocco, nelle app in cui Invio spedisce.";
 "Save a text you copied" = "Salva un testo copiato";
+"Folder" = "Cartella";
+"None" = "Nessuna";
+"New folder" = "Nuova cartella";
+"All" = "Tutti";
+"Rename folder" = "Rinomina cartella";
+"Remove folder, keep snippets" = "Rimuovi la cartella, tieni i testi";
+"Work" = "Lavoro";
+"Personal" = "Personale";

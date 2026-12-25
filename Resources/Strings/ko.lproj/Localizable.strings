@@ -133,3 +133,11 @@
 "Press Return after it" = "입력 후 줄바꿈 키 누르기";
 "For a message that goes out with the same tap, in apps where Return sends." = "줄바꿈 키로 전송하는 앱에서는 탭 한 번으로 메시지까지 보냅니다.";
 "Save a text you copied" = "복사한 글 저장";
+"Folder" = "폴더";
+"None" = "없음";
+"New folder" = "새로운 폴더";
+"All" = "전체";
+"Rename folder" = "폴더 이름 변경";
+"Remove folder, keep snippets" = "폴더만 제거하고 상용구 유지";
+"Work" = "업무";
+"Personal" = "개인";

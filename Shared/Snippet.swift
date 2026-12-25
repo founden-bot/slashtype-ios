@@ -9,6 +9,8 @@ struct Snippet: Codable, Identifiable, Equatable, Hashable {
     /// Return is pressed after it, which sends the message in apps where Return sends. Optional, so a library an older
     /// version wrote is read as it is.
     var enter: Bool?
+    /// The folder the person keeps it in, by its name; a folder is there as long as a snippet is in it.
+    var folder: String?
 
     /// What a list or a tile calls it: its name, else its own first words.
     var title: String {
@@ -26,7 +28,7 @@ struct Snippet: Codable, Identifiable, Equatable, Hashable {
     func matches(_ query: String) -> Bool {
         let q = query.trimmingCharacters(in: .whitespaces)
         if q.isEmpty { return true }
-        return [keyword, name, text].contains { $0.range(of: q, options: [.caseInsensitive, .diacriticInsensitive]) != nil }
+        return [keyword, name, text, folder ?? ""].contains { $0.range(of: q, options: [.caseInsensitive, .diacriticInsensitive]) != nil }
     }
 }
 
@@ -47,6 +49,15 @@ struct SharedLibrary: Codable, Equatable {
     var all: [Snippet] {
         var seen = Set<String>()
         return (snippets + synced).filter { seen.insert($0.keyword).inserted }
+    }
+
+    /// The folders in use, in the order of the person's alphabet.
+    var folders: [String] { Set(all.compactMap(\.folder)).sorted { $0.localizedStandardCompare($1) == .orderedAscending } }
+
+    /// Every snippet of a folder goes to another one, or to none.
+    mutating func move(folder: String, to new: String?) {
+        for i in snippets.indices where snippets[i].folder == folder { snippets[i].folder = new }
+        for i in synced.indices where synced[i].folder == folder { synced[i].folder = new }
     }
 
     static var file: URL? {

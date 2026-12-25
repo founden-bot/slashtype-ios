@@ -14,7 +14,7 @@ final class Cloud {
     private struct Refusal: Decodable { let reason: String? }
     enum Trouble: Error { case offline, refused(String) }
 
-    private(set) var isConnected = Keychain.read() != nil
+    private(set) var isConnected = Keychain.read() != nil || UserDefaults.standard.bool(forKey: "sample-library")
     private(set) var isReading = false
     private(set) var trouble: String?
     @ObservationIgnored private let library: Library
@@ -53,9 +53,9 @@ final class Cloud {
         struct Answer: Decodable { let snippets: [Item] }
         do {
             let a: Answer = try await send("api/v1/snippets", key: key)
-            // Whether Return follows a snippet is this phone's own choice; the library does not know it.
+            // Whether Return follows a snippet, and its folder, are this phone's own; the library does not know them.
             let known = Dictionary(library.shared.synced.map { ($0.keyword, $0) }, uniquingKeysWith: { a, _ in a })
-            library.set(synced: a.snippets.map { Snippet(id: known[$0.keyword]?.id ?? UUID(), keyword: $0.keyword, name: $0.name ?? "", text: $0.text, enter: known[$0.keyword]?.enter) })
+            library.set(synced: a.snippets.map { Snippet(id: known[$0.keyword]?.id ?? UUID(), keyword: $0.keyword, name: $0.name ?? "", text: $0.text, enter: known[$0.keyword]?.enter, folder: known[$0.keyword]?.folder) })
             trouble = nil
         } catch Trouble.refused {
             if Keychain.read() == nil { return }

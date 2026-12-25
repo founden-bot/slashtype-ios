@@ -133,3 +133,11 @@
 "Press Return after it" = "Potom stisknout Return";
 "For a message that goes out with the same tap, in apps where Return sends." = "Zpráva odejde stejným klepnutím v aplikacích, kde Return odesílá.";
 "Save a text you copied" = "Uložit zkopírovaný text";
+"Folder" = "Složka";
+"None" = "Žádná";
+"New folder" = "Nová složka";
+"All" = "Vše";
+"Rename folder" = "Přejmenovat složku";
+"Remove folder, keep snippets" = "Odebrat složku, šablony ponechat";
+"Work" = "Práce";
+"Personal" = "Osobní";

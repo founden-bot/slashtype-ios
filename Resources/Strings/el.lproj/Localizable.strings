@@ -133,3 +133,11 @@
 "Press Return after it" = "Μετά, πάτημα Return";
 "For a message that goes out with the same tap, in apps where Return sends." = "Για μήνυμα που φεύγει με το ίδιο άγγιγμα, σε εφαρμογές όπου το Return στέλνει.";
 "Save a text you copied" = "Αποθήκευση κειμένου που αντιγράψατε";
+"Folder" = "Φάκελος";
+"None" = "Κανένας";
+"New folder" = "Νέος φάκελος";
+"All" = "Όλα";
+"Rename folder" = "Μετονομασία φακέλου";
+"Remove folder, keep snippets" = "Αφαίρεση φακέλου, διατήρηση προτύπων";
+"Work" = "Εργασία";
+"Personal" = "Προσωπικά";

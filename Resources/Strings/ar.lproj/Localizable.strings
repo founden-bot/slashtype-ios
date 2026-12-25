@@ -133,3 +133,11 @@
 "Press Return after it" = "الضغط على «إدخال» بعده";
 "For a message that goes out with the same tap, in apps where Return sends." = "لتُرسَل الرسالة باللمسة نفسها، في التطبيقات التي يرسل فيها زر «إدخال».";
 "Save a text you copied" = "حفظ نص نسخته";
+"Folder" = "المجلد";
+"None" = "بلا";
+"New folder" = "مجلد جديد";
+"All" = "الكل";
+"Rename folder" = "إعادة تسمية المجلد";
+"Remove folder, keep snippets" = "إزالة المجلد مع إبقاء النصوص";
+"Work" = "العمل";
+"Personal" = "شخصي";

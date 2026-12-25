@@ -1,14 +1,18 @@
 import UIKit
 
-/// The strip above the keys: a search field over the tiles; while typing, the snippets that fit what is being typed.
+/// The strip above the keys: a search field and the folders over the tiles; while typing, the snippets that fit what is
+/// being typed.
 final class BarView: UIView {
     enum Content: Equatable {
         case browse
+        /// The person's folders beside a small search button; none chosen shows every snippet.
+        case folders([String], chosen: String?)
         case search(String)
         case typing
     }
 
     var onPick: (Snippet) -> Void = { _ in }
+    var onFolder: (String?) -> Void = { _ in }
     var onSearch: () -> Void = {}
     var onClose: () -> Void = {}
     /// The matches stand as tiles below, so the search field takes the whole strip.
@@ -19,6 +23,7 @@ final class BarView: UIView {
     private let chips = UIScrollView()
     private let row = UIStackView()
     private var shown: [Snippet] = []
+    private var shownFolders: Content?
     private var content = Content.browse
     /// New chips: their first one comes into view.
     private var starts = false
@@ -50,8 +55,12 @@ final class BarView: UIView {
         look.imagePadding = 6
         look.contentInsets = .init(top: 0, leading: 12, bottom: 0, trailing: 12)
         look.titleLineBreakMode = .byTruncatingHead
-        var title = AttributedString()
+        var title = AttributedString(), folders: Content?
         switch content {
+        case .folders:
+            folders = content
+            look.baseForegroundColor = .secondaryLabel
+            look.contentInsets = .zero
         case .browse:
             title = AttributedString(String(localized: "Search your snippets"))
             look.baseForegroundColor = .secondaryLabel
@@ -61,36 +70,55 @@ final class BarView: UIView {
         case .typing: break
         }
         title.font = .systemFont(ofSize: 15)
-        look.attributedTitle = title
+        if folders == nil { look.attributedTitle = title } else { look.imagePadding = 0 }
         field.configuration = look
-        field.contentHorizontalAlignment = .leading
+        field.contentHorizontalAlignment = folders == nil ? .leading : .center
+        field.accessibilityLabel = folders == nil ? nil : String(localized: "Search your snippets")
         field.isHidden = content == .typing
-        close.isHidden = content == .browse
+        close.isHidden = content == .browse || folders != nil
         close.setImage(UIImage(systemName: content == .typing ? "square.grid.2x2" : "xmark.circle.fill"), for: .normal)
         close.accessibilityLabel = content == .typing ? String(localized: "Show all snippets") : String(localized: "Close search")
         close.accessibilityIdentifier = content == .typing ? "bar-grid" : "bar-close"
         chips.isHidden = content == .browse
-        if offers != shown {
+        if offers != shown || folders != shownFolders {
+            // Choosing another folder leaves the strip where it was scrolled to.
+            starts = names(shownFolders) != names(folders) || folders == nil
             shown = offers
+            shownFolders = folders
             row.arrangedSubviews.forEach { $0.removeFromSuperview() }
-            for s in offers { row.addArrangedSubview(chip(s)) }
-            starts = true
+            if case .folders(let names, let chosen) = content {
+                for folder in [nil] + names.map(Optional.some) {
+                    let b = chip(folder ?? String(localized: "All"), on: folder == chosen) { [weak self] in self?.onFolder(folder) }
+                    b.accessibilityIdentifier = "folder-" + (folder ?? "all")
+                    row.addArrangedSubview(b)
+                }
+            } else {
+                for s in offers {
+                    let b = chip(s.title) { [weak self] in self?.onPick(s) }
+                    b.accessibilityIdentifier = "chip-" + s.keyword
+                    b.accessibilityHint = s.preview
+                    row.addArrangedSubview(b)
+                }
+            }
         }
         setNeedsLayout()
     }
 
-    private func chip(_ s: Snippet) -> UIButton {
+    private func names(_ content: Content?) -> [String]? {
+        if case .folders(let names, _) = content { names } else { nil }
+    }
+
+    private func chip(_ text: String, on: Bool = false, _ act: @escaping () -> Void) -> UIButton {
         var look = UIButton.Configuration.filled()
-        look.baseBackgroundColor = Look.key
-        look.baseForegroundColor = .label
+        look.baseBackgroundColor = on ? Look.redFill : Look.key
+        look.baseForegroundColor = on ? .white : .label
         look.cornerStyle = .capsule
         look.contentInsets = .init(top: 7, leading: 12, bottom: 7, trailing: 12)
-        var title = AttributedString(String(s.title.prefix(24)))
+        var title = AttributedString(String(text.prefix(24)))
         title.font = .systemFont(ofSize: 15, weight: .medium)
         look.attributedTitle = title
-        let b = UIButton(configuration: look, primaryAction: UIAction { [weak self] _ in self?.onPick(s) })
-        b.accessibilityIdentifier = "chip-" + s.keyword
-        b.accessibilityHint = s.preview
+        let b = UIButton(configuration: look, primaryAction: UIAction { _ in act() })
+        if on { b.accessibilityTraits.insert(.selected) }
         return b
     }
 
@@ -100,6 +128,9 @@ final class BarView: UIView {
         switch content {
         case .browse:
             field.frame = CGRect(x: 6, y: y, width: w - 12, height: h)
+        case .folders:
+            field.frame = CGRect(x: 6, y: y, width: 46, height: h)
+            chips.frame = CGRect(x: 60, y: 0, width: w - 60, height: bounds.height)
         case .search:
             field.frame = CGRect(x: 6, y: y, width: wide ? w - 50 : min(150, w * 0.4), height: h)
             close.frame = CGRect(x: field.frame.maxX, y: y, width: 38, height: h)

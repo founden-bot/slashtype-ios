@@ -133,3 +133,11 @@
 "Press Return after it" = "Tekan Return setelahnya";
 "For a message that goes out with the same tap, in apps where Return sends." = "Agar pesan terkirim dengan ketukan yang sama, di aplikasi yang tombol Return-nya mengirim.";
 "Save a text you copied" = "Simpan teks yang Anda salin";
+"Folder" = "Folder";
+"None" = "Tidak ada";
+"New folder" = "Folder baru";
+"All" = "Semua";
+"Rename folder" = "Ganti nama folder";
+"Remove folder, keep snippets" = "Hapus folder, simpan template";
+"Work" = "Kerja";
+"Personal" = "Pribadi";
