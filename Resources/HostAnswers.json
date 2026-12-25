@@ -1,0 +1,296 @@
+{
+ "en": {
+  "title": "Replies for rental hosts",
+  "row": "Hosting on Airbnb, Vrbo or Booking? Eight guest replies, ready to use.",
+  "lead": "The replies short-term rental hosts send every week. Choose the ones you want, then put your own property details in place of the brackets.",
+  "folder": "Hosting",
+  "add": "Add to my snippets",
+  "answers": [
+   {
+    "name": "Check-in & code",
+    "keyword": "/checkin",
+    "text": "Welcome to [property]! Check-in opens at 3:00 PM.\nDoor code: [code]\nParking: [parking]\nMessage me once you are inside!"
+   },
+   {
+    "name": "Wi-Fi details",
+    "keyword": "/wifi",
+    "text": "Here is the Wi-Fi for your stay:\nNetwork: [network]\nPassword: [password]\nThe TV is already connected to it."
+   },
+   {
+    "name": "Checkout steps",
+    "keyword": "/checkout",
+    "text": "Checkout is tomorrow by 11:00 AM.\nBefore you leave:\n- Leave towels in the bath\n- Turn off lights and AC\n- Lock the front door\nSafe travels!"
+   },
+   {
+    "name": "Parking spot",
+    "keyword": "/parking",
+    "text": "Your reserved spot is [parking]. No permit is needed and the gate stays open."
+   },
+   {
+    "name": "Early check-in",
+    "keyword": "/early",
+    "text": "Our cleaners finish just before 3:00 PM. If the place is ready early, I will message you right away at no extra charge."
+   },
+   {
+    "name": "House rules",
+    "keyword": "/rules",
+    "text": "Quick reminders: quiet hours are 10:00 PM to 8:00 AM, no smoking indoors, and please keep guests to your booking count."
+   },
+   {
+    "name": "Late checkout",
+    "keyword": "/late",
+    "text": "Standard checkout is 11:00 AM, and I can offer until 12:30 PM tomorrow since our next arrival is late afternoon."
+   },
+   {
+    "name": "Thank you & review",
+    "keyword": "/review",
+    "text": "Thank you for staying at [property] and leaving it in great shape! I left you a positive review and hope to host you again."
+   }
+  ]
+ },
+ "de": {
+  "title": "Antworten für Gastgeber",
+  "row": "Vermietest du eine Ferienwohnung? Acht Gäste-Antworten, fertig zum Benutzen.",
+  "lead": "Die Nachrichten, die Gastgeber jede Woche schreiben. Wähle aus, was du brauchst, und ersetze die Klammern durch deine Daten.",
+  "folder": "Vermietung",
+  "add": "Zu meinen Texten",
+  "answers": [
+   {
+    "name": "Check-in & Code",
+    "keyword": "/checkin",
+    "text": "Willkommen in [Unterkunft]! Check-in ab 15:00 Uhr.\nTürcode: [Code]\nParkplatz: [Parkplatz]\nSchreib mir kurz, wenn du drin bist!"
+   },
+   {
+    "name": "WLAN-Daten",
+    "keyword": "/wlan",
+    "text": "Hier ist das WLAN für deinen Aufenthalt:\nNetzwerk: [Netzwerk]\nPasswort: [Passwort]\nDer Fernseher ist bereits verbunden."
+   },
+   {
+    "name": "Check-out",
+    "keyword": "/checkout",
+    "text": "Check-out ist morgen bis 11:00 Uhr.\nVor der Abreise:\n- Handtücher ins Bad legen\n- Licht und Heizung aus\n- Haustür abschließen\nGute Heimreise!"
+   },
+   {
+    "name": "Parkplatz",
+    "keyword": "/parken",
+    "text": "Dein fester Parkplatz ist [Parkplatz]. Du brauchst keinen Ausweis, das Tor ist offen."
+   },
+   {
+    "name": "Früher Check-in",
+    "keyword": "/frueh",
+    "text": "Die Reinigung endet kurz vor 15:00 Uhr. Wenn wir früher fertig sind, melde ich mich sofort bei dir."
+   },
+   {
+    "name": "Hausregeln",
+    "keyword": "/regeln",
+    "text": "Kurze Hinweise: Ruhezeit ab 22:00 Uhr, bitte drinnen nicht rauchen und nur angemeldete Gäste."
+   },
+   {
+    "name": "Später Check-out",
+    "keyword": "/spaet",
+    "text": "Regulärer Check-out ist 11:00 Uhr. Morgen kannst du gern bis 12:30 Uhr bleiben."
+   },
+   {
+    "name": "Danke & Bewertung",
+    "keyword": "/bewertung",
+    "text": "Danke für deinen Aufenthalt in [Unterkunft]! Ich habe dir eine gute Bewertung dagelassen."
+   }
+  ]
+ },
+ "fr": {
+  "title": "Réponses pour hôtes",
+  "row": "Vous louez sur Airbnb ou Booking ? Huit messages voyageurs prêts à l'emploi.",
+  "lead": "Les messages que les hôtes envoient chaque semaine. Choisissez ceux qu'il vous faut, puis remplacez les crochets par vos infos.",
+  "folder": "Location",
+  "add": "Ajouter à mes textes",
+  "answers": [
+   {
+    "name": "Arrivée & code",
+    "keyword": "/arrivee",
+    "text": "Bienvenue dans [logement] ! Arrivée dès 15h00.\nCode porte : [code]\nParking : [parking]\nÉcris-moi dès que tu es installé !"
+   },
+   {
+    "name": "Code Wi-Fi",
+    "keyword": "/wifi",
+    "text": "Voici le Wi-Fi pour ton séjour :\nRéseau : [réseau]\nMot de passe : [mot de passe]\nLa TV est déjà connectée."
+   },
+   {
+    "name": "Départ",
+    "keyword": "/depart",
+    "text": "Le départ est demain avant 11h00.\nAvant de partir :\n- Serviettes dans la salle de bain\n- Éteindre lumières et clim\n- Fermer la porte à clé\nBon retour !"
+   },
+   {
+    "name": "Parking",
+    "keyword": "/parking",
+    "text": "Ta place réservée est [parking]. Aucun badge requis, le portail reste ouvert."
+   },
+   {
+    "name": "Arrivée tôt",
+    "keyword": "/tot",
+    "text": "Le ménage se termine juste avant 15h00. Si le logement est prêt plus tôt, je te préviens aussitôt."
+   },
+   {
+    "name": "Règlement",
+    "keyword": "/regles",
+    "text": "Petits rappels : calme de 22h à 8h, logement non-fumeur et uniquement les voyageurs inscrits."
+   },
+   {
+    "name": "Départ tardif",
+    "keyword": "/tard",
+    "text": "Le départ habituel est à 11h00, mais tu peux rester jusqu'à 12h30 demain sans frais."
+   },
+   {
+    "name": "Merci & avis",
+    "keyword": "/avis",
+    "text": "Merci pour ton séjour dans [logement] ! Je t'ai laissé un très bon avis et espère te revoir bientôt."
+   }
+  ]
+ },
+ "nl": {
+  "title": "Antwoorden voor verhuurders",
+  "row": "Verhuur je een vakantiewoning? Acht gastenberichten, klaar voor gebruik.",
+  "lead": "De berichten die verhuurders elke week sturen. Kies wat je nodig hebt en vul tussen de haakjes je eigen gegevens in.",
+  "folder": "Verhuur",
+  "add": "Aan mijn teksten toevoegen",
+  "answers": [
+   {
+    "name": "Inchecken & code",
+    "keyword": "/checkin",
+    "text": "Welkom in [woning]! Inchecken vanaf 15:00.\nDeurcode: [code]\nParkeren: [parkeerplek]\nStuur even een berichtje als je binnen bent!"
+   },
+   {
+    "name": "Wifi-gegevens",
+    "keyword": "/wifi",
+    "text": "Hier is de wifi voor je verblijf:\nNetwerk: [netwerk]\nWachtwoord: [wachtwoord]\nDe tv is al verbonden."
+   },
+   {
+    "name": "Uitchecken",
+    "keyword": "/uitcheck",
+    "text": "Uitchecken is morgen vóór 11:00.\nVoor vertrek:\n- Handdoeken in de badkamer\n- Lichten en verwarming uit\n- Voordeur op slot\nGoede reis!"
+   },
+   {
+    "name": "Parkeren",
+    "keyword": "/parkeren",
+    "text": "Je eigen plek is [parkeerplek]. Geen vergunning nodig, de poort staat open."
+   },
+   {
+    "name": "Vroeg inchecken",
+    "keyword": "/vroeg",
+    "text": "De schoonmaak is vlak voor 15:00 klaar. Als het eerder lukt, laat ik het je direct weten."
+   },
+   {
+    "name": "Huisregels",
+    "keyword": "/regels",
+    "text": "Korte huisregels: stil tussen 22:00 en 08:00, niet roken binnen en alleen aangemelde gasten."
+   },
+   {
+    "name": "Laat uitchecken",
+    "keyword": "/laat",
+    "text": "Normaal uitchecken is 11:00. Morgen mag je zonder extra kosten tot 12:30 blijven."
+   },
+   {
+    "name": "Bedankt & recensie",
+    "keyword": "/recensie",
+    "text": "Bedankt voor je verblijf in [woning]! Ik heb een mooie recensie voor je achtergelaten."
+   }
+  ]
+ },
+ "it": {
+  "title": "Risposte per host",
+  "row": "Gestisci affitti brevi? Otto messaggi per gli ospiti, pronti all'uso.",
+  "lead": "Le risposte che gli host scrivono ogni settimana. Scegli quelle che ti servono e sostituisci le parentesi con i tuoi dati.",
+  "folder": "Affitti",
+  "add": "Aggiungi ai miei testi",
+  "answers": [
+   {
+    "name": "Check-in & codice",
+    "keyword": "/checkin",
+    "text": "Benvenuto a [alloggio]! Check-in dalle 15:00.\nCodice porta: [codice]\nParcheggio: [parcheggio]\nScrivimi appena sei dentro!"
+   },
+   {
+    "name": "Dati Wi-Fi",
+    "keyword": "/wifi",
+    "text": "Ecco il Wi-Fi per il soggiorno:\nRete: [rete]\nPassword: [password]\nLa TV è già collegata."
+   },
+   {
+    "name": "Check-out",
+    "keyword": "/checkout",
+    "text": "Il check-out è domani entro le 11:00.\nPrima di partire:\n- Asciugamani in bagno\n- Spegnere luci e clima\n- Chiudere la porta\nBuon viaggio!"
+   },
+   {
+    "name": "Parcheggio",
+    "keyword": "/parcheggio",
+    "text": "Il tuo posto riservato è [parcheggio]. Non serve permesso, il cancello è aperto."
+   },
+   {
+    "name": "Check-in anticipato",
+    "keyword": "/presto",
+    "text": "Le pulizie terminano poco prima delle 15:00. Se è pronto prima ti avviso subito senza costi extra."
+   },
+   {
+    "name": "Regole casa",
+    "keyword": "/regole",
+    "text": "Piccoli promemoria: silenzio dalle 22:00 alle 08:00, vietato fumare e solo ospiti prenotati."
+   },
+   {
+    "name": "Check-out tardi",
+    "keyword": "/tardi",
+    "text": "Il check-out standard è alle 11:00, domani puoi restare fino alle 12:30 senza supplemento."
+   },
+   {
+    "name": "Grazie & recensione",
+    "keyword": "/recensione",
+    "text": "Grazie per aver scelto [alloggio]! Ti ho lasciato una recensione positiva, a presto."
+   }
+  ]
+ },
+ "es": {
+  "title": "Respuestas para anfitriones",
+  "row": "¿Alquilas en Airbnb o Booking? Ocho mensajes para huéspedes, listos para usar.",
+  "lead": "Los mensajes que los anfitriones envían cada semana. Elige los que necesites y cambia los corchetes por los datos de tu alojamiento.",
+  "folder": "Alojamiento",
+  "add": "Añadir a mis textos",
+  "answers": [
+   {
+    "name": "Entrada y código",
+    "keyword": "/entrada",
+    "text": "¡Bienvenido a [alojamiento]! Entrada desde las 15:00.\nCódigo puerta: [código]\nParking: [parking]\n¡Avísame al entrar!"
+   },
+   {
+    "name": "Clave Wi-Fi",
+    "keyword": "/wifi",
+    "text": "Aquí tienes el Wi-Fi de tu estancia:\nRed: [red]\nClave: [clave]\nLa TV ya está conectada."
+   },
+   {
+    "name": "Salida",
+    "keyword": "/salida",
+    "text": "La salida es mañana antes de las 11:00.\nAntes de salir:\n- Toallas en el baño\n- Apagar luces y aire\n- Cerrar con llave\n¡Buen viaje!"
+   },
+   {
+    "name": "Parking",
+    "keyword": "/parking",
+    "text": "Tu plaza reservada es [parking]. No hace falta permiso y la puerta está abierta."
+   },
+   {
+    "name": "Entrada antes",
+    "keyword": "/antes",
+    "text": "La limpieza termina justo antes de las 15:00. Si está listo antes, te aviso enseguida sin coste."
+   },
+   {
+    "name": "Normas",
+    "keyword": "/normas",
+    "text": "Recordatorio rápido: silencio de 22:00 a 08:00, prohibido fumar dentro y solo huéspedes de la reserva."
+   },
+   {
+    "name": "Salida tarde",
+    "keyword": "/tarde",
+    "text": "La salida habitual es a las 11:00, pero mañana puedes quedarte hasta las 12:30 sin cargo."
+   },
+   {
+    "name": "Gracias y reseña",
+    "keyword": "/resena",
+    "text": "¡Gracias por alojarte en [alojamiento]! Ya te dejé una gran reseña, esperamos verte pronto."
+   }
+  ]
+ }
+}
