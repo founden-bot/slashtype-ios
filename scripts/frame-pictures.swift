@@ -11,8 +11,10 @@ let words = try JSONDecoder().decode([String: [String]].self, from: Data(content
 let language = CommandLine.arguments.count > 3 ? CommandLine.arguments[3] : "en"
 struct Seller: Decodable { let headlines: [String] }
 let sellers = try JSONDecoder().decode([String: Seller].self, from: Data(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../store/sellers.json")))
+let hosts = try? JSONDecoder().decode([String: Seller].self, from: Data(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../store/hosts.json")))
 let captions = Dictionary(uniqueKeysWithValues: words[language]!.enumerated().map { ("store-0\($0.offset + 1)", $0.element) }
-    + (sellers[language]?.headlines ?? []).enumerated().map { ("sell-0\($0.offset + 1)", $0.element) })
+    + (sellers[language]?.headlines ?? []).enumerated().map { ("sell-0\($0.offset + 1)", $0.element) }
+    + (hosts?[language]?.headlines ?? []).enumerated().map { ("host-0\($0.offset + 1)", $0.element) })
 let space = CGColorSpace(name: CGColorSpace.sRGB)!
 let red = CGColor(srgbRed: 0xD4 / 255, green: 0x36 / 255, blue: 0x1C / 255, alpha: 1), white = CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1)
 let raw = URL(fileURLWithPath: CommandLine.arguments[1]), out = URL(fileURLWithPath: CommandLine.arguments[2])
