@@ -284,11 +284,18 @@ final class WalkTests: XCTestCase {
         keep("44-keyboard")
         tap("tile-/yes")
         expect("Hi! Yes, it is still available. You can buy it right here and I will send it tomorrow.", "a tap types the reply")
-        // A new library in another language: room for seven beside its first three.
+    }
+
+    /// The ready replies as someone new sees them, seven of the eight ticked beside a library's first three: the fifth
+    /// picture for people who sell things, in each of their languages.
+    func testH_ReadyAnswersPictures() {
+        let first = (1 ... 3).map { "{\"name\": \"\($0)\", \"keyword\": \"/n\($0)\", \"text\": \"\($0)\"}" }.joined(separator: ",")
+        seller = "{\"asks\": [], \"snippets\": [\(first)]}"
         for language in ["en", "de", "fr", "nl", "it", "es"] {
-            if language == "en" { start(["-answersAdded", "NO", "-welcomed", "YES"], samples: false); keep("45-first-en", after: 2) }
-            start(["-answersAdded", "NO", "-open", "answers", "-AppleLanguages", "(\(language))"], samples: false)
-            keep("46-answers-\(language)", after: 2)
+            start(["-answersAdded", "NO", "-open", "answers", "-AppleLanguages", "(\(language))"])
+            XCTAssertTrue(any("add-answers").waitForExistence(timeout: 20), language)
+            XCTAssertTrue(any("add-answers").isEnabled, "\(language): some are ticked")
+            keep("\(language)-sell-05", after: 2)
         }
     }
 
@@ -372,8 +379,5 @@ final class WalkTests: XCTestCase {
         start(["-open", "welcome"])
         XCTAssertTrue(any("welcome-setup").waitForExistence(timeout: 15))
         keep("sell-04", after: 2)
-        start(["-answersAdded", "NO", "-open", "answers"], samples: false)
-        XCTAssertTrue(any("add-answers").waitForExistence(timeout: 15))
-        keep("sell-05", after: 2)
     }
 }
