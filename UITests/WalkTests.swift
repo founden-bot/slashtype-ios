@@ -229,7 +229,7 @@ final class WalkTests: XCTestCase {
         start()
         XCTAssertTrue(any("new").waitForExistence(timeout: 15))
         keep("store-03", after: 2)
-        start(["-open", "new"])
+        start(["-open", "snippet"])
         XCTAssertTrue(any("text").waitForExistence(timeout: 15))
         keep("store-04", after: 2)
         start(["-open", "welcome"])

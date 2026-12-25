@@ -79,6 +79,7 @@ struct LibraryView: View {
                 if let p = Place(rawValue: place) { path = [p] }
                 if let s = Sheet(rawValue: place) { sheet = s }
                 if place == "new" { editing = Snippet(keyword: "", text: "") }
+                if place == "snippet" { editing = library.snippets.first { $0.enter == true } }
             } else if !welcomed { welcomed = true; sheet = .welcome }
         }
         .onChange(of: phase) { _, now in if now == .active { keyboardOn = KeyboardState.isOn } }
@@ -138,10 +139,14 @@ struct Row: View {
 
 /// A snippet of the connected library, as it is: this phone reads it and never changes it.
 struct SyncedView: View {
+    @Environment(Library.self) private var library
     let snippet: Snippet
     var body: some View {
         List {
             Section { Text(snippet.text).textSelection(.enabled) } header: { Text(snippet.keyword).textCase(nil).font(.subheadline.monospaced()) }
+            Section {
+                Toggle("Press Return after it", isOn: Binding(get: { library.shared.synced.first { $0.keyword == snippet.keyword }?.enter == true }, set: { library.set(enter: $0, synced: snippet.keyword) }))
+            } footer: { Text("For a message that goes out with the same tap, in apps where Return sends.") }
             Section { Button("Copy", systemImage: "doc.on.doc") { UIPasteboard.general.string = snippet.text } }
         }
         .navigationTitle(snippet.title)

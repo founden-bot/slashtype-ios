@@ -53,8 +53,9 @@ final class Cloud {
         struct Answer: Decodable { let snippets: [Item] }
         do {
             let a: Answer = try await send("api/v1/snippets", key: key)
-            let known = Dictionary(library.shared.synced.map { ($0.keyword, $0.id) }, uniquingKeysWith: { a, _ in a })
-            library.set(synced: a.snippets.map { Snippet(id: known[$0.keyword] ?? UUID(), keyword: $0.keyword, name: $0.name ?? "", text: $0.text) })
+            // Whether Return follows a snippet is this phone's own choice; the library does not know it.
+            let known = Dictionary(library.shared.synced.map { ($0.keyword, $0) }, uniquingKeysWith: { a, _ in a })
+            library.set(synced: a.snippets.map { Snippet(id: known[$0.keyword]?.id ?? UUID(), keyword: $0.keyword, name: $0.name ?? "", text: $0.text, enter: known[$0.keyword]?.enter) })
             trouble = nil
         } catch Trouble.refused {
             if Keychain.read() == nil { return }
@@ -69,6 +70,7 @@ final class Cloud {
         struct Added: Decodable { let keyword: String }
         do {
             let _: Answer = try await send("api/v1/snippets", key: key, json: ["keyword": s.keyword, "name": s.name, "text": s.text])
+            library.set(synced: [s] + library.shared.synced.filter { $0.keyword != s.keyword })
             await read()
             return nil
         } catch Trouble.refused(let reason) {
