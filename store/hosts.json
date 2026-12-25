@@ -50,7 +50,7 @@
   "headlines": [
    "Send check-in codes\nwith one tap",
    "Or type /wifi\nand it is all there",
-   "Checkout and house rules,\nin your own words",
+   "Wi-Fi & checkout,\nin your own words",
    "Never asks for\nFull Access"
   ],
   "promo": "Hosting a short-term rental? Save check-in codes, Wi-Fi, parking and checkout replies, and one tap writes them in any guest chat. You press send."
@@ -106,7 +106,7 @@
   "headlines": [
    "Check-in-Codes mit\neinem Tipp senden",
    "Oder /wlan tippen,\nund alles steht da",
-   "Check-out & Hausregeln,\nin deinen eigenen Worten",
+   "WLAN & Check-out,\nin deinen Worten",
    "Fragt nie nach\nvollem Zugriff"
   ],
   "promo": "Du vermietest eine Ferienwohnung? Speichere Türcodes, WLAN, Parken und Check-out: Ein Tipp schreibt sie in jeden Gäste-Chat. Absenden tust du."
@@ -160,9 +160,9 @@
    }
   ],
   "headlines": [
-   "Envoie tes codes d'accès\nd'une seule touche",
+   "Codes d'accès\nd'une seule touche",
    "Ou tape /wifi\net tout est écrit",
-   "Départ et règles,\navec tes propres mots",
+   "Wi-Fi et départ,\navec tes mots",
    "Ne demande jamais\nl'accès complet"
   ],
   "promo": "Tu loues un logement saisonnier ? Enregistre codes d'accès, Wi-Fi, parking et départ : une touche écrit tout dans le chat. C'est toi qui envoies."
@@ -218,7 +218,7 @@
   "headlines": [
    "Stuur deurcodes met\néén enkele tik",
    "Of typ /wifi\nen alles staat er",
-   "Uitchecken & huisregels,\nin je eigen woorden",
+   "Wifi & uitchecken,\nin je eigen woorden",
    "Vraagt nooit om\nvolledige toegang"
   ],
   "promo": "Verhuur je een vakantiewoning? Bewaar deurcodes, wifi, parkeren en uitchecken: één tik zet alles in de chat met je gast. Jij drukt op verzenden."
@@ -272,9 +272,9 @@
    }
   ],
   "headlines": [
-   "Invia i codici check-in\ncon un solo tocco",
+   "Codici check-in\ncon un solo tocco",
    "O scrivi /wifi\ned è tutto lì",
-   "Check-out e regole,\ncon le tue parole",
+   "Wi-Fi e check-out,\ncon le tue parole",
    "Non chiede mai\nl'accesso completo"
   ],
   "promo": "Gestisci affitti brevi? Salva codici di accesso, Wi-Fi, parcheggio e check-out: un tocco li scrive in ogni chat con gli ospiti. Invii sempre tu."
@@ -328,9 +328,9 @@
    }
   ],
   "headlines": [
-   "Envía códigos de entrada\ncon un solo toque",
+   "Códigos de entrada\ncon un solo toque",
    "O escribe /wifi\ny está todo ahí",
-   "Salida y normas,\ncon tus propias palabras",
+   "Wi-Fi y salida,\ncon tus palabras",
    "Nunca pide\nacceso total"
   ],
   "promo": "¿Alquilas un alojamiento turístico? Guarda códigos, Wi-Fi, parking y salida: un toque los escribe en cualquier chat con huéspedes. Tú envías."
