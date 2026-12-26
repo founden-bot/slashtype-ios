@@ -6,6 +6,7 @@
   asc.py price              its price in every country (prices.json), from now on
   asc.py pictures <dir>     the framed pictures of <dir>/<store language>/: iphone-* in the 6.9" slot, ipad-* in the 13" slot
   asc.py iap-picture <png>  what App Review sees beside the purchase
+  asc.py promote [on]       the purchase on the store page itself and in search: made hidden, "on" once 1.3 is on sale
   asc.py review             notes for App Review, with the contact of Slashtype's Mac app
   asc.py build <number>     that processed build on the version being prepared
   asc.py submit             the version to App Review, and the purchase when it is new or has new words
@@ -182,6 +183,17 @@ def iap_picture(path):
     upload("inAppPurchaseAppStoreReviewScreenshots", {"attributes": {"fileName": os.path.basename(path), "fileSize": len(data)}, "relationships": {"inAppPurchaseV2": rel("inAppPurchases", p["id"])}}, data)
     print("picture on", p["attributes"]["productId"])
 
+def promote(on=None):
+    """The purchase on the app's store page and in search, with its picture (purchase.jpg, 1024 x 1024). Hidden until
+    "promote on": only 1.3 and later finish a purchase begun there, so that waits until 1.3 is on sale."""
+    p = purchases()[0]["id"]
+    if not call("GET", f"v2/inAppPurchases/{p}/images", ok=(404,)).get("data"):
+        data = open(os.path.join(HERE, "purchase.jpg"), "rb").read()
+        upload("inAppPurchaseImages", {"attributes": {"fileName": "purchase.jpg", "fileSize": len(data)}, "relationships": {"inAppPurchase": rel("inAppPurchases", p)}}, data)
+    held = call("GET", f"v1/apps/{APP}/promotedPurchases?limit=20").get("data") or [make("promotedPurchases", {"visibleForAllUsers": False, "enabled": True}, {"app": rel("apps", APP), "inAppPurchaseV2": rel("inAppPurchases", p)})]
+    if on: patch("promotedPurchases", held[0]["id"], {"visibleForAllUsers": True, "enabled": True})
+    print("promoted purchase", call("GET", f"v1/promotedPurchases/{held[0]['id']}")["data"]["attributes"], "picture", [i["attributes"].get("state") for i in call("GET", f"v2/inAppPurchases/{p}/images")["data"]])
+
 def review():
     v = version()
     mac = call("GET", f"v1/apps/{MAC_APP}/appStoreVersions?limit=1")["data"][0]["id"]
@@ -222,7 +234,7 @@ def update(name, number, folder):
     if held[0]["attributes"]["versionString"] != name:
         if held[0]["attributes"]["appVersionState"] != "READY_FOR_DISTRIBUTION": raise SystemExit(f"{held[0]['attributes']['versionString']} is {held[0]['attributes']['appVersionState']}: wait until it is on sale")
         make("appStoreVersions", {"platform": "IOS", "versionString": name, "releaseType": "AFTER_APPROVAL"}, {"app": rel("apps", APP)})
-    print(words()); purchase(); pictures(folder); review(); build(number); submit()
+    print(words()); purchase(); promote(); pictures(folder); review(); build(number); submit()
 
 def state():
     for x in call("GET", f"v1/apps/{APP}/appStoreVersions?include=build")["data"]:
@@ -235,4 +247,4 @@ def state():
 
 if __name__ == "__main__":
     step, rest = sys.argv[1], sys.argv[2:]
-    {"listing": lambda: together((words, age, free, offered)), "purchase": purchase, "price": price, "pictures": pictures, "iap-picture": iap_picture, "review": review, "build": build, "submit": submit, "update": update, "state": state}[step](*rest)
+    {"listing": lambda: together((words, age, free, offered)), "purchase": purchase, "price": price, "pictures": pictures, "iap-picture": iap_picture, "promote": promote, "review": review, "build": build, "submit": submit, "update": update, "state": state}[step](*rest)
