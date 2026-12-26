@@ -139,4 +139,37 @@ final class RulesTests: XCTestCase {
             }
         }
     }
+
+    /// The wishes: six in each language, every keyword one its keyboard can type and none that starts another.
+    func testOccasions() throws {
+        XCTAssertEqual(Occasion.all.map(\.id), ["lunar", "eid", "fitr", "newyear"])
+        XCTAssertEqual(Occasion.all.last?.words.count, 28)
+        for o in Occasion.all {
+            for (language, ready) in o.words {
+                let keywords = ready.answers.map(\.keyword), alphabets = Alphabet.of(first: language, shown: language)
+                XCTAssertEqual(Set(keywords).count, 6, "\(o.id) \(language)")
+                XCTAssertLessThanOrEqual(ready.folder.count, 24, "\(o.id) \(language)")
+                for a in ready.answers {
+                    XCTAssertFalse(a.name.isEmpty || a.text.isEmpty, "\(language) \(a.keyword)")
+                    XCTAssertTrue(alphabets.contains { $0.types(a.keyword) }, "\(language) \(a.keyword) cannot be typed")
+                    XCTAssertFalse(keywords.contains { $0 != a.keyword && $0.hasPrefix(a.keyword) }, "\(language) \(a.keyword) starts another")
+                    XCTAssertFalse(["/late", "/thanks", "/today"].contains { Keywords.own($0, in: language) == a.keyword }, "\(language) \(a.keyword) is a new library's own")
+                }
+            }
+        }
+    }
+
+    func testWhenAnOccasionIsOffered() {
+        func offer(_ day: String, _ language: String) -> String? { (try? Date(day + "T12:00:00Z", strategy: .iso8601)).flatMap { Occasion.on($0, in: language)?.key } }
+        XCTAssertNil(offer("2026-12-17", "en"))
+        XCTAssertEqual(offer("2026-12-28", "en"), "wishes-newyear-2027")
+        XCTAssertEqual(offer("2027-01-14", "ko"), "wishes-newyear-2027", "one New Year, asked once")
+        XCTAssertNil(offer("2027-01-15", "ko"))
+        XCTAssertEqual(offer("2027-02-06", "ko"), "wishes-lunar-2027")
+        XCTAssertNil(offer("2027-02-06", "en"))
+        XCTAssertEqual(offer("2027-03-10", "tr"), "wishes-eid-2027")
+        XCTAssertEqual(offer("2027-03-10", "id"), "wishes-fitr-2027")
+        XCTAssertEqual(offer("2027-12-20", "de"), "wishes-newyear-2028", "and again the year after")
+        XCTAssertNil(offer("2026-12-28", "he"), "no words, no offer")
+    }
 }

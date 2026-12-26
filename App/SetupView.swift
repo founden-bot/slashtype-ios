@@ -78,10 +78,15 @@ struct SetupView: View {
 
 /// A chat with nobody, to try the keyboard in: nothing written here is kept or sent.
 struct PracticeView: View {
+    /// Called when a message that went out was one of the person's snippets, whole.
+    let worked: () -> Void
+    @Environment(Library.self) private var library
     private struct Bubble: Identifiable { let id = UUID(); let mine: Bool; let text: String }
     @State private var bubbles = [Bubble(mine: false, text: Seller.pictured?.asks.first ?? String(localized: "Hi! We are nearly there. What was your address again?"))]
     @State private var draft = ""
     @FocusState private var writing: Bool
+
+    init(worked: @escaping () -> Void = {}) { self.worked = worked }
 
     var body: some View {
         ScrollViewReader { reader in
@@ -121,6 +126,7 @@ struct PracticeView: View {
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
         bubbles.append(Bubble(mine: true, text: text)); draft = ""
+        if library.shared.all.contains(where: { $0.text.trimmingCharacters(in: .whitespacesAndNewlines) == text }) { worked() }
         if let asks = Seller.pictured?.asks, bubbles.count / 2 < asks.count { bubbles.append(Bubble(mine: false, text: asks[bubbles.count / 2])) }
     }
 }

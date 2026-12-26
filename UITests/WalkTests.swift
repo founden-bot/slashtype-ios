@@ -329,6 +329,46 @@ final class WalkTests: XCTestCase {
         expect("Welcome to [property]! Check-in opens at 3:00 PM.\nDoor code: [code]\nParking: [parking]\nMessage me once you are inside!", "a tap types the check-in reply")
     }
 
+    /// New Year's wishes: near the top at their time of year, in a folder of their own once added, and gone from the list
+    /// after it; out of season nothing is offered. The purchase begun on the App Store page opens the offer.
+    func testJ_Wishes() {
+        practise()
+        start(["-today", "2026-12-30", "-wishes-newyear-2027", "NO"])
+        XCTAssertTrue(any("wishes").waitForExistence(timeout: 20))
+        keep("50-library-wishes")
+        tap("wishes")
+        XCTAssertTrue(any("answer-/happy").waitForExistence(timeout: 15))
+        XCTAssertTrue(any("answer-/happy").isSelected && any("answer-/too").isSelected, "eight of ten are used, so two are ticked")
+        keep("51-wishes")
+        tap("add-answers")
+        XCTAssertTrue(app.staticTexts["For everyone"].firstMatch.waitForExistence(timeout: 15))
+        keep("52-library-new-year")
+        tap("try")
+        XCTAssertTrue(keyboardIsUp())
+        keepsItsHeight()
+        tap("folder-New Year")
+        keep("53-keyboard-new-year")
+        tap("tile-/too")
+        expect("Thank you so much! Happy New Year to you too, and all the best to your family!", "a tap types the answer")
+        start(["-today", "2026-07-01"])
+        XCTAssertTrue(any("new").waitForExistence(timeout: 20))
+        XCTAssertFalse(any("wishes").exists, "nothing in July")
+        start(["-today", "2026-07-01", "-asked-in-store", "YES"])
+        XCTAssertTrue(any("buy").waitForExistence(timeout: 20), "a purchase begun on the App Store page opens the offer")
+        keep("54-offer")
+    }
+
+    /// The wishes as someone new sees them, for the App Store.
+    func testK_WishesPictures() {
+        let first = (1 ... 3).map { "{\"name\": \"\($0)\", \"keyword\": \"/n\($0)\", \"text\": \"\($0)\"}" }.joined(separator: ",")
+        seller = "{\"asks\": [], \"snippets\": [\(first)]}"
+        for language in ["en", "ko", "zh-Hant", "tr", "it", "ja", "ru", "de", "ar"] {
+            start(["-today", "2026-12-30", "-wishes-newyear-2027", "NO", "-open", "wishes", "-AppleLanguages", "(\(language))"])
+            XCTAssertTrue(any("add-answers").waitForExistence(timeout: 20), language)
+            keep("\(language)-wishes", after: 2)
+        }
+    }
+
     /// The first ten are free; the eleventh asks for the purchase, with the App Store's own price.
     func testC_TheLimit() throws {
         shop = try? SKTestSession(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "Slashtype", withExtension: "storekit")))

@@ -1,10 +1,13 @@
+import StoreKit
 import SwiftUI
 
 /// The first screen: every snippet, the way to add one, and, until the keyboard is on, how to turn it on.
 struct LibraryView: View {
     @Environment(Library.self) private var library
     @Environment(Cloud.self) private var cloud
+    @Environment(Shop.self) private var shop
     @Environment(\.scenePhase) private var phase
+    @Environment(\.requestReview) private var requestReview
     @AppStorage("welcomed") private var welcomed = false
     @AppStorage("answersAdded") private var answersAdded = false
     @AppStorage("hostAnswersAdded") private var hostAnswersAdded = false
@@ -12,17 +15,25 @@ struct LibraryView: View {
     @State private var editing: Snippet?
     @State private var sheet: Sheet?
     @State private var keyboardOn = KeyboardState.isOn
+    /// New Year's wishes and the like, at their time of year.
+    @State private var occasion = Occasion.now()
+    /// Set once a snippet was seen to work in the practice chat.
+    @State private var worked = false
+    @AppStorage("askedAfterPractice") private var askedAfterPractice = false
     /// Of any kind: a place, or a snippet of the connected library.
     @State private var path = NavigationPath()
     @State private var chosen: String?
 
-    enum Sheet: String, Identifiable { case welcome, paywall, settings, answers, hostAnswers; var id: String { rawValue } }
+    enum Sheet: String, Identifiable { case welcome, paywall, offer, settings, answers, hostAnswers, wishes; var id: String { rawValue } }
     enum Place: String, Hashable { case setup, practice }
 
     var body: some View {
         NavigationStack(path: $path) {
             List {
                 if query.isEmpty { top }
+                if query.isEmpty, folder == nil, let occasion {
+                    Section { pack(occasion.ready, symbol: occasion.occasion.symbol) { sheet = .wishes }.accessibilityIdentifier("wishes") }
+                }
                 if library.saveFailed {
                     Label("Your last change could not be saved. Check that this iPhone has free space.", systemImage: "exclamationmark.triangle").foregroundStyle(.red)
                 }
@@ -55,26 +66,10 @@ struct LibraryView: View {
                    (!answersAdded && ReadyAnswers.mine != nil) || (!hostAnswersAdded && ReadyAnswers.hostsMine != nil) {
                     Section {
                         if !answersAdded, let ready = ReadyAnswers.mine {
-                            Button { sheet = .answers } label: {
-                                Label {
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(verbatim: ready.title).foregroundStyle(Color.primary)
-                                        Text(verbatim: ready.row).font(.subheadline).foregroundStyle(Color.secondary)
-                                    }
-                                } icon: { Image(systemName: "tag") }
-                            }
-                            .accessibilityIdentifier("answers")
+                            pack(ready, symbol: "tag") { sheet = .answers }.accessibilityIdentifier("answers")
                         }
                         if !hostAnswersAdded, let ready = ReadyAnswers.hostsMine {
-                            Button { sheet = .hostAnswers } label: {
-                                Label {
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(verbatim: ready.title).foregroundStyle(Color.primary)
-                                        Text(verbatim: ready.row).font(.subheadline).foregroundStyle(Color.secondary)
-                                    }
-                                } icon: { Image(systemName: "house") }
-                            }
-                            .accessibilityIdentifier("host-answers")
+                            pack(ready, symbol: "house") { sheet = .hostAnswers }.accessibilityIdentifier("host-answers")
                         }
                     }
                 }
@@ -93,7 +88,7 @@ struct LibraryView: View {
             }
             .navigationTitle("Slashtype")
             .navigationDestination(for: Place.self) { place in
-                switch place { case .setup: SetupView(); case .practice: PracticeView() }
+                switch place { case .setup: SetupView(); case .practice: PracticeView { worked = true } }
             }
             .navigationDestination(for: Snippet.self) { SyncedView(snippet: $0) }
             .searchable(text: $query, prompt: "Search")
@@ -112,9 +107,11 @@ struct LibraryView: View {
                 switch which {
                 case .welcome: WelcomeView { path = NavigationPath([Place.setup]) }
                 case .paywall: PaywallView(reachedLimit: true)
+                case .offer: PaywallView(reachedLimit: false, fromTheStore: true)
                 case .settings: SettingsView()
                 case .answers: if let ready = ReadyAnswers.mine { ReadyAnswersView(ready: ready, storageKey: "answersAdded") { chosen = ready.folder } }
                 case .hostAnswers: if let ready = ReadyAnswers.hostsMine { ReadyAnswersView(ready: ready, storageKey: "hostAnswersAdded") { chosen = ready.folder } }
+                case .wishes: if let o = Occasion.now(evenIfAdded: true) { ReadyAnswersView(ready: o.ready, storageKey: o.key) { chosen = o.ready.folder; occasion = nil } }
                 }
             }
         }
@@ -127,7 +124,30 @@ struct LibraryView: View {
                 if place == "snippet" { editing = library.snippets.first { $0.enter == true } }
             } else if !welcomed { welcomed = true; sheet = .welcome }
         }
-        .onChange(of: phase) { _, now in if now == .active { keyboardOn = KeyboardState.isOn } }
+        .onChange(of: phase) { _, now in if now == .active { keyboardOn = KeyboardState.isOn; occasion = Occasion.now() } }
+        // Bought on the App Store page: the offer opens, and Apple's own question over it.
+        .onChange(of: shop.asked, initial: true) { _, asked in if asked { welcomed = true; sheet = .offer } }
+        // slashtype://wishes, the address an event on the App Store opens.
+        .onOpenURL { url in if url.host() == "wishes", Occasion.now(evenIfAdded: true) != nil { welcomed = true; path = NavigationPath(); sheet = .wishes } }
+        // Back from a practice where a snippet was typed whole: the moment to ask what the person thinks of it. iOS decides
+        // whether it shows, and asks at most three times a year.
+        .onChange(of: path.isEmpty) { _, back in
+            guard back, worked, !askedAfterPractice, !UserDefaults.standard.bool(forKey: "samples") else { return }
+            askedAfterPractice = true
+            Task { try? await Task.sleep(for: .milliseconds(700)); requestReview() }
+        }
+    }
+
+    /// A row that offers ready texts.
+    private func pack(_ ready: ReadyAnswers, symbol: String, open: @escaping () -> Void) -> some View {
+        Button(action: open) {
+            Label {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: ready.title).foregroundStyle(Color.primary)
+                    Text(verbatim: ready.row).font(.subheadline).foregroundStyle(Color.secondary)
+                }
+            } icon: { Image(systemName: symbol) }
+        }
     }
 
     private func write(_ text: String = "") {

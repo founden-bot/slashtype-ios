@@ -103,6 +103,8 @@ struct Browser: UIViewControllerRepresentable {
 /// The one purchase: no limit, paid once.
 struct PaywallView: View {
     let reachedLimit: Bool
+    /// Opened for a purchase begun on the App Store page: Apple's question follows at once.
+    var fromTheStore = false
     @Environment(Library.self) private var library
     @Environment(Shop.self) private var shop
     @Environment(\.purchase) private var purchase
@@ -142,9 +144,14 @@ struct PaywallView: View {
             .frame(maxWidth: .infinity)
         }
         .overlay(alignment: .topTrailing) {
-            if reachedLimit { Button("Close", systemImage: "xmark.circle.fill") { dismiss() }.labelStyle(.iconOnly).font(.title2).foregroundStyle(.secondary).padding(16) }
+            if reachedLimit || fromTheStore { Button("Close", systemImage: "xmark.circle.fill") { dismiss() }.labelStyle(.iconOnly).font(.title2).foregroundStyle(.secondary).padding(16) }
         }
-        .task { await shop.load() }
+        .task {
+            await shop.load()
+            guard fromTheStore, shop.asked else { return }
+            shop.asked = false
+            if !library.shared.unlimited { await buy() }
+        }
     }
 
     private func line(_ text: LocalizedStringKey) -> some View {

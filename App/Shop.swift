@@ -10,7 +10,10 @@ final class Shop {
     static let product = "co.slashtype.ios.unlimited"
     private(set) var unlimited: Product?
     private(set) var loadFailed = false
+    /// A purchase the person began on the App Store page, which the app has to finish.
+    var asked = false
     @ObservationIgnored private var updates: Task<Void, Never>?
+    @ObservationIgnored private var intents: Task<Void, Never>?
     @ObservationIgnored private let library: Library
 
     init(library: Library) { self.library = library }
@@ -27,6 +30,12 @@ final class Shop {
                 }
             }
         }
+        if intents == nil {
+            intents = Task { [weak self] in
+                for await intent in PurchaseIntent.intents where intent.product.id == Self.product { self?.asked = true }
+            }
+        }
+        if UserDefaults.standard.bool(forKey: "asked-in-store") { asked = true }
         await readOwned()
         await load()
     }

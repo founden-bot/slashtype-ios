@@ -1,0 +1,1447 @@
+[
+ {
+  "id": "lunar",
+  "symbol": "sparkles",
+  "when": [
+   [
+    "2027-01-23",
+    "2027-02-20"
+   ],
+   [
+    "2028-01-15",
+    "2028-02-09"
+   ],
+   [
+    "2029-01-30",
+    "2029-02-27"
+   ],
+   [
+    "2030-01-20",
+    "2030-02-17"
+   ]
+  ],
+  "words": {
+   "ko": {
+    "title": "설날 인사",
+    "row": "보내는 인사도, 받은 인사에 하는 답장도 탭 한 번.",
+    "lead": "필요한 문구를 고르세요. 나중에 얼마든지 바꿀 수 있어요.",
+    "folder": "설날",
+    "add": "내 상용구에 추가",
+    "answers": [
+     {
+      "name": "모두에게",
+      "keyword": "/seollal",
+      "text": "즐거운 설 명절 보내세요! 새해 복 많이 받으시고, 가족과 함께 따뜻한 시간 되시길 바랍니다."
+     },
+     {
+      "name": "답장",
+      "keyword": "/bokmani",
+      "text": "감사합니다! 새해 복 많이 받으시고, 편안하고 행복한 설 연휴 보내세요."
+     },
+     {
+      "name": "어른께",
+      "keyword": "/eoreun",
+      "text": "새해 복 많이 받으시고, 올 한 해도 늘 건강하세요. 곧 찾아뵙고 인사드리겠습니다."
+     },
+     {
+      "name": "고객님께",
+      "keyword": "/sonnim",
+      "text": "설을 맞아 감사의 인사를 드립니다. 늘 믿고 함께해 주셔서 감사합니다. 새해 복 많이 받으세요."
+     },
+     {
+      "name": "직장 동료에게",
+      "keyword": "/hoesa",
+      "text": "설 연휴 잘 보내세요! 새해 복 많이 받으시고, 고향 가시는 길 안전하게 다녀오세요."
+     },
+     {
+      "name": "연휴 뒤 인사",
+      "keyword": "/yeonhyu",
+      "text": "설 연휴 잘 보내셨나요? 인사가 조금 늦었습니다. 새해 복 많이 받으세요."
+     }
+    ]
+   },
+   "zh-Hant": {
+    "title": "農曆新年祝福",
+    "row": "拜年、回覆祝賀，都只要點一下。",
+    "lead": "選擇你要的，之後每個字都可以修改。",
+    "folder": "農曆新年",
+    "add": "加入我的常用文字",
+    "answers": [
+     {
+      "name": "給大家",
+      "keyword": "/cny",
+      "text": "新年快樂，恭喜發財！🧧 祝你身體健康、萬事如意、闔家平安。"
+     },
+     {
+      "name": "回覆拜年",
+      "keyword": "/too",
+      "text": "謝謝你！也祝你和家人新春愉快、平安健康、大吉大利！"
+     },
+     {
+      "name": "給長輩",
+      "keyword": "/elder",
+      "text": "祝您新年快樂、身體健康、福壽安康！感謝您一直以來的照顧。"
+     },
+     {
+      "name": "給客戶",
+      "keyword": "/vip",
+      "text": "恭賀新禧！感謝您一直以來的支持與信任，祝您新春愉快、事業興旺、財源廣進。"
+     },
+     {
+      "name": "給同事",
+      "keyword": "/office",
+      "text": "新春愉快！謝謝大家這一年的努力，好好休息，年後見！"
+     },
+     {
+      "name": "晚到的拜年",
+      "keyword": "/latecny",
+      "text": "拜年來得有點晚，但心意不減：祝你新的一年平安順心、好事連連！"
+     }
+    ]
+   },
+   "zh-Hans": {
+    "title": "春节祝福",
+    "row": "拜年、回祝福，都只要点一下。",
+    "lead": "选择你要的，之后每个字都能改。",
+    "folder": "春节",
+    "add": "添加到我的快捷短语",
+    "answers": [
+     {
+      "name": "给大家",
+      "keyword": "/bainian",
+      "text": "新年快乐，恭喜发财！🧧 祝你身体健康，万事如意，阖家幸福。"
+     },
+     {
+      "name": "回复拜年",
+      "keyword": "/tongxi",
+      "text": "谢谢你！也祝你和家人春节快乐，平安健康，大吉大利！"
+     },
+     {
+      "name": "给长辈",
+      "keyword": "/zhangbei",
+      "text": "祝您春节快乐，身体健康，福寿安康！感谢您一直以来的照顾。"
+     },
+     {
+      "name": "给客户",
+      "keyword": "/guke",
+      "text": "恭贺新春！感谢您一直以来的支持与信任，祝您春节快乐，生意兴隆，财源广进。"
+     },
+     {
+      "name": "给同事",
+      "keyword": "/danwei",
+      "text": "春节快乐！谢谢大家这一年的付出，好好休息，节后见！"
+     },
+     {
+      "name": "迟到的拜年",
+      "keyword": "/bunian",
+      "text": "拜年来得有点晚，但心意不减：祝你新的一年平安顺心，好事连连！"
+     }
+    ]
+   },
+   "vi": {
+    "title": "Lời chúc Tết",
+    "row": "Chúc Tết và đáp lại mọi người chỉ với một chạm.",
+    "lead": "Chọn lời chúc bạn muốn. Sau này bạn có thể sửa từng chữ.",
+    "folder": "Tết",
+    "add": "Thêm vào văn bản mẫu của tôi",
+    "answers": [
+     {
+      "name": "Cho mọi người",
+      "keyword": "/tet",
+      "text": "Chúc mừng năm mới! 🧧 Chúc bạn và gia đình một năm an khang thịnh vượng, vạn sự như ý."
+     },
+     {
+      "name": "Đáp lại lời chúc",
+      "keyword": "/loc",
+      "text": "Cảm ơn bạn! Chúc bạn và gia đình ăn Tết vui vẻ, nhiều sức khỏe và may mắn!"
+     },
+     {
+      "name": "Cho ông bà, cha mẹ",
+      "keyword": "/ongba",
+      "text": "Con chúc ông bà, cha mẹ năm mới mạnh khỏe, sống lâu trăm tuổi và luôn vui vẻ bên con cháu."
+     },
+     {
+      "name": "Cho khách hàng",
+      "keyword": "/quykhach",
+      "text": "Nhân dịp năm mới, kính chúc quý khách an khang thịnh vượng. Cảm ơn quý khách đã luôn tin tưởng và đồng hành."
+     },
+     {
+      "name": "Cho đồng nghiệp",
+      "keyword": "/coquan",
+      "text": "Chúc cả nhà ăn Tết thật vui! Cảm ơn mọi người vì một năm làm việc hết mình. Hẹn gặp lại sau Tết!"
+     },
+     {
+      "name": "Lời chúc muộn",
+      "keyword": "/sautet",
+      "text": "Hơi muộn một chút nhưng rất chân thành: chúc bạn năm mới bình an và gặp nhiều may mắn!"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "eid",
+  "symbol": "moon.stars",
+  "when": [
+   [
+    "2027-03-01",
+    "2027-03-16"
+   ],
+   [
+    "2027-05-09",
+    "2027-05-23"
+   ],
+   [
+    "2028-02-19",
+    "2028-03-04"
+   ],
+   [
+    "2028-04-28",
+    "2028-05-12"
+   ]
+  ],
+  "words": {
+   "tr": {
+    "title": "Bayram mesajları",
+    "row": "Kutlayın, gelen her mesaja tek dokunuşla yanıt verin.",
+    "lead": "İstediklerinizi seçin. Sonradan her kelimesini değiştirebilirsiniz.",
+    "folder": "Bayram",
+    "add": "Hazır metinlerime ekle",
+    "answers": [
+     {
+      "name": "Herkese",
+      "keyword": "/bayram",
+      "text": "Bayramınız kutlu olsun! Sevdiklerinizle birlikte sağlık, huzur ve mutluluk dolu bir bayram dilerim."
+     },
+     {
+      "name": "Kutlamaya yanıt",
+      "keyword": "/sizede",
+      "text": "Çok teşekkür ederim! Sizin ve ailenizin de bayramı kutlu olsun, iyi bayramlar!"
+     },
+     {
+      "name": "Büyüklere",
+      "keyword": "/buyukler",
+      "text": "Bayramınızı en içten dileklerimle kutlar, ellerinizden öperim. Sağlıkla nice bayramlara!"
+     },
+     {
+      "name": "Müşterilere",
+      "keyword": "/degerli",
+      "text": "Bayramınızı kutlar, güveniniz için teşekkür ederim. Size ve ailenize huzurlu bir bayram dilerim."
+     },
+     {
+      "name": "İş arkadaşlarına",
+      "keyword": "/mesai",
+      "text": "Herkese iyi bayramlar! Güzelce dinlenin, bayramdan sonra görüşmek üzere."
+     },
+     {
+      "name": "Geç kalan kutlama",
+      "keyword": "/sonradan",
+      "text": "Biraz geç oldu ama içten: geçmiş bayramınız kutlu olsun! Umarım güzel geçmiştir."
+     }
+    ]
+   },
+   "ar": {
+    "title": "تهاني العيد",
+    "row": "أرسل تهنئتك ورد على الجميع بضغطة واحدة.",
+    "lead": "اختر ما تريده. يمكنك تغيير كل كلمة لاحقًا.",
+    "folder": "العيد",
+    "add": "إضافة إلى نصوصي الجاهزة",
+    "answers": [
+     {
+      "name": "للجميع",
+      "keyword": "/عيد",
+      "text": "عيد مبارك! كل عام وأنتم بخير، أعاده الله عليكم وعلى أحبتكم بالصحة والسعادة."
+     },
+     {
+      "name": "رد على تهنئة",
+      "keyword": "/عليكم",
+      "text": "شكرًا لكم! عيدكم مبارك، وكل عام وأنتم وعائلتكم بخير."
+     },
+     {
+      "name": "للعائلة",
+      "keyword": "/أهل",
+      "text": "عيد مبارك يا أغلى الناس! كل عام وأنتم بخير، وأتمنى أن يجمعنا العيد دائمًا ❤️"
+     },
+     {
+      "name": "للعملاء",
+      "keyword": "/زبائن",
+      "text": "عيد مبارك. شكرًا لثقتكم، ونتمنى لكم ولعائلاتكم عيدًا سعيدًا."
+     },
+     {
+      "name": "للزملاء",
+      "keyword": "/دوام",
+      "text": "عيد مبارك للجميع! أتمنى لكم إجازة سعيدة، ونلتقي بعد العيد."
+     },
+     {
+      "name": "تهنئة متأخرة",
+      "keyword": "/تأخرت",
+      "text": "متأخرة قليلًا ولكن من القلب: عيد مبارك! أتمنى أن تكونوا قد قضيتم وقتًا جميلًا."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "fitr",
+  "symbol": "moon.stars",
+  "when": [
+   [
+    "2027-03-01",
+    "2027-03-18"
+   ],
+   [
+    "2028-02-18",
+    "2028-03-06"
+   ]
+  ],
+  "words": {
+   "id": {
+    "title": "Ucapan Idulfitri",
+    "row": "Kirim ucapan Anda dan balas semua orang dengan sekali ketuk.",
+    "lead": "Pilih yang Anda inginkan. Setiap kata bisa diubah nanti.",
+    "folder": "Lebaran",
+    "add": "Tambahkan ke template saya",
+    "answers": [
+     {
+      "name": "Untuk semua",
+      "keyword": "/lebaran",
+      "text": "Selamat Hari Raya Idulfitri! Mohon maaf lahir dan batin. Semoga kita semua diberi kesehatan dan kebahagiaan."
+     },
+     {
+      "name": "Balasan ucapan",
+      "keyword": "/maaf",
+      "text": "Terima kasih! Sama-sama, mohon maaf lahir dan batin. Salam hangat untuk keluarga di rumah."
+     },
+     {
+      "name": "Untuk orang tua",
+      "keyword": "/ortu",
+      "text": "Selamat Idulfitri, Ayah dan Ibu. Mohon maaf atas segala kesalahan saya. Semoga Ayah dan Ibu selalu sehat."
+     },
+     {
+      "name": "Untuk pelanggan",
+      "keyword": "/mitra",
+      "text": "Selamat Hari Raya Idulfitri. Terima kasih atas kepercayaan Anda. Mohon maaf lahir dan batin."
+     },
+     {
+      "name": "Untuk rekan kerja",
+      "keyword": "/kantor",
+      "text": "Selamat Idulfitri, teman-teman! Mohon maaf lahir dan batin. Selamat berlibur, sampai jumpa setelah Lebaran!"
+     },
+     {
+      "name": "Ucapan terlambat",
+      "keyword": "/susulan",
+      "text": "Agak terlambat, tetapi tulus: Selamat Idulfitri, mohon maaf lahir dan batin. Semoga Lebaranmu menyenangkan."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "newyear",
+  "symbol": "sparkles",
+  "when": [
+   [
+    "12-18",
+    "12-31"
+   ],
+   [
+    "01-01",
+    "01-14"
+   ]
+  ],
+  "words": {
+   "en": {
+    "title": "New Year wishes",
+    "row": "Send yours, and answer everyone else's, with one tap.",
+    "lead": "Choose the ones you want. You can change every word later.",
+    "folder": "New Year",
+    "add": "Add to my snippets",
+    "answers": [
+     {
+      "name": "For everyone",
+      "keyword": "/happy",
+      "text": "Happy New Year! 🎉 I wish you health, joy and many good moments in the year ahead."
+     },
+     {
+      "name": "Answer to a wish",
+      "keyword": "/too",
+      "text": "Thank you so much! Happy New Year to you too, and all the best to your family!"
+     },
+     {
+      "name": "Family and friends",
+      "keyword": "/love",
+      "text": "Happy New Year! I am so glad to have you in my life. I hope we see each other a lot this year ❤️"
+     },
+     {
+      "name": "For customers",
+      "keyword": "/clients",
+      "text": "Happy New Year! Thank you for your trust. I look forward to working with you again this year."
+     },
+     {
+      "name": "For colleagues",
+      "keyword": "/team",
+      "text": "Happy New Year, everyone! Thank you for the great work together. May it be a good year for all of us!"
+     },
+     {
+      "name": "A late wish",
+      "keyword": "/belated",
+      "text": "A little late, but from the heart: happy New Year! I hope it has started well."
+     }
+    ]
+   },
+   "de": {
+    "title": "Neujahrsgrüße",
+    "row": "Verschick deine und antworte auf jeden Gruß mit einem Tipp.",
+    "lead": "Wähle aus, was du brauchst. Jedes Wort kannst du später ändern.",
+    "folder": "Neujahr",
+    "add": "Zu meinen Texten",
+    "answers": [
+     {
+      "name": "Für alle",
+      "keyword": "/gruss",
+      "text": "Ein frohes neues Jahr! 🎉 Ich wünsche dir Gesundheit, Glück und viele schöne Momente."
+     },
+     {
+      "name": "Antwort auf einen Gruß",
+      "keyword": "/dir",
+      "text": "Vielen Dank! Dir und deiner Familie auch ein frohes neues Jahr und alles Gute!"
+     },
+     {
+      "name": "Familie und Freunde",
+      "keyword": "/liebe",
+      "text": "Frohes neues Jahr! Schön, dass es dich gibt. Ich hoffe, wir sehen uns in diesem Jahr ganz oft ❤️"
+     },
+     {
+      "name": "Für Kunden",
+      "keyword": "/kunde",
+      "text": "Ein frohes neues Jahr! Vielen Dank für Ihr Vertrauen. Ich freue mich auf die weitere Zusammenarbeit."
+     },
+     {
+      "name": "Fürs Team",
+      "keyword": "/team",
+      "text": "Frohes neues Jahr euch allen! Danke für die gute Zusammenarbeit. Auf ein gutes gemeinsames Jahr!"
+     },
+     {
+      "name": "Verspäteter Gruß",
+      "keyword": "/spaet",
+      "text": "Etwas verspätet, aber von Herzen: ein frohes neues Jahr! Ich hoffe, es hat gut angefangen."
+     }
+    ]
+   },
+   "fr": {
+    "title": "Vœux de bonne année",
+    "row": "Envoyez les vôtres et répondez à chacun d'une seule touche.",
+    "lead": "Choisissez ceux qu'il vous faut. Vous pourrez en changer chaque mot plus tard.",
+    "folder": "Nouvel An",
+    "add": "Ajouter à mes textes",
+    "answers": [
+     {
+      "name": "Pour tous",
+      "keyword": "/voeux",
+      "text": "Bonne année ! 🎉 Je te souhaite une belle santé, beaucoup de joie et de très bons moments."
+     },
+     {
+      "name": "Réponse à des vœux",
+      "keyword": "/aussi",
+      "text": "Merci beaucoup ! Bonne année à toi aussi, et tous mes vœux à ta famille !"
+     },
+     {
+      "name": "Famille et amis",
+      "keyword": "/coeur",
+      "text": "Bonne année ! Quelle chance de t'avoir dans ma vie. J'espère qu'on se verra souvent cette année ❤️"
+     },
+     {
+      "name": "Pour les clients",
+      "keyword": "/client",
+      "text": "Je vous souhaite une excellente année et vous remercie de votre confiance. Au plaisir de continuer à travailler avec vous."
+     },
+     {
+      "name": "Pour les collègues",
+      "keyword": "/equipe",
+      "text": "Bonne année à toute l'équipe ! Merci pour tout ce que nous avons fait ensemble. Que cette année soit belle pour chacun !"
+     },
+     {
+      "name": "Vœux en retard",
+      "keyword": "/retard",
+      "text": "Avec un peu de retard, mais de tout cœur : bonne année ! J'espère qu'elle a bien commencé."
+     }
+    ]
+   },
+   "nl": {
+    "title": "Nieuwjaarswensen",
+    "row": "Stuur de jouwe en beantwoord elke wens met één tik.",
+    "lead": "Kies wat je nodig hebt. Je kunt later elk woord veranderen.",
+    "folder": "Nieuwjaar",
+    "add": "Toevoegen aan mijn teksten",
+    "answers": [
+     {
+      "name": "Voor iedereen",
+      "keyword": "/wens",
+      "text": "Gelukkig nieuwjaar! 🎉 Ik wens je gezondheid, geluk en heel veel mooie momenten."
+     },
+     {
+      "name": "Antwoord op een wens",
+      "keyword": "/jij",
+      "text": "Dank je wel! Jij ook een heel gelukkig nieuwjaar, en de beste wensen voor je familie!"
+     },
+     {
+      "name": "Familie en vrienden",
+      "keyword": "/liefs",
+      "text": "Gelukkig nieuwjaar! Wat fijn dat jij er bent. Ik hoop dat we elkaar dit jaar vaak zien ❤️"
+     },
+     {
+      "name": "Voor klanten",
+      "keyword": "/klant",
+      "text": "De beste wensen voor het nieuwe jaar! Bedankt voor uw vertrouwen. Ik kijk uit naar onze verdere samenwerking."
+     },
+     {
+      "name": "Voor collega's",
+      "keyword": "/team",
+      "text": "Gelukkig nieuwjaar allemaal! Bedankt voor de fijne samenwerking. Op een mooi jaar samen!"
+     },
+     {
+      "name": "Late wens",
+      "keyword": "/alsnog",
+      "text": "Een beetje laat, maar van harte: gelukkig nieuwjaar! Ik hoop dat het goed begonnen is."
+     }
+    ]
+   },
+   "it": {
+    "title": "Auguri di buon anno",
+    "row": "Manda i tuoi e rispondi a tutti con un tocco.",
+    "lead": "Scegli quelli che ti servono. Potrai cambiare ogni parola più tardi.",
+    "folder": "Capodanno",
+    "add": "Aggiungi ai miei testi",
+    "answers": [
+     {
+      "name": "Per tutti",
+      "keyword": "/auguri",
+      "text": "Buon anno! 🎉 Ti auguro salute, serenità e tanti bei momenti."
+     },
+     {
+      "name": "Risposta agli auguri",
+      "keyword": "/anche",
+      "text": "Grazie mille! Buon anno anche a te e tanti auguri alla tua famiglia!"
+     },
+     {
+      "name": "Famiglia e amici",
+      "keyword": "/cuore",
+      "text": "Buon anno! Che bello averti nella mia vita. Spero che quest'anno ci vedremo spesso ❤️"
+     },
+     {
+      "name": "Per i clienti",
+      "keyword": "/clienti",
+      "text": "Le auguro un felice anno nuovo e La ringrazio per la fiducia. Sarà un piacere continuare a lavorare insieme."
+     },
+     {
+      "name": "Per i colleghi",
+      "keyword": "/team",
+      "text": "Buon anno a tutti! Grazie per il bel lavoro fatto insieme. Che sia un ottimo anno per ognuno di noi!"
+     },
+     {
+      "name": "Auguri in ritardo",
+      "keyword": "/ritardo",
+      "text": "Un po' in ritardo, ma di cuore: buon anno! Spero che sia iniziato bene."
+     }
+    ]
+   },
+   "es": {
+    "title": "Mensajes de Año Nuevo",
+    "row": "Envía el tuyo y responde a todos con un toque.",
+    "lead": "Elige los que necesites. Después puedes cambiar cada palabra.",
+    "folder": "Año Nuevo",
+    "add": "Añadir a mis textos",
+    "answers": [
+     {
+      "name": "Para todos",
+      "keyword": "/feliz",
+      "text": "¡Feliz Año Nuevo! 🎉 Te deseo salud, alegría y muchos buenos momentos."
+     },
+     {
+      "name": "Respuesta a un saludo",
+      "keyword": "/igual",
+      "text": "¡Muchas gracias! ¡Feliz Año Nuevo para ti también y un abrazo a tu familia!"
+     },
+     {
+      "name": "Familia y amigos",
+      "keyword": "/abrazo",
+      "text": "¡Feliz Año Nuevo! Qué suerte tenerte en mi vida. Ojalá nos veamos mucho este año ❤️"
+     },
+     {
+      "name": "Para clientes",
+      "keyword": "/cliente",
+      "text": "Le deseo un feliz Año Nuevo y le agradezco su confianza. Será un placer seguir trabajando con usted."
+     },
+     {
+      "name": "Para el equipo",
+      "keyword": "/equipo",
+      "text": "¡Feliz Año Nuevo a todos! Gracias por el gran trabajo en equipo. ¡Que sea un buen año para todos!"
+     },
+     {
+      "name": "Con retraso",
+      "keyword": "/tarde",
+      "text": "Llega un poco tarde, pero de corazón: ¡feliz Año Nuevo! Espero que haya empezado muy bien."
+     }
+    ]
+   },
+   "pt-BR": {
+    "title": "Mensagens de Ano Novo",
+    "row": "Envie a sua e responda a todos com um toque.",
+    "lead": "Escolha as que você quer. Depois você pode mudar cada palavra.",
+    "folder": "Ano Novo",
+    "add": "Adicionar aos meus textos",
+    "answers": [
+     {
+      "name": "Para todos",
+      "keyword": "/feliz",
+      "text": "Feliz Ano Novo! 🎉 Desejo a você muita saúde, alegria e muitos momentos bons."
+     },
+     {
+      "name": "Resposta a uma mensagem",
+      "keyword": "/voce",
+      "text": "Agradeço o carinho! Feliz Ano Novo para você também e tudo de bom para a sua família!"
+     },
+     {
+      "name": "Família e amigos",
+      "keyword": "/amor",
+      "text": "Feliz Ano Novo! Que bom ter você na minha vida. Espero que a gente se veja muito este ano ❤️"
+     },
+     {
+      "name": "Para clientes",
+      "keyword": "/cliente",
+      "text": "Feliz Ano Novo! Agradeço a sua confiança. Será um prazer continuar trabalhando com você."
+     },
+     {
+      "name": "Para a equipe",
+      "keyword": "/equipe",
+      "text": "Feliz Ano Novo a todos! Foi muito bom trabalhar com vocês. Que seja um ótimo ano para todos nós!"
+     },
+     {
+      "name": "Com atraso",
+      "keyword": "/atraso",
+      "text": "Com um pouco de atraso, mas de coração: feliz Ano Novo! Espero que tenha começado muito bem."
+     }
+    ]
+   },
+   "pt-PT": {
+    "title": "Votos de Ano Novo",
+    "row": "Envie os seus e responda a todos com um toque.",
+    "lead": "Escolha os que quer. Mais tarde pode mudar cada palavra.",
+    "folder": "Ano Novo",
+    "add": "Adicionar aos meus modelos",
+    "answers": [
+     {
+      "name": "Para todos",
+      "keyword": "/feliz",
+      "text": "Feliz Ano Novo! 🎉 Desejo-te muita saúde, alegria e muitos bons momentos."
+     },
+     {
+      "name": "Resposta aos votos",
+      "keyword": "/igual",
+      "text": "Agradeço imenso! Feliz Ano Novo também para ti e tudo de bom para a tua família!"
+     },
+     {
+      "name": "Família e amigos",
+      "keyword": "/carinho",
+      "text": "Feliz Ano Novo! Que bom é ter-te na minha vida. Espero que nos vejamos muitas vezes este ano ❤️"
+     },
+     {
+      "name": "Para clientes",
+      "keyword": "/cliente",
+      "text": "Desejo-lhe um feliz Ano Novo e agradeço a sua confiança. Será um prazer continuar a trabalhar consigo."
+     },
+     {
+      "name": "Para a equipa",
+      "keyword": "/equipa",
+      "text": "Feliz Ano Novo a todos! Foi muito bom trabalhar convosco. Que seja um ótimo ano para todos nós!"
+     },
+     {
+      "name": "Com atraso",
+      "keyword": "/atraso",
+      "text": "Com algum atraso, mas de coração: feliz Ano Novo! Espero que tenha começado muito bem."
+     }
+    ]
+   },
+   "ja": {
+    "title": "新年のあいさつ",
+    "row": "送るのも、お返事も、ワンタップで。",
+    "lead": "使うものを選んでください。文章はあとから自由に変えられます。",
+    "folder": "新年",
+    "add": "マイ定型文に追加",
+    "answers": [
+     {
+      "name": "みなさんへ",
+      "keyword": "/shinnen",
+      "text": "あけましておめでとうございます🎉 今年もよろしくお願いします。"
+     },
+     {
+      "name": "お返事",
+      "keyword": "/henji",
+      "text": "ありがとうございます！今年もどうぞよろしくお願いします。良い一年になりますように。"
+     },
+     {
+      "name": "家族・友だちへ",
+      "keyword": "/akeome",
+      "text": "あけましておめでとう！今年もよろしくね。たくさん会えるとうれしいな❤️"
+     },
+     {
+      "name": "お客様へ",
+      "keyword": "/okyaku",
+      "text": "新年あけましておめでとうございます。旧年中は大変お世話になりました。本年もどうぞよろしくお願いいたします。"
+     },
+     {
+      "name": "職場の方へ",
+      "keyword": "/shokuba",
+      "text": "あけましておめでとうございます。昨年は大変お世話になりました。今年もよろしくお願いいたします。"
+     },
+     {
+      "name": "遅れたごあいさつ",
+      "keyword": "/osoku",
+      "text": "ごあいさつが遅くなりました。本年もどうぞよろしくお願いいたします。良い一年になりますように。"
+     }
+    ]
+   },
+   "ko": {
+    "title": "새해 인사",
+    "row": "보내는 인사도, 받은 인사에 하는 답장도 탭 한 번.",
+    "lead": "필요한 문구를 고르세요. 나중에 얼마든지 바꿀 수 있어요.",
+    "folder": "새해",
+    "add": "내 상용구에 추가",
+    "answers": [
+     {
+      "name": "모두에게",
+      "keyword": "/saehae",
+      "text": "새해 복 많이 받으세요! 🎉 올 한 해도 건강하고 좋은 일만 가득하시길 바랍니다."
+     },
+     {
+      "name": "답장",
+      "keyword": "/dapjang",
+      "text": "감사합니다! 새해 복 많이 받으시고, 가족분들 모두 건강하세요."
+     },
+     {
+      "name": "가족과 친구에게",
+      "keyword": "/chingu",
+      "text": "새해 복 많이 받아! 네가 있어서 늘 든든해. 올해는 더 자주 보자 ❤️"
+     },
+     {
+      "name": "고객님께",
+      "keyword": "/gogaek",
+      "text": "새해 복 많이 받으세요. 지난 한 해 보내 주신 믿음에 깊이 감사드립니다. 올해도 잘 부탁드립니다."
+     },
+     {
+      "name": "직장 동료에게",
+      "keyword": "/dongryo",
+      "text": "새해 복 많이 받으세요! 지난 한 해 함께해 주셔서 감사했습니다. 올해도 잘 부탁드립니다."
+     },
+     {
+      "name": "늦은 인사",
+      "keyword": "/neujeun",
+      "text": "인사가 조금 늦었습니다. 새해 복 많이 받으시고, 올 한 해 뜻하신 일 모두 이루시길 바랍니다."
+     }
+    ]
+   },
+   "zh-Hant": {
+    "title": "新年祝福",
+    "row": "傳出祝福、回覆祝賀，都只要點一下。",
+    "lead": "選擇你要的，之後每個字都可以修改。",
+    "folder": "新年",
+    "add": "加入我的常用文字",
+    "answers": [
+     {
+      "name": "給大家",
+      "keyword": "/happy",
+      "text": "新年快樂！🎉 祝你身體健康、平安喜樂，新的一年一切順利。"
+     },
+     {
+      "name": "回覆祝賀",
+      "keyword": "/you",
+      "text": "謝謝你！也祝你和家人新年快樂、平安健康！"
+     },
+     {
+      "name": "給家人和好友",
+      "keyword": "/friend",
+      "text": "新年快樂！有你真好，希望今年可以常常見面 ❤️"
+     },
+     {
+      "name": "給客戶",
+      "keyword": "/client",
+      "text": "祝您新年快樂！感謝您過去一年的支持與信任，期待新的一年繼續為您服務。"
+     },
+     {
+      "name": "給同事",
+      "keyword": "/team",
+      "text": "新年快樂！謝謝大家這一年的努力與幫忙，新的一年一起加油！"
+     },
+     {
+      "name": "晚到的祝福",
+      "keyword": "/sorry",
+      "text": "祝福來得有點晚，但心意不減：新年快樂！希望你的新年有個好開始。"
+     }
+    ]
+   },
+   "zh-Hans": {
+    "title": "新年祝福",
+    "row": "发祝福、回祝福，都只要点一下。",
+    "lead": "选择你要的，之后每个字都能改。",
+    "folder": "新年",
+    "add": "添加到我的快捷短语",
+    "answers": [
+     {
+      "name": "给大家",
+      "keyword": "/xinnian",
+      "text": "新年快乐！🎉 祝你身体健康，平安喜乐，新的一年一切顺利。"
+     },
+     {
+      "name": "回复祝福",
+      "keyword": "/huifu",
+      "text": "谢谢你！也祝你和家人新年快乐，平安健康！"
+     },
+     {
+      "name": "给家人和好友",
+      "keyword": "/haoyou",
+      "text": "新年快乐！有你真好，希望今年能常常见面 ❤️"
+     },
+     {
+      "name": "给客户",
+      "keyword": "/kehu",
+      "text": "祝您新年快乐！感谢您过去一年的支持与信任，期待新的一年继续为您服务。"
+     },
+     {
+      "name": "给同事",
+      "keyword": "/tongshi",
+      "text": "新年快乐！谢谢大家这一年的付出和帮助，新的一年一起加油！"
+     },
+     {
+      "name": "迟到的祝福",
+      "keyword": "/wandao",
+      "text": "祝福来得有点晚，但心意不减：新年快乐！愿你的新年有个好开头。"
+     }
+    ]
+   },
+   "ru": {
+    "title": "Новогодние поздравления",
+    "row": "Отправьте своё и ответьте каждому одним касанием.",
+    "lead": "Выберите нужные. Потом можно изменить каждое слово.",
+    "folder": "Новый год",
+    "add": "Добавить в мои шаблоны",
+    "answers": [
+     {
+      "name": "Всем",
+      "keyword": "/праздник",
+      "text": "С Новым годом! 🎉 Желаю здоровья, радости и много счастливых моментов!"
+     },
+     {
+      "name": "Ответ на поздравление",
+      "keyword": "/взаимно",
+      "text": "Спасибо большое! И вас с Новым годом! Всего самого доброго вам и вашей семье!"
+     },
+     {
+      "name": "Родным и друзьям",
+      "keyword": "/родным",
+      "text": "С Новым годом! Как хорошо, что ты у меня есть. Пусть в этом году мы видимся чаще ❤️"
+     },
+     {
+      "name": "Клиентам",
+      "keyword": "/клиентам",
+      "text": "С Новым годом! Благодарю вас за доверие. Надеюсь на дальнейшее сотрудничество и желаю вам удачного года."
+     },
+     {
+      "name": "Коллегам",
+      "keyword": "/коллегам",
+      "text": "С Новым годом, коллеги! Спасибо за отличную работу. Пусть этот год будет удачным для всех нас!"
+     },
+     {
+      "name": "С опозданием",
+      "keyword": "/поздно",
+      "text": "Немного с опозданием, но от души: с Новым годом! Надеюсь, он начался хорошо."
+     }
+    ]
+   },
+   "uk": {
+    "title": "Новорічні привітання",
+    "row": "Надішліть своє й відповідайте кожному одним дотиком.",
+    "lead": "Виберіть потрібні. Потім можна змінити кожне слово.",
+    "folder": "Новий рік",
+    "add": "Додати до моїх шаблонів",
+    "answers": [
+     {
+      "name": "Усім",
+      "keyword": "/свято",
+      "text": "З Новим роком! 🎉 Бажаю здоров’я, миру, радості та багато щасливих моментів!"
+     },
+     {
+      "name": "Відповідь на привітання",
+      "keyword": "/навзаєм",
+      "text": "Щиро дякую! І вас із Новим роком! Усього найкращого вам і вашій родині!"
+     },
+     {
+      "name": "Рідним і друзям",
+      "keyword": "/рідним",
+      "text": "З Новим роком! Як добре, що ти в мене є. Нехай цього року ми бачимося частіше ❤️"
+     },
+     {
+      "name": "Клієнтам",
+      "keyword": "/клієнтам",
+      "text": "З Новим роком! Дякую вам за довіру. Сподіваюся на подальшу співпрацю та бажаю вам успішного року."
+     },
+     {
+      "name": "Колегам",
+      "keyword": "/колегам",
+      "text": "З Новим роком, колеги! Дякую за чудову роботу. Нехай цей рік буде вдалим для всіх нас!"
+     },
+     {
+      "name": "Із запізненням",
+      "keyword": "/пізно",
+      "text": "Трохи із запізненням, але від щирого серця: з Новим роком! Сподіваюся, він почався добре."
+     }
+    ]
+   },
+   "el": {
+    "title": "Ευχές για τη νέα χρονιά",
+    "row": "Στείλτε τις δικές σας και απαντήστε σε όλους με ένα άγγιγμα.",
+    "lead": "Επιλέξτε όσες θέλετε. Μπορείτε να αλλάξετε κάθε λέξη αργότερα.",
+    "folder": "Νέα χρονιά",
+    "add": "Προσθήκη στα πρότυπά μου",
+    "answers": [
+     {
+      "name": "Για όλους",
+      "keyword": "/χρονια",
+      "text": "Καλή χρονιά! 🎉 Σου εύχομαι υγεία, χαρά και πολλές όμορφες στιγμές."
+     },
+     {
+      "name": "Απάντηση σε ευχές",
+      "keyword": "/επισης",
+      "text": "Σε ευχαριστώ πολύ! Καλή χρονιά και σε εσένα, με υγεία για όλη την οικογένεια!"
+     },
+     {
+      "name": "Οικογένεια και φίλοι",
+      "keyword": "/αγαπη",
+      "text": "Καλή χρονιά! Χαίρομαι που σε έχω στη ζωή μου. Ελπίζω φέτος να βλεπόμαστε συχνά ❤️"
+     },
+     {
+      "name": "Για πελάτες",
+      "keyword": "/πελατες",
+      "text": "Σας εύχομαι καλή χρονιά και σας ευχαριστώ για την εμπιστοσύνη σας. Ανυπομονώ να συνεχίσουμε τη συνεργασία μας."
+     },
+     {
+      "name": "Για συναδέλφους",
+      "keyword": "/ομαδα",
+      "text": "Καλή χρονιά σε όλους! Ευχαριστώ για την υπέροχη συνεργασία. Να είναι μια καλή χρονιά για όλους μας!"
+     },
+     {
+      "name": "Με καθυστέρηση",
+      "keyword": "/καθυστερ",
+      "text": "Λίγο καθυστερημένα, αλλά με όλη μου την καρδιά: καλή χρονιά! Ελπίζω να ξεκίνησε όμορφα."
+     }
+    ]
+   },
+   "ar": {
+    "title": "تهاني العام الجديد",
+    "row": "أرسل تهنئتك ورد على الجميع بضغطة واحدة.",
+    "lead": "اختر ما تريده. يمكنك تغيير كل كلمة لاحقًا.",
+    "folder": "العام الجديد",
+    "add": "إضافة إلى نصوصي الجاهزة",
+    "answers": [
+     {
+      "name": "للجميع",
+      "keyword": "/تهنئة",
+      "text": "كل عام وأنتم بخير! 🎉 أتمنى لكم سنة مليئة بالصحة والسعادة واللحظات الجميلة."
+     },
+     {
+      "name": "رد على تهنئة",
+      "keyword": "/بخير",
+      "text": "شكرًا جزيلًا! وأنتم بخير، أتمنى لكم ولعائلتكم عامًا سعيدًا."
+     },
+     {
+      "name": "للعائلة والأصدقاء",
+      "keyword": "/عائلة",
+      "text": "كل عام وأنتم بخير! وجودكم في حياتي نعمة، وأتمنى أن نلتقي كثيرًا هذا العام ❤️"
+     },
+     {
+      "name": "للعملاء",
+      "keyword": "/عملاء",
+      "text": "كل عام وأنتم بخير. شكرًا لثقتكم، ونتطلع إلى مواصلة العمل معكم في العام الجديد."
+     },
+     {
+      "name": "للزملاء",
+      "keyword": "/زملاء",
+      "text": "كل عام وأنتم بخير جميعًا! شكرًا على العمل الرائع معًا، وأتمنى لنا جميعًا عامًا موفقًا."
+     },
+     {
+      "name": "تهنئة متأخرة",
+      "keyword": "/متأخر",
+      "text": "متأخرة قليلًا ولكن من القلب: كل عام وأنتم بخير! أتمنى أن يكون العام قد بدأ بداية جميلة."
+     }
+    ]
+   },
+   "th": {
+    "title": "คำอวยพรปีใหม่",
+    "row": "ส่งของคุณและตอบทุกคนได้ด้วยการแตะครั้งเดียว",
+    "lead": "เลือกข้อความที่ต้องการ แก้ไขทุกคำได้ภายหลัง",
+    "folder": "ปีใหม่",
+    "add": "เพิ่มในข้อความของฉัน",
+    "answers": [
+     {
+      "name": "สำหรับทุกคน",
+      "keyword": "/sawasdee",
+      "text": "สวัสดีปีใหม่ 🎉 ขอให้มีสุขภาพแข็งแรง มีความสุข และพบเจอแต่สิ่งดี ๆ ตลอดปี"
+     },
+     {
+      "name": "ตอบคำอวยพร",
+      "keyword": "/khopkhun",
+      "text": "ขอบคุณมาก ๆ สวัสดีปีใหม่เช่นกัน ขอให้คุณและครอบครัวมีความสุขตลอดปี"
+     },
+     {
+      "name": "ครอบครัวและเพื่อน",
+      "keyword": "/phuean",
+      "text": "สวัสดีปีใหม่ ดีใจที่มีเธออยู่ในชีวิต ปีนี้มาเจอกันบ่อย ๆ นะ ❤️"
+     },
+     {
+      "name": "สำหรับลูกค้า",
+      "keyword": "/lukkha",
+      "text": "สวัสดีปีใหม่ ขอบคุณที่ไว้วางใจเราตลอดปีที่ผ่านมา หวังว่าจะได้ดูแลคุณต่อไปในปีนี้"
+     },
+     {
+      "name": "สำหรับเพื่อนร่วมงาน",
+      "keyword": "/team",
+      "text": "สวัสดีปีใหม่ทุกคน ขอบคุณที่ช่วยกันทำงานอย่างเต็มที่ ขอให้ปีนี้เป็นปีที่ดีของพวกเราทุกคน"
+     },
+     {
+      "name": "อวยพรช้าไปนิด",
+      "keyword": "/chaa",
+      "text": "อวยพรช้าไปนิดแต่จากใจจริง สวัสดีปีใหม่ หวังว่าปีนี้จะเริ่มต้นอย่างสวยงาม"
+     }
+    ]
+   },
+   "tr": {
+    "title": "Yeni yıl mesajları",
+    "row": "Mesajınızı gönderin, herkese tek dokunuşla yanıt verin.",
+    "lead": "İstediklerinizi seçin. Sonradan her kelimesini değiştirebilirsiniz.",
+    "folder": "Yeni yıl",
+    "add": "Hazır metinlerime ekle",
+    "answers": [
+     {
+      "name": "Herkese",
+      "keyword": "/yeniyil",
+      "text": "Mutlu yıllar! 🎉 Yeni yılın sağlık, mutluluk ve güzel anlar getirmesini dilerim."
+     },
+     {
+      "name": "Kutlamaya yanıt",
+      "keyword": "/sanada",
+      "text": "Çok teşekkür ederim! Sana ve ailene de mutlu, sağlıklı bir yıl dilerim!"
+     },
+     {
+      "name": "Aile ve dostlara",
+      "keyword": "/sevgi",
+      "text": "Mutlu yıllar! İyi ki hayatımdasın. Umarım bu yıl sık sık görüşürüz ❤️"
+     },
+     {
+      "name": "Müşterilere",
+      "keyword": "/musteri",
+      "text": "Yeni yılınızı kutlar, güveniniz için teşekkür ederim. Yeni yılda da sizinle çalışmayı dört gözle bekliyorum."
+     },
+     {
+      "name": "İş arkadaşlarına",
+      "keyword": "/ekip",
+      "text": "Herkese mutlu yıllar! Birlikte çıkardığımız güzel işler için teşekkürler. Hepimiz için güzel bir yıl olsun!"
+     },
+     {
+      "name": "Geç kalan kutlama",
+      "keyword": "/gec",
+      "text": "Biraz geç oldu ama içten: mutlu yıllar! Umarım yeni yıl güzel başlamıştır."
+     }
+    ]
+   },
+   "pl": {
+    "title": "Życzenia noworoczne",
+    "row": "Wyślij swoje i odpowiedz każdemu jednym stuknięciem.",
+    "lead": "Wybierz te, które chcesz. Później możesz zmienić każde słowo.",
+    "folder": "Nowy Rok",
+    "add": "Dodaj do moich szablonów",
+    "answers": [
+     {
+      "name": "Dla wszystkich",
+      "keyword": "/zyczenia",
+      "text": "Szczęśliwego Nowego Roku! 🎉 Dużo zdrowia, radości i wielu pięknych chwil!"
+     },
+     {
+      "name": "Odpowiedź na życzenia",
+      "keyword": "/nawzajem",
+      "text": "Bardzo dziękuję! Nawzajem, szczęśliwego Nowego Roku dla Ciebie i całej rodziny!"
+     },
+     {
+      "name": "Rodzina i przyjaciele",
+      "keyword": "/bliscy",
+      "text": "Szczęśliwego Nowego Roku! Dobrze, że jesteś. Mam nadzieję, że w tym roku będziemy się często widywać ❤️"
+     },
+     {
+      "name": "Dla klientów",
+      "keyword": "/klienci",
+      "text": "Szczęśliwego Nowego Roku! Dziękuję za zaufanie i liczę na dalszą dobrą współpracę."
+     },
+     {
+      "name": "Dla zespołu",
+      "keyword": "/zespol",
+      "text": "Szczęśliwego Nowego Roku dla wszystkich! Dziękuję za świetną wspólną pracę. Oby to był dobry rok dla nas wszystkich!"
+     },
+     {
+      "name": "Spóźnione życzenia",
+      "keyword": "/spoznione",
+      "text": "Trochę spóźnione, ale szczere życzenia: szczęśliwego Nowego Roku! Mam nadzieję, że dobrze się zaczął."
+     }
+    ]
+   },
+   "cs": {
+    "title": "Novoroční přání",
+    "row": "Pošlete své a odpovězte každému jedním klepnutím.",
+    "lead": "Vyberte si, co chcete. Každé slovo můžete později změnit.",
+    "folder": "Nový rok",
+    "add": "Přidat k mým šablonám",
+    "answers": [
+     {
+      "name": "Pro všechny",
+      "keyword": "/prani",
+      "text": "Šťastný nový rok! 🎉 Přeji hodně zdraví, radosti a krásných chvil."
+     },
+     {
+      "name": "Odpověď na přání",
+      "keyword": "/tobe",
+      "text": "Moc děkuji! I tobě šťastný nový rok a všechno nejlepší celé rodině!"
+     },
+     {
+      "name": "Rodina a přátelé",
+      "keyword": "/laska",
+      "text": "Šťastný nový rok! Je skvělé, že tě mám. Doufám, že se letos budeme často vídat ❤️"
+     },
+     {
+      "name": "Pro zákazníky",
+      "keyword": "/zakaznik",
+      "text": "Přeji vám šťastný nový rok a děkuji za vaši důvěru. Těším se na další spolupráci."
+     },
+     {
+      "name": "Pro kolegy",
+      "keyword": "/tym",
+      "text": "Šťastný nový rok všem! Děkuji za skvělou spolupráci. Ať je to dobrý rok pro nás všechny!"
+     },
+     {
+      "name": "Opožděné přání",
+      "keyword": "/pozde",
+      "text": "Trochu opožděně, ale od srdce: šťastný nový rok! Doufám, že začal dobře."
+     }
+    ]
+   },
+   "hu": {
+    "title": "Újévi jókívánságok",
+    "row": "Küldje el a sajátját, és válaszoljon mindenkinek egy koppintással.",
+    "lead": "Válassza ki, amelyik kell. Később minden szavát átírhatja.",
+    "folder": "Újév",
+    "add": "Hozzáadás a sablonjaimhoz",
+    "answers": [
+     {
+      "name": "Mindenkinek",
+      "keyword": "/buek",
+      "text": "Boldog új évet! 🎉 Jó egészséget, sok örömet és rengeteg szép pillanatot kívánok!"
+     },
+     {
+      "name": "Válasz jókívánságra",
+      "keyword": "/neked",
+      "text": "Nagyon köszönöm! Neked is boldog új évet, és minden jót a családodnak!"
+     },
+     {
+      "name": "Családnak, barátoknak",
+      "keyword": "/szeretet",
+      "text": "Boldog új évet! Örülök, hogy vagy nekem. Remélem, idén sokat találkozunk ❤️"
+     },
+     {
+      "name": "Ügyfeleknek",
+      "keyword": "/ugyfel",
+      "text": "Boldog új évet kívánok! Köszönöm a bizalmát, és bízom a további jó együttműködésben."
+     },
+     {
+      "name": "Kollégáknak",
+      "keyword": "/csapat",
+      "text": "Boldog új évet mindenkinek! Köszönöm a remek közös munkát. Legyen ez jó év mindannyiunknak!"
+     },
+     {
+      "name": "Megkésett jókívánság",
+      "keyword": "/keson",
+      "text": "Kicsit megkésve, de szívből: boldog új évet! Remélem, jól indult."
+     }
+    ]
+   },
+   "ro": {
+    "title": "Urări de Anul Nou",
+    "row": "Trimite urarea ta și răspunde tuturor cu o singură atingere.",
+    "lead": "Alege ce îți trebuie. Poți schimba fiecare cuvânt mai târziu.",
+    "folder": "Anul Nou",
+    "add": "Adaugă la șabloanele mele",
+    "answers": [
+     {
+      "name": "Pentru toți",
+      "keyword": "/urare",
+      "text": "La mulți ani! 🎉 Îți doresc un an nou cu sănătate, bucurie și multe momente frumoase."
+     },
+     {
+      "name": "Răspuns la urări",
+      "keyword": "/sitie",
+      "text": "Mulțumesc mult! La mulți ani și ție, și toate cele bune familiei tale!"
+     },
+     {
+      "name": "Familie și prieteni",
+      "keyword": "/drag",
+      "text": "La mulți ani! Mă bucur că te am în viața mea. Sper să ne vedem des anul acesta ❤️"
+     },
+     {
+      "name": "Pentru clienți",
+      "keyword": "/clienti",
+      "text": "Vă doresc un an nou fericit și vă mulțumesc pentru încredere. Aștept cu plăcere să colaborăm în continuare."
+     },
+     {
+      "name": "Pentru colegi",
+      "keyword": "/echipa",
+      "text": "La mulți ani tuturor! Mulțumesc pentru tot ce am realizat împreună. Să fie un an bun pentru noi toți!"
+     },
+     {
+      "name": "Urare întârziată",
+      "keyword": "/tarziu",
+      "text": "Cu puțină întârziere, dar din inimă: la mulți ani! Sper că anul a început bine."
+     }
+    ]
+   },
+   "fi": {
+    "title": "Uudenvuoden toivotukset",
+    "row": "Lähetä omasi ja vastaa kaikille yhdellä napautuksella.",
+    "lead": "Valitse haluamasi. Voit muuttaa jokaista sanaa myöhemmin.",
+    "folder": "Uusivuosi",
+    "add": "Lisää tekstipohjiini",
+    "answers": [
+     {
+      "name": "Kaikille",
+      "keyword": "/uusivuosi",
+      "text": "Hyvää uutta vuotta! 🎉 Toivon sinulle terveyttä, iloa ja monta hyvää hetkeä."
+     },
+     {
+      "name": "Vastaus toivotukseen",
+      "keyword": "/samoin",
+      "text": "Kiitos paljon! Hyvää uutta vuotta myös sinulle ja perheellesi!"
+     },
+     {
+      "name": "Perheelle ja ystäville",
+      "keyword": "/rakas",
+      "text": "Hyvää uutta vuotta! Ihanaa, että olet elämässäni. Toivottavasti nähdään tänä vuonna usein ❤️"
+     },
+     {
+      "name": "Asiakkaille",
+      "keyword": "/asiakas",
+      "text": "Hyvää uutta vuotta! Kiitos luottamuksestasi. Odotan innolla yhteistyömme jatkumista."
+     },
+     {
+      "name": "Työkavereille",
+      "keyword": "/tiimi",
+      "text": "Hyvää uutta vuotta kaikille! Kiitos hyvästä yhteistyöstä. Tehdään tästä hyvä vuosi!"
+     },
+     {
+      "name": "Myöhässä",
+      "keyword": "/myohassa",
+      "text": "Vähän myöhässä mutta sydämestä: hyvää uutta vuotta! Toivottavasti se on alkanut hyvin."
+     }
+    ]
+   },
+   "sv": {
+    "title": "Nyårshälsningar",
+    "row": "Skicka din och svara alla med ett tryck.",
+    "lead": "Välj de du vill ha. Du kan ändra varje ord senare.",
+    "folder": "Nyår",
+    "add": "Lägg till i mina textsnuttar",
+    "answers": [
+     {
+      "name": "Till alla",
+      "keyword": "/nyar",
+      "text": "Gott nytt år! 🎉 Jag önskar dig hälsa, glädje och många fina stunder."
+     },
+     {
+      "name": "Svar på en hälsning",
+      "keyword": "/detsamma",
+      "text": "Tack så mycket! Gott nytt år till dig också, och hälsa familjen!"
+     },
+     {
+      "name": "Familj och vänner",
+      "keyword": "/kram",
+      "text": "Gott nytt år! Så fint att ha dig i mitt liv. Hoppas att vi ses ofta i år ❤️"
+     },
+     {
+      "name": "Till kunder",
+      "keyword": "/kund",
+      "text": "Gott nytt år! Tack för ditt förtroende. Jag ser fram emot ett fortsatt gott samarbete."
+     },
+     {
+      "name": "Till kollegor",
+      "keyword": "/team",
+      "text": "Gott nytt år allihop! Tack för ett fint samarbete. Nu gör vi det här till ett bra år!"
+     },
+     {
+      "name": "En sen hälsning",
+      "keyword": "/sent",
+      "text": "Lite sent, men från hjärtat: gott nytt år! Hoppas att det har börjat bra."
+     }
+    ]
+   },
+   "da": {
+    "title": "Nytårshilsner",
+    "row": "Send din, og svar alle med ét tryk.",
+    "lead": "Vælg dem, du vil have. Du kan ændre hvert ord senere.",
+    "folder": "Nytår",
+    "add": "Føj til mine standardtekster",
+    "answers": [
+     {
+      "name": "Til alle",
+      "keyword": "/nytaar",
+      "text": "Godt nytår! 🎉 Jeg ønsker dig et godt helbred, masser af glæde og mange gode stunder."
+     },
+     {
+      "name": "Svar på en hilsen",
+      "keyword": "/lige",
+      "text": "Mange tak! Godt nytår til dig også, og hils familien!"
+     },
+     {
+      "name": "Familie og venner",
+      "keyword": "/kram",
+      "text": "Godt nytår! Hvor er det dejligt at have dig i mit liv. Jeg håber, vi ses en masse i år ❤️"
+     },
+     {
+      "name": "Til kunder",
+      "keyword": "/kunde",
+      "text": "Godt nytår! Tak for din tillid. Jeg glæder mig til det fortsatte samarbejde."
+     },
+     {
+      "name": "Til kolleger",
+      "keyword": "/team",
+      "text": "Godt nytår, alle sammen! Tak for det gode samarbejde. Lad os få et godt år sammen!"
+     },
+     {
+      "name": "En sen hilsen",
+      "keyword": "/sent",
+      "text": "Lidt sent, men fra hjertet: godt nytår! Jeg håber, det er begyndt godt."
+     }
+    ]
+   },
+   "nb": {
+    "title": "Nyttårshilsener",
+    "row": "Send din og svar alle med ett trykk.",
+    "lead": "Velg de du vil ha. Du kan endre hvert ord senere.",
+    "folder": "Nyttår",
+    "add": "Legg til i tekstsnuttene mine",
+    "answers": [
+     {
+      "name": "Til alle",
+      "keyword": "/nyttar",
+      "text": "Godt nytt år! 🎉 Jeg ønsker deg god helse, mye glede og mange fine stunder."
+     },
+     {
+      "name": "Svar på en hilsen",
+      "keyword": "/like",
+      "text": "Tusen takk! Godt nytt år til deg også, og hils familien!"
+     },
+     {
+      "name": "Familie og venner",
+      "keyword": "/klem",
+      "text": "Godt nytt år! Så fint å ha deg i livet mitt. Håper vi ses ofte i år ❤️"
+     },
+     {
+      "name": "Til kunder",
+      "keyword": "/kunde",
+      "text": "Godt nytt år! Takk for tilliten. Jeg ser frem til et fortsatt godt samarbeid."
+     },
+     {
+      "name": "Til kolleger",
+      "keyword": "/team",
+      "text": "Godt nytt år, alle sammen! Takk for et fint samarbeid. La oss få et godt år sammen!"
+     },
+     {
+      "name": "En sen hilsen",
+      "keyword": "/sent",
+      "text": "Litt sent, men fra hjertet: godt nytt år! Håper det har begynt bra."
+     }
+    ]
+   },
+   "id": {
+    "title": "Ucapan Tahun Baru",
+    "row": "Kirim ucapan Anda dan balas semua orang dengan sekali ketuk.",
+    "lead": "Pilih yang Anda inginkan. Setiap kata bisa diubah nanti.",
+    "folder": "Tahun Baru",
+    "add": "Tambahkan ke template saya",
+    "answers": [
+     {
+      "name": "Untuk semua",
+      "keyword": "/ucapan",
+      "text": "Selamat Tahun Baru! 🎉 Semoga selalu sehat, bahagia, dan penuh momen indah."
+     },
+     {
+      "name": "Balasan ucapan",
+      "keyword": "/sama",
+      "text": "Terima kasih banyak! Selamat Tahun Baru juga untukmu dan keluarga!"
+     },
+     {
+      "name": "Keluarga dan teman",
+      "keyword": "/sayang",
+      "text": "Selamat Tahun Baru! Senang sekali ada kamu dalam hidupku. Semoga tahun ini kita sering bertemu ❤️"
+     },
+     {
+      "name": "Untuk pelanggan",
+      "keyword": "/pelanggan",
+      "text": "Selamat Tahun Baru! Terima kasih atas kepercayaan Anda. Semoga kerja sama kita terus berlanjut."
+     },
+     {
+      "name": "Untuk rekan kerja",
+      "keyword": "/tim",
+      "text": "Selamat Tahun Baru, semuanya! Terima kasih atas kerja sama yang hebat. Semoga ini tahun yang baik untuk kita semua!"
+     },
+     {
+      "name": "Ucapan terlambat",
+      "keyword": "/telat",
+      "text": "Agak terlambat, tetapi tulus: Selamat Tahun Baru! Semoga awal tahunmu menyenangkan."
+     }
+    ]
+   },
+   "vi": {
+    "title": "Lời chúc năm mới",
+    "row": "Gửi lời chúc của bạn và đáp lại mọi người chỉ với một chạm.",
+    "lead": "Chọn lời chúc bạn muốn. Sau này bạn có thể sửa từng chữ.",
+    "folder": "Năm mới",
+    "add": "Thêm vào văn bản mẫu của tôi",
+    "answers": [
+     {
+      "name": "Cho mọi người",
+      "keyword": "/chuc",
+      "text": "Chúc mừng năm mới! 🎉 Chúc bạn nhiều sức khỏe, niềm vui và thật nhiều khoảnh khắc đẹp."
+     },
+     {
+      "name": "Đáp lại lời chúc",
+      "keyword": "/cungvay",
+      "text": "Cảm ơn bạn nhiều! Chúc bạn và gia đình năm mới vui vẻ, bình an!"
+     },
+     {
+      "name": "Gia đình và bạn bè",
+      "keyword": "/thuong",
+      "text": "Chúc mừng năm mới! Thật vui vì có bạn trong đời. Mong năm nay mình gặp nhau thường xuyên ❤️"
+     },
+     {
+      "name": "Cho khách hàng",
+      "keyword": "/khach",
+      "text": "Chúc mừng năm mới! Cảm ơn anh/chị đã tin tưởng. Rất mong được tiếp tục đồng hành cùng anh/chị."
+     },
+     {
+      "name": "Cho đồng nghiệp",
+      "keyword": "/dongdoi",
+      "text": "Chúc mừng năm mới cả nhà! Cảm ơn mọi người đã cùng nhau làm việc thật tốt. Chúc chúng ta một năm thuận lợi!"
+     },
+     {
+      "name": "Lời chúc muộn",
+      "keyword": "/muon",
+      "text": "Hơi muộn một chút nhưng rất chân thành: chúc mừng năm mới! Mong năm của bạn đã khởi đầu thật tốt."
+     }
+    ]
+   }
+  }
+ }
+]
