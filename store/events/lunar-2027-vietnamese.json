@@ -1,0 +1,22 @@
+{
+ "reference": "Lunar New Year 2027 wishes, Vietnamese",
+ "badge": "SPECIAL_EVENT",
+ "link": "slashtype://wishes",
+ "purpose": "ATTRACT_NEW_USERS",
+ "primary": "vi",
+ "places": [
+  "VNM"
+ ],
+ "shown": "2027-01-24T00:00:00Z",
+ "starts": "2027-01-30T00:00:00Z",
+ "ends": "2027-02-20T00:00:00Z",
+ "card": "lunar-2027-card.jpg",
+ "page": "lunar-2027-page.jpg",
+ "words": {
+  "vi": [
+   "Lời chúc Tết soạn sẵn",
+   "Chúc Tết và đáp lại mọi người chỉ với một chạm",
+   "Sáu lời chúc Tết cho gia đình, ông bà, khách hàng và đồng nghiệp. Thêm vào ứng dụng rồi gửi từ bàn phím bằng một chạm."
+  ]
+ }
+}

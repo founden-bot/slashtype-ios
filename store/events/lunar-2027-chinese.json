@@ -1,0 +1,29 @@
+{
+ "reference": "Lunar New Year 2027 wishes, Chinese",
+ "badge": "SPECIAL_EVENT",
+ "link": "slashtype://wishes",
+ "purpose": "ATTRACT_NEW_USERS",
+ "primary": "zh-Hant",
+ "places": [
+  "TWN",
+  "HKG",
+  "MAC"
+ ],
+ "shown": "2027-01-24T00:00:00Z",
+ "starts": "2027-01-30T00:00:00Z",
+ "ends": "2027-02-20T00:00:00Z",
+ "card": "lunar-2027-card.jpg",
+ "page": "lunar-2027-page.jpg",
+ "words": {
+  "zh-Hant": [
+   "農曆新年拜年祝福",
+   "六則春節祝福，拜年、回覆都只要點一下",
+   "給家人、長輩、客戶和同事的農曆新年祝福都準備好了。加入 App 後，在任何聊天中用鍵盤點一下就能送出，也能馬上回覆收到的祝賀。"
+  ],
+  "zh-Hans": [
+   "春节拜年祝福语",
+   "六条春节祝福，拜年、回复都只要点一下",
+   "给家人、长辈、客户和同事的春节祝福都准备好了。加入 App 后，在任何聊天里用键盘点一下就能发出，也能马上回复收到的祝福。"
+  ]
+ }
+}

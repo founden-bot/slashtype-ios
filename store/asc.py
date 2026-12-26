@@ -197,7 +197,8 @@ def promote(on=None):
     print("promoted purchase", call("GET", f"v1/promotedPurchases/{held[0]['id']}")["data"]["attributes"], "picture", [i["attributes"].get("state") for i in call("GET", f"v2/inAppPurchases/{p}/images")["data"]])
 
 def event(name, send=None):
-    """A card in the App Store's search and on the store page for what the app has for a while, its words in the languages of its places."""
+    """A card in the App Store's search and on the store page for what the app has for a while, its words in the languages of its places.
+    One card per language area: a phone in any other language shows the card's primary one. Apple shows five at once."""
     folder = os.path.join(HERE, "events"); e = json.load(open(os.path.join(folder, name + ".json")))
     when = [{"territories": e["places"], "publishStart": e["shown"], "eventStart": e["starts"], "eventEnd": e["ends"]}]
     a = {"badge": e["badge"], "deepLink": e["link"], "purchaseRequirement": "NO_COST_ASSOCIATED", "primaryLocale": e["primary"], "priority": "HIGH", "purpose": e["purpose"], "territorySchedules": when}
@@ -205,6 +206,7 @@ def event(name, send=None):
     if held: patch("appEvents", held, a)
     else: held = make("appEvents", {"referenceName": e["reference"], **a}, {"app": rel("apps", APP)})["id"]
     have = {l["attributes"]["locale"]: l["id"] for l in call("GET", f"v1/appEvents/{held}/localizations?limit=50")["data"]}
+    for loc in set(have) - set(e["words"]): call("DELETE", f"v1/appEventLocalizations/{have.pop(loc)}")
     for loc, (title, short, long) in e["words"].items():
         w = {"name": title, "shortDescription": short, "longDescription": long}
         if loc in have: patch("appEventLocalizations", have[loc], w)

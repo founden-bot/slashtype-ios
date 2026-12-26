@@ -1,0 +1,22 @@
+{
+ "reference": "Ramadan 2027 wishes, Turkish",
+ "badge": "SPECIAL_EVENT",
+ "link": "slashtype://wishes",
+ "purpose": "ATTRACT_NEW_USERS",
+ "primary": "tr",
+ "places": [
+  "TUR"
+ ],
+ "shown": "2027-01-25T00:00:00Z",
+ "starts": "2027-02-01T00:00:00Z",
+ "ends": "2027-02-24T00:00:00Z",
+ "card": "ramadan-2027-card.jpg",
+ "page": "ramadan-2027-page.jpg",
+ "words": {
+  "tr": [
+   "Ramazan mesajları",
+   "Kutlamak da yanıtlamak da tek dokunuş",
+   "Ailenize, müşterilerinize ve iş arkadaşlarınıza altı hazır Ramazan mesajı, iftar daveti de var. Tek dokunuşla gönderin."
+  ]
+ }
+}

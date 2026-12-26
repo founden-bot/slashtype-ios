@@ -1,0 +1,37 @@
+{
+ "reference": "Ramadan 2027 wishes, Arabic",
+ "badge": "SPECIAL_EVENT",
+ "link": "slashtype://wishes",
+ "purpose": "ATTRACT_NEW_USERS",
+ "primary": "ar-SA",
+ "places": [
+  "SAU",
+  "ARE",
+  "EGY",
+  "KWT",
+  "QAT",
+  "BHR",
+  "OMN",
+  "JOR",
+  "LBN",
+  "IRQ",
+  "YEM",
+  "DZA",
+  "MAR",
+  "TUN",
+  "LBY",
+  "MRT"
+ ],
+ "shown": "2027-01-25T00:00:00Z",
+ "starts": "2027-02-01T00:00:00Z",
+ "ends": "2027-02-24T00:00:00Z",
+ "card": "ramadan-2027-card.jpg",
+ "page": "ramadan-2027-page.jpg",
+ "words": {
+  "ar-SA": [
+   "تهاني رمضان الجاهزة",
+   "أرسل التهنئة ورد على الجميع بضغطة واحدة",
+   "ست رسائل لرمضان: للأهل والعملاء والزملاء، ودعوة إلى الإفطار، ورد على كل من يهنئك. أرسلها من لوحة المفاتيح بضغطة."
+  ]
+ }
+}
