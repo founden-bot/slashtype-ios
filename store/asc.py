@@ -9,14 +9,15 @@
   asc.py pictures <dir>     the framed pictures of <dir>/<store language>/: iphone-* in the 6.9" slot, ipad-* in the 13" slot
   asc.py iap-picture <png>  what App Review sees beside the purchase
   asc.py promote [on]       the purchase on the store page itself and in search: made hidden, "on" once 1.3 is on sale
-  asc.py event <name> [submit]   an event card in the store (events/<name>.json): made or set as a draft, "submit" sends it to App
-                            Review, which needs a version on sale that has what it promises
+  asc.py event <name>... [submit]   event cards in the store (events/<name>.json): made or set as drafts; "submit" sends them to
+                            App Review together, which needs a version on sale that has what they promise
   asc.py review             notes for App Review, with the contact of Slashtype's Mac app
   asc.py build <number>     that processed build on the version being prepared
   asc.py submit             the version to App Review, and the purchase when it is new or has new words
   asc.py state              what Apple holds now
   asc.py update <version> <build> <dir>   a new version from start to submission, once the one before is on sale: the version,
-                            its words with What's New (whats-new.json), the pictures, the build, App Review
+                            its words with What's New (whats-new.json), the pictures, the build, App Review. With an empty
+                            <dir> it keeps the pictures of the version before, and stops if Apple did not carry them over
 """
 import hashlib, json, os, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -214,7 +215,14 @@ def promote(on=None):
     if on: patch("promotedPurchases", held[0]["id"], {"visibleForAllUsers": True, "enabled": True})
     print("promoted purchase", call("GET", f"v1/promotedPurchases/{held[0]['id']}")["data"]["attributes"], "picture", [i["attributes"].get("state") for i in call("GET", f"v2/inAppPurchases/{p}/images")["data"]])
 
-def event(name, send=None):
+def event(*names):
+    ids = [card(n) for n in names if n != "submit"]
+    if names[-1] != "submit": return
+    sub = make("reviewSubmissions", {"platform": "IOS"}, {"app": rel("apps", APP)})["id"]
+    for id in ids: call("POST", "v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {"reviewSubmission": rel("reviewSubmissions", sub), "appEvent": rel("appEvents", id)}}})
+    print("submitted:", patch("reviewSubmissions", sub, {"submitted": True})["data"]["attributes"]["state"])
+
+def card(name):
     """A card in the App Store's search and on the store page for what the app has for a while, its words in the languages of its places.
     One card per language area: a phone in any other language shows the card's primary one. Apple shows five at once."""
     folder = os.path.join(HERE, "events"); e = json.load(open(os.path.join(folder, name + ".json")))
@@ -238,11 +246,8 @@ def event(name, send=None):
             data = open(os.path.join(folder, file), "rb").read()
             upload("appEventScreenshots", {"attributes": {"fileName": file, "fileSize": len(data), "appEventAssetType": kind}, "relationships": {"appEventLocalization": rel("appEventLocalizations", have[loc])}}, data)
         print("event", loc, flush=True)
-    if send:
-        sub = make("reviewSubmissions", {"platform": "IOS"}, {"app": rel("apps", APP)})["id"]
-        call("POST", "v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {"reviewSubmission": rel("reviewSubmissions", sub), "appEvent": rel("appEvents", held)}}})
-        print("submitted:", patch("reviewSubmissions", sub, {"submitted": True})["data"]["attributes"]["state"])
-    print("event", held, call("GET", f"v1/appEvents/{held}")["data"]["attributes"])
+    a = call("GET", f"v1/appEvents/{held}")["data"]["attributes"]; print("event", held, a["referenceName"], a["eventState"], a["territorySchedules"])
+    return held
 
 def review():
     v = version()
@@ -279,12 +284,25 @@ def submit():
             if "try again later" not in str(e) or turn == 3: raise
             time.sleep(12)  # Apple is still preparing the version
 
+def carried():
+    """Whether the newest version has every picture of the one before it."""
+    def held(v):
+        out = {}
+        for l in call("GET", f"v1/appStoreVersions/{v}/appStoreVersionLocalizations?limit=50")["data"]:
+            for s in call("GET", f"v1/appStoreVersionLocalizations/{l['id']}/appScreenshotSets?include=appScreenshots&limit[appScreenshots]=10")["data"]:
+                out[l["attributes"]["locale"], s["attributes"]["screenshotDisplayType"]] = len(s["relationships"]["appScreenshots"]["data"])
+        return out
+    new, old = (held(v["id"]) for v in call("GET", f"v1/apps/{APP}/appStoreVersions?filter[platform]=IOS&limit=2")["data"])
+    missing = [k for k, n in old.items() if new.get(k, 0) < n]
+    print("pictures:", sum(new.values()), "of", sum(old.values()), flush=True)
+    if missing: raise SystemExit(f"pictures of the version before are missing: {missing}")
+
 def update(name, number, folder):
     held = call("GET", f"v1/apps/{APP}/appStoreVersions?filter[platform]=IOS")["data"]
     if held[0]["attributes"]["versionString"] != name:
         if held[0]["attributes"]["appVersionState"] != "READY_FOR_DISTRIBUTION": raise SystemExit(f"{held[0]['attributes']['versionString']} is {held[0]['attributes']['appVersionState']}: wait until it is on sale")
         make("appStoreVersions", {"platform": "IOS", "versionString": name, "releaseType": "AFTER_APPROVAL"}, {"app": rel("apps", APP)})
-    print(words()); purchase(); promote(); pictures(folder); review(); build(number); submit()
+    print(words()); purchase(); promote(); pictures(folder); os.listdir(folder) or carried(); review(); build(number); submit()
 
 def state():
     for x in call("GET", f"v1/apps/{APP}/appStoreVersions?include=build")["data"]:
