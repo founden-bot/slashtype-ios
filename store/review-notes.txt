@@ -12,7 +12,7 @@ e) New in 1.1: copy any text, open the app and tap Paste under "Save a text you 
 f) New in 1.1: open a snippet and switch on "Press Return after it". From then on the keyboard presses Return once after typing it, as the person would to send a chat message or a search. It acts only on the person's own tap or keyword, once each time.
 g) New in 1.1: a snippet can be kept in a folder (in the snippet: Folder). The folders are the buttons at the top of the keyboard and of the list in the app.
 h) New in 1.2, in English, German, French, Dutch, Italian and Spanish: below the list, "Do you sell things online?" offers eight ready replies. The person ticks the ones to add; they become ordinary snippets that can be changed or deleted. Without the purchase only as many can be ticked as the 10 free snippets still have room for.
-i) New in 1.3: from 18 December to 14 January the first screen offers "New Year wishes" (Lunar New Year and Eid at their own times, in the languages of people who celebrate them). The person ticks the ones to add; they become ordinary snippets, within the 10 free ones. Everything is in the app: nothing is fetched.
+i) New in 1.3: from 18 December to 14 January the first screen offers "New Year wishes" (Lunar New Year, Ramadan and Eid at their own times, in the languages of people who celebrate them). The person ticks the ones to add; they become ordinary snippets, within the 10 free ones. Everything is in the app: nothing is fetched.
 j) New in 1.3: a purchase begun on the App Store page (a promoted in-app purchase) opens the app's offer and finishes there.
 
 3. THE KEYBOARD (guidelines 4.4 and 4.4.1)

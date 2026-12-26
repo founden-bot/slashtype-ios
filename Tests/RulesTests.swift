@@ -142,7 +142,7 @@ final class RulesTests: XCTestCase {
 
     /// The wishes: six in each language, every keyword one its keyboard can type and none that starts another.
     func testOccasions() throws {
-        XCTAssertEqual(Occasion.all.map(\.id), ["lunar", "eid", "fitr", "newyear"])
+        XCTAssertEqual(Occasion.all.map(\.id), ["lunar", "ramadan", "eid", "fitr", "newyear"])
         XCTAssertEqual(Occasion.all.last?.words.count, 28)
         for o in Occasion.all {
             for (language, ready) in o.words {
@@ -167,6 +167,8 @@ final class RulesTests: XCTestCase {
         XCTAssertNil(offer("2027-01-15", "ko"))
         XCTAssertEqual(offer("2027-02-06", "ko"), "wishes-lunar-2027")
         XCTAssertNil(offer("2027-02-06", "en"))
+        for l in ["ar", "tr", "id"] { XCTAssertEqual(offer("2027-02-08", l), "wishes-ramadan-2027", l) }
+        XCTAssertNil(offer("2027-02-08", "en"))
         XCTAssertEqual(offer("2027-03-10", "tr"), "wishes-eid-2027")
         XCTAssertEqual(offer("2027-03-10", "id"), "wishes-fitr-2027")
         XCTAssertEqual(offer("2027-12-20", "de"), "wishes-newyear-2028", "and again the year after")

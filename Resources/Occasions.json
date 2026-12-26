@@ -180,6 +180,139 @@
   }
  },
  {
+  "id": "ramadan",
+  "symbol": "moon.stars",
+  "when": [
+   [
+    "2027-01-30",
+    "2027-02-24"
+   ],
+   [
+    "2028-01-19",
+    "2028-02-12"
+   ]
+  ],
+  "words": {
+   "tr": {
+    "title": "Ramazan mesajları",
+    "row": "Kutlayın, gelen her mesaja tek dokunuşla yanıt verin.",
+    "lead": "İstediklerinizi seçin. Sonradan her kelimesini değiştirebilirsiniz.",
+    "folder": "Ramazan",
+    "add": "Hazır metinlerime ekle",
+    "answers": [
+     {
+      "name": "Herkese",
+      "keyword": "/ramazan",
+      "text": "Hayırlı Ramazanlar! Bu mübarek ayın size ve sevdiklerinize sağlık, huzur ve bereket getirmesini dilerim."
+     },
+     {
+      "name": "Kutlamaya yanıt",
+      "keyword": "/cumlemize",
+      "text": "Çok teşekkür ederim, amin! Size ve ailenize de hayırlı Ramazanlar."
+     },
+     {
+      "name": "Büyüklere",
+      "keyword": "/hurmetle",
+      "text": "Ramazanınızı en içten dileklerimle kutlar, ellerinizden öperim. Allah tuttuğunuz oruçları kabul etsin."
+     },
+     {
+      "name": "İftar daveti",
+      "keyword": "/iftar",
+      "text": "Bu akşam sizi iftara bekliyoruz! Orucumuzu birlikte açmak bizi çok mutlu eder. Gelebilir misiniz?"
+     },
+     {
+      "name": "Müşterilere",
+      "keyword": "/bereket",
+      "text": "Hayırlı Ramazanlar! Güveniniz için teşekkür eder, size ve ailenize huzurlu bir ay dilerim."
+     },
+     {
+      "name": "İş arkadaşlarına",
+      "keyword": "/oruc",
+      "text": "Herkese hayırlı Ramazanlar! Oruç tutan arkadaşlarıma kolaylıklar dilerim, Allah kabul etsin."
+     }
+    ]
+   },
+   "ar": {
+    "title": "تهاني رمضان",
+    "row": "أرسل تهنئتك ورد على الجميع بضغطة واحدة.",
+    "lead": "اختر ما تريده. يمكنك تغيير كل كلمة لاحقًا.",
+    "folder": "رمضان",
+    "add": "إضافة إلى نصوصي الجاهزة",
+    "answers": [
+     {
+      "name": "للجميع",
+      "keyword": "/رمضان",
+      "text": "رمضان مبارك! كل عام وأنتم بخير، أعانكم الله على صيامه وقيامه، وتقبل منا ومنكم."
+     },
+     {
+      "name": "رد على تهنئة",
+      "keyword": "/علينا",
+      "text": "علينا وعليكم بالبركة! شكرًا لكم، وكل عام وأنتم وعائلتكم بخير."
+     },
+     {
+      "name": "للعائلة",
+      "keyword": "/أحبتي",
+      "text": "رمضان مبارك يا أغلى الناس! كل عام وأنتم بخير، وأتمنى أن نجتمع على مائدة الإفطار قريبًا ❤️"
+     },
+     {
+      "name": "دعوة إلى الإفطار",
+      "keyword": "/فطور",
+      "text": "يسعدنا أن تفطروا معنا هذا المساء! هل يناسبكم ذلك؟"
+     },
+     {
+      "name": "للعملاء",
+      "keyword": "/كرام",
+      "text": "رمضان مبارك! شكرًا لثقتكم، ونتمنى لكم ولعائلاتكم شهرًا مليئًا بالخير والبركة."
+     },
+     {
+      "name": "للزملاء",
+      "keyword": "/فريق",
+      "text": "رمضان مبارك للجميع! أعان الله الصائمين، وتقبل منا ومنكم صالح الأعمال."
+     }
+    ]
+   },
+   "id": {
+    "title": "Ucapan Ramadan",
+    "row": "Kirim ucapan Anda dan balas semua orang dengan sekali ketuk.",
+    "lead": "Pilih yang Anda inginkan. Setiap kata bisa diubah nanti.",
+    "folder": "Ramadan",
+    "add": "Tambahkan ke template saya",
+    "answers": [
+     {
+      "name": "Untuk semua",
+      "keyword": "/ramadan",
+      "text": "Marhaban ya Ramadan! Selamat menunaikan ibadah puasa. Semoga bulan suci ini membawa berkah dan kesehatan untuk Anda sekeluarga."
+     },
+     {
+      "name": "Balasan ucapan",
+      "keyword": "/aamiin",
+      "text": "Aamiin, terima kasih banyak! Selamat menunaikan ibadah puasa juga untuk Anda sekeluarga."
+     },
+     {
+      "name": "Mohon maaf",
+      "keyword": "/jelang",
+      "text": "Menjelang Ramadan, saya mohon maaf lahir dan batin atas segala kesalahan. Selamat berpuasa!"
+     },
+     {
+      "name": "Ajakan buka bersama",
+      "keyword": "/bukber",
+      "text": "Yuk, buka puasa bersama! Minggu ini kamu bisanya hari apa?"
+     },
+     {
+      "name": "Untuk pelanggan",
+      "keyword": "/langganan",
+      "text": "Selamat menunaikan ibadah puasa. Terima kasih atas kepercayaan Anda, semoga Ramadan ini penuh berkah."
+     },
+     {
+      "name": "Untuk rekan kerja",
+      "keyword": "/rekan",
+      "text": "Selamat berpuasa untuk teman-teman yang menjalankan! Semoga lancar dan tetap semangat."
+     }
+    ]
+   }
+  }
+ },
+ {
   "id": "eid",
   "symbol": "moon.stars",
   "when": [

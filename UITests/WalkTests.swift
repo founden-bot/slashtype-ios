@@ -369,6 +369,17 @@ final class WalkTests: XCTestCase {
         }
     }
 
+    /// Ramadan's, in the three languages that have them.
+    func testL_RamadanPictures() {
+        let first = (1 ... 3).map { "{\"name\": \"\($0)\", \"keyword\": \"/n\($0)\", \"text\": \"\($0)\"}" }.joined(separator: ",")
+        seller = "{\"asks\": [], \"snippets\": [\(first)]}"
+        for language in ["ar", "tr", "id"] {
+            start(["-today", "2027-02-08", "-wishes-ramadan-2027", "NO", "-open", "wishes", "-AppleLanguages", "(\(language))"])
+            XCTAssertTrue(any("add-answers").waitForExistence(timeout: 20), language)
+            keep("\(language)-ramadan", after: 2)
+        }
+    }
+
     /// The first ten are free; the eleventh asks for the purchase, with the App Store's own price.
     func testC_TheLimit() throws {
         shop = try? SKTestSession(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "Slashtype", withExtension: "storekit")))

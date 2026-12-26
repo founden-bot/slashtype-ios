@@ -1,6 +1,6 @@
 import Foundation
 
-/// Ready wishes for a time of year (New Year, Lunar New Year, Eid): offered in the languages that have them, from a while
+/// Ready wishes for a time of year (New Year, Lunar New Year, Ramadan, Eid): offered in the languages that have them, from a while
 /// before the day until a while after it, since most people answer more wishes than they send. Resources/Occasions.json
 /// holds the words and the days; nothing is fetched.
 struct Occasion: Decodable, Identifiable {
