@@ -7,6 +7,8 @@
   asc.py pictures <dir>     the framed pictures of <dir>/<store language>/: iphone-* in the 6.9" slot, ipad-* in the 13" slot
   asc.py iap-picture <png>  what App Review sees beside the purchase
   asc.py promote [on]       the purchase on the store page itself and in search: made hidden, "on" once 1.3 is on sale
+  asc.py event <name> [submit]   an event card in the store (events/<name>.json): made or set as a draft, "submit" sends it to App
+                            Review, which needs a version on sale that has what it promises
   asc.py review             notes for App Review, with the contact of Slashtype's Mac app
   asc.py build <number>     that processed build on the version being prepared
   asc.py submit             the version to App Review, and the purchase when it is new or has new words
@@ -154,7 +156,7 @@ def upload(kind, body, data):
     for op in made["attributes"]["uploadOperations"]:
         urllib.request.urlopen(urllib.request.Request(op["url"], data=data[op["offset"]:op["offset"] + op["length"]], method=op["method"],
                                headers={h["name"]: h["value"] for h in op.get("requestHeaders", [])}), timeout=120).read()
-    patch(kind, made["id"], {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()})
+    patch(kind, made["id"], {"uploaded": True, **({} if kind == "appEventScreenshots" else {"sourceFileChecksum": hashlib.md5(data).hexdigest()})})
     return made["id"]
 
 def pictures(folder):
@@ -193,6 +195,34 @@ def promote(on=None):
     held = call("GET", f"v1/apps/{APP}/promotedPurchases?limit=20").get("data") or [make("promotedPurchases", {"visibleForAllUsers": False, "enabled": True}, {"app": rel("apps", APP), "inAppPurchaseV2": rel("inAppPurchases", p)})]
     if on: patch("promotedPurchases", held[0]["id"], {"visibleForAllUsers": True, "enabled": True})
     print("promoted purchase", call("GET", f"v1/promotedPurchases/{held[0]['id']}")["data"]["attributes"], "picture", [i["attributes"].get("state") for i in call("GET", f"v2/inAppPurchases/{p}/images")["data"]])
+
+def event(name, send=None):
+    """A card in the App Store's search and on the store page for what the app has for a while, its words in the languages of its places."""
+    folder = os.path.join(HERE, "events"); e = json.load(open(os.path.join(folder, name + ".json")))
+    when = [{"territories": e["places"], "publishStart": e["shown"], "eventStart": e["starts"], "eventEnd": e["ends"]}]
+    a = {"badge": e["badge"], "deepLink": e["link"], "purchaseRequirement": "NO_COST_ASSOCIATED", "primaryLocale": e["primary"], "priority": "HIGH", "purpose": e["purpose"], "territorySchedules": when}
+    held = next((x["id"] for x in call("GET", f"v1/apps/{APP}/appEvents?limit=50")["data"] if x["attributes"]["referenceName"] == e["reference"]), None)
+    if held: patch("appEvents", held, a)
+    else: held = make("appEvents", {"referenceName": e["reference"], **a}, {"app": rel("apps", APP)})["id"]
+    have = {l["attributes"]["locale"]: l["id"] for l in call("GET", f"v1/appEvents/{held}/localizations?limit=50")["data"]}
+    for loc, (title, short, long) in e["words"].items():
+        w = {"name": title, "shortDescription": short, "longDescription": long}
+        if loc in have: patch("appEventLocalizations", have[loc], w)
+        else: have[loc] = make("appEventLocalizations", {"locale": loc, **w}, {"appEvent": rel("appEvents", held)})["id"]
+        there = set()
+        for x in call("GET", f"v1/appEventLocalizations/{have[loc]}/appEventScreenshots")["data"]:
+            if x["attributes"]["assetDeliveryState"]["state"] == "AWAITING_UPLOAD": call("DELETE", f"v1/appEventScreenshots/{x['id']}")  # one that broke off
+            else: there.add(x["attributes"]["appEventAssetType"])
+        for kind, file in (("EVENT_CARD", e["card"]), ("EVENT_DETAILS_PAGE", e["page"])):
+            if kind in there: continue
+            data = open(os.path.join(folder, file), "rb").read()
+            upload("appEventScreenshots", {"attributes": {"fileName": file, "fileSize": len(data), "appEventAssetType": kind}, "relationships": {"appEventLocalization": rel("appEventLocalizations", have[loc])}}, data)
+        print("event", loc, flush=True)
+    if send:
+        sub = make("reviewSubmissions", {"platform": "IOS"}, {"app": rel("apps", APP)})["id"]
+        call("POST", "v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {"reviewSubmission": rel("reviewSubmissions", sub), "appEvent": rel("appEvents", held)}}})
+        print("submitted:", patch("reviewSubmissions", sub, {"submitted": True})["data"]["attributes"]["state"])
+    print("event", held, call("GET", f"v1/appEvents/{held}")["data"]["attributes"])
 
 def review():
     v = version()
@@ -247,4 +277,4 @@ def state():
 
 if __name__ == "__main__":
     step, rest = sys.argv[1], sys.argv[2:]
-    {"listing": lambda: together((words, age, free, offered)), "purchase": purchase, "price": price, "pictures": pictures, "iap-picture": iap_picture, "promote": promote, "review": review, "build": build, "submit": submit, "update": update, "state": state}[step](*rest)
+    {"listing": lambda: together((words, age, free, offered)), "purchase": purchase, "price": price, "pictures": pictures, "iap-picture": iap_picture, "promote": promote, "event": event, "review": review, "build": build, "submit": submit, "update": update, "state": state}[step](*rest)
