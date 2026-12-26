@@ -2,6 +2,8 @@
 """Slashtype for iPhone in App Store Connect, through the Founden platform's API door. Every step can be run again.
 
   asc.py listing            words in every language of listing.json, category, age answers, rights, free app, where it is offered
+  asc.py line               the store page's first line for this time of year (seasons.json), or the everyday one: the only text Apple
+                            lets change without a review. Run it any day; it sets only what differs
   asc.py purchase           the one in-app purchase: words, price, places
   asc.py price              its price in every country (prices.json), from now on
   asc.py pictures <dir>     the framed pictures of <dir>/<store language>/: iphone-* in the 6.9" slot, ipad-* in the 13" slot
@@ -23,6 +25,7 @@ BASE = f"{os.environ['FOUNDEN_BACKEND_URL']}/enterprise/companies/{os.environ['F
 APP, MAC_APP, PRODUCT, USD = "6850892977", "6846371021", "co.slashtype.ios.unlimited", 19.99
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORDS = json.load(open(os.path.join(HERE, "listing.json")))
+SEASONS = json.load(open(os.path.join(HERE, "seasons.json")))
 NEWS = json.load(open(os.path.join(HERE, "whats-new.json")))
 # Mainland China asks for an ICP filing number.
 CLOSED = {"CHN"}
@@ -55,6 +58,21 @@ def info(): return next(i["id"] for i in call("GET", f"v1/apps/{APP}/appInfos")[
 def places():
     return [t["id"] for t in call("GET", "v1/territories?limit=200")["data"] if t["id"] not in CLOSED]
 
+def line_for(loc, day=None):
+    day = day or time.strftime("%Y-%m-%d", time.gmtime())
+    return next((s["words"][loc] for s in SEASONS if loc in s["words"] and any(a <= day[-len(a):] and day[-len(b):] <= b for a, b in s["when"])), WORDS[loc]["promotionalText"])
+
+def line():
+    """On the version people see and on the one that follows it, or a new version would bring the old line back."""
+    for v in call("GET", f"v1/apps/{APP}/appStoreVersions?filter[platform]=IOS&limit=2")["data"]:
+        new = [(l["id"], l["attributes"]["locale"]) for l in call("GET", f"v1/appStoreVersions/{v['id']}/appStoreVersionLocalizations?limit=50")["data"]
+               if l["attributes"]["locale"] in WORDS and l["attributes"]["promotionalText"] != line_for(l["attributes"]["locale"])]
+        done = []
+        for id, loc in new:
+            try: patch("appStoreVersionLocalizations", id, {"promotionalText": line_for(loc)}); done.append(loc)
+            except RuntimeError as e: print(v["attributes"]["versionString"], loc, "not changed:", str(e)[-300:]); break
+        print(v["attributes"]["versionString"], v["attributes"]["appVersionState"], "line set:", ", ".join(done) or "nothing to change", flush=True)
+
 def words():
     v, i = version(), info()
     first = len(call("GET", f"v1/apps/{APP}/appStoreVersions?filter[platform]=IOS")["data"]) == 1  # an app's first version has no news
@@ -65,7 +83,7 @@ def words():
     texts = {l["attributes"]["locale"]: l["id"] for l in call("GET", f"v1/appStoreVersions/{v}/appStoreVersionLocalizations?limit=50")["data"]}
     for loc, w in WORDS.items():
         a = {"name": w["name"], "subtitle": w["subtitle"], "privacyPolicyUrl": "https://slashtype.co/legal/privacy"}
-        b = {**{k: w[k] for k in ("description", "keywords", "promotionalText")}, "supportUrl": "https://slashtype.co/contact", "marketingUrl": "https://slashtype.co"}
+        b = {**{k: w[k] for k in ("description", "keywords")}, "promotionalText": line_for(loc), "supportUrl": "https://slashtype.co/contact", "marketingUrl": "https://slashtype.co"}
         patch("appInfoLocalizations", names[loc], a) if loc in names else make("appInfoLocalizations", {"locale": loc, **a}, {"appInfo": rel("appInfos", i)})
         if not first: b["whatsNew"] = NEWS[loc]
         texts = texts if loc in texts else {l["attributes"]["locale"]: l["id"] for l in call("GET", f"v1/appStoreVersions/{v}/appStoreVersionLocalizations?limit=50")["data"]}
@@ -279,4 +297,4 @@ def state():
 
 if __name__ == "__main__":
     step, rest = sys.argv[1], sys.argv[2:]
-    {"listing": lambda: together((words, age, free, offered)), "purchase": purchase, "price": price, "pictures": pictures, "iap-picture": iap_picture, "promote": promote, "event": event, "review": review, "build": build, "submit": submit, "update": update, "state": state}[step](*rest)
+    {"listing": lambda: together((words, age, free, offered)), "line": line, "purchase": purchase, "price": price, "pictures": pictures, "iap-picture": iap_picture, "promote": promote, "event": event, "review": review, "build": build, "submit": submit, "update": update, "state": state}[step](*rest)

@@ -1,0 +1,108 @@
+[
+ {
+  "id": "lunar",
+  "when": [
+   [
+    "2027-01-20",
+    "2027-02-12"
+   ]
+  ],
+  "words": {
+   "ko": "설날 인사, 한 번만 저장해 두세요. 모두에게 보내는 인사도, 받은 인사에 하는 답장도 탭 한 번이면 끝나요. 집 주소와 자주 쓰는 답변도 어떤 앱에서든 바로 입력돼요.",
+   "zh-Hant": "春節祝福存一次就好：傳給每一位親友，或回覆每一則拜年訊息，都只要點一下。地址和常用回覆也一樣，每個 App 都能用。",
+   "zh-Hans": "春节祝福存一次就好：发给每一位亲友，或回复每一条拜年消息，都只要点一下。地址和常用回复也一样，所有 App 都能用。",
+   "vi": "Lời chúc Tết: lưu một lần, gửi cho mọi người và đáp lại từng lời chúc chỉ với một chạm. Địa chỉ và câu trả lời hằng ngày cũng vậy, trong mọi ứng dụng."
+  }
+ },
+ {
+  "id": "ramadan",
+  "when": [
+   [
+    "2027-01-28",
+    "2027-02-24"
+   ]
+  ],
+  "words": {
+   "ar-SA": "تهاني رمضان: احفظ تهنئتك مرة واحدة، ثم أرسلها إلى الجميع ورد على كل من يهنئك بضغطة واحدة. وعنوانك وردودك اليومية أيضًا، في كل تطبيق.",
+   "tr": "Ramazan mesajınızı bir kez kaydedin; herkese gönderin ve gelen her kutlamayı tek dokunuşla yanıtlayın. Adresiniz ve sık yanıtlarınız da her uygulamada.",
+   "id": "Ucapan Ramadan: simpan sekali, kirim ke semua orang, dan balas setiap ucapan dengan sekali ketuk. Alamat dan jawaban harian Anda juga, di semua aplikasi."
+  }
+ },
+ {
+  "id": "eid",
+  "when": [
+   [
+    "2027-02-28",
+    "2027-03-14"
+   ],
+   [
+    "2027-05-08",
+    "2027-05-20"
+   ]
+  ],
+  "words": {
+   "ar-SA": "تهاني العيد: احفظ تهنئتك مرة واحدة، ثم أرسلها إلى الجميع ورد على كل من يهنئك بضغطة واحدة. وعنوانك وردودك اليومية أيضًا، في كل تطبيق.",
+   "tr": "Bayram mesajınızı bir kez kaydedin; herkese gönderin ve gelen her kutlamayı tek dokunuşla yanıtlayın. Adresiniz ve sık yanıtlarınız da her uygulamada."
+  }
+ },
+ {
+  "id": "fitr",
+  "when": [
+   [
+    "2027-02-28",
+    "2027-03-16"
+   ]
+  ],
+  "words": {
+   "id": "Ucapan Idulfitri: simpan sekali, kirim ke semua orang, dan balas setiap ucapan dengan sekali ketuk. Alamat dan jawaban harian Anda juga, di semua aplikasi."
+  }
+ },
+ {
+  "id": "newyear",
+  "when": [
+   [
+    "12-18",
+    "12-31"
+   ],
+   [
+    "01-01",
+    "01-10"
+   ]
+  ],
+  "words": {
+   "en-US": "New Year wishes: save yours once, then send it to everyone and answer everyone who writes with one tap. Your address and daily replies work the same way, in every app.",
+   "de-DE": "Neujahrsgrüße: einmal speichern, dann mit einem Tipp an alle senden und jedem antworten. Auch Adresse, Gruß und tägliche Antworten, in jeder App.",
+   "fr-FR": "Vœux de bonne année : enregistrez les vôtres une fois, envoyez-les à tous et répondez à chacun d'une seule touche. Votre adresse et vos réponses aussi, partout.",
+   "es-ES": "Felicitaciones de Año Nuevo: guarda la tuya una vez, envíala a todos y responde a cada uno con un toque. También tu dirección y tus respuestas, en todas las apps.",
+   "es-MX": "Mensajes de Año Nuevo: guarda el tuyo una vez, envíalo a todos y responde a cada quien con un toque. También tu dirección y tus respuestas, en todas las apps.",
+   "pt-BR": "Mensagens de Ano Novo: salve a sua uma vez, envie para todos e responda a cada um com um toque. Seu endereço e suas respostas também, em todos os apps.",
+   "it": "Auguri di buon anno: salva il tuo una volta, mandalo a tutti e rispondi a ognuno con un tocco. Anche l'indirizzo e le risposte di ogni giorno, in ogni app.",
+   "nl-NL": "Nieuwjaarswensen: bewaar de jouwe één keer, stuur hem naar iedereen en beantwoord elke wens met één tik. Ook je adres en vaste antwoorden, in elke app.",
+   "en-GB": "New Year wishes: save yours once, then send it to everyone and answer everyone who writes with one tap. Your address and daily replies work the same way, in every app.",
+   "en-CA": "New Year wishes: save yours once, then send it to everyone and answer everyone who writes with one tap. Your address and daily replies work the same way, in every app.",
+   "en-AU": "New Year wishes: save yours once, then send it to everyone and answer everyone who writes with one tap. Your address and daily replies work the same way, in every app.",
+   "ja": "新年のあいさつを一度保存しておけば、みんなへの「あけましておめでとう」もお返事もワンタップ。住所やいつもの返信も、どのアプリでもすぐに入ります。",
+   "ko": "새해 인사, 한 번만 저장해 두세요. 모두에게 보내는 인사도, 받은 인사에 하는 답장도 탭 한 번이면 끝나요. 집 주소와 자주 쓰는 답변도 어떤 앱에서든 바로 입력돼요.",
+   "zh-Hans": "新年祝福存一次就好：发给每一位亲友，或回复每一条祝福，都只要点一下。地址和常用回复也一样，所有 App 都能用。",
+   "zh-Hant": "新年祝福存一次就好：傳給每一位親友，或回覆每一則祝賀，都只要點一下。地址和常用回覆也一樣，每個 App 都能用。",
+   "ru": "Новогоднее поздравление: сохраните его один раз, отправьте всем и ответьте каждому одним касанием. Адрес и частые ответы тоже, в любом приложении.",
+   "uk": "Новорічне привітання: збережіть його один раз, надішліть усім і відповідайте кожному одним дотиком. Адреса й часті відповіді теж, у будь-якому додатку.",
+   "el": "Ευχές για τη νέα χρονιά: αποθηκεύστε τις μία φορά, στείλτε τις σε όλους και απαντήστε στον καθένα με ένα άγγιγμα. Και η διεύθυνσή σας, σε κάθε εφαρμογή.",
+   "he": "ברכות לשנה האזרחית החדשה: שומרים פעם אחת, שולחים לכולם ועונים לכל אחד בהקשה אחת. גם הכתובת והתשובות הקבועות שלכם, בכל אפליקציה.",
+   "ar-SA": "تهاني العام الجديد: احفظ تهنئتك مرة واحدة، ثم أرسلها إلى الجميع ورد على كل من يهنئك بضغطة واحدة. وعنوانك وردودك اليومية أيضًا، في كل تطبيق.",
+   "th": "คำอวยพรปีใหม่ บันทึกไว้ครั้งเดียว ส่งให้ทุกคนและตอบทุกคำอวยพรได้ด้วยการแตะครั้งเดียว ที่อยู่และคำตอบที่ใช้บ่อยก็เช่นกัน ใช้ได้ในทุกแอป",
+   "pl": "Życzenia noworoczne: zapisz je raz, wyślij wszystkim i odpowiedz każdemu jednym stuknięciem. Tak samo adres i codzienne odpowiedzi, w każdej aplikacji.",
+   "cs": "Novoroční přání: uložte si ho jednou, pošlete všem a odpovězte každému jedním klepnutím. Stejně tak adresu a časté odpovědi, v každé aplikaci.",
+   "hu": "Újévi jókívánságok: mentse el egyszer, küldje el mindenkinek, és válaszoljon mindenkinek egy koppintással. A címe és a gyakori válaszai is, bármelyik appban.",
+   "ro": "Urări de Anul Nou: salvează-le o dată, trimite-le tuturor și răspunde fiecăruia cu o singură atingere. La fel adresa și răspunsurile zilnice, în orice aplicație.",
+   "tr": "Yeni yıl mesajınızı bir kez kaydedin; herkese gönderin ve gelen her kutlamayı tek dokunuşla yanıtlayın. Adresiniz ve sık yanıtlarınız da her uygulamada.",
+   "fi": "Uudenvuoden toivotukset: tallenna omasi kerran, lähetä kaikille ja vastaa jokaiselle yhdellä napautuksella. Myös osoitteesi ja vakiovastauksesi, kaikissa sovelluksissa.",
+   "sv": "Nyårshälsningar: spara din en gång, skicka den till alla och svara var och en med ett tryck. Din adress och dina vanliga svar också, i alla appar.",
+   "da": "Nytårshilsner: gem din én gang, send den til alle, og svar hver enkelt med ét tryk. Også din adresse og dine faste svar, i alle apps.",
+   "no": "Nyttårshilsener: lagre din én gang, send den til alle og svar hver enkelt med ett trykk. Adressen din og de vanlige svarene også, i alle apper.",
+   "id": "Ucapan Tahun Baru: simpan sekali, kirim ke semua orang, dan balas setiap ucapan dengan sekali ketuk. Alamat dan jawaban harian Anda juga, di semua aplikasi.",
+   "vi": "Lời chúc năm mới: lưu một lần, gửi cho mọi người và đáp lại từng lời chúc chỉ với một chạm. Địa chỉ và câu trả lời hằng ngày cũng vậy, trong mọi ứng dụng.",
+   "pt-PT": "Votos de Ano Novo: guarde os seus uma vez, envie-os a todos e responda a cada um com um toque. A sua morada e as suas respostas também, em todas as apps."
+  }
+ }
+]
