@@ -211,6 +211,7 @@ final class WalkTests: XCTestCase {
         let name = app.alerts.textFields.firstMatch
         XCTAssertTrue(name.waitForExistence(timeout: 15))
         keepsItsHeight()
+        name.tap()  // a slow Mac gives it the keyboard late
         name.typeText("Shop")
         press("Save", in: app.alerts)
         XCTAssertTrue(app.staticTexts["Shop"].firstMatch.waitForExistence(timeout: 15), "the snippet is in the new folder")
@@ -224,6 +225,7 @@ final class WalkTests: XCTestCase {
         press("Rename folder")
         XCTAssertTrue(name.waitForExistence(timeout: 15))
         keepsItsHeight()
+        name.tap()
         name.typeText("s")
         press("Save", in: app.alerts)
         if !any("folder-Shops").waitForExistence(timeout: 15) { stuck("folder-Shops") }
