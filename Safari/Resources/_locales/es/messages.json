@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Expansor de texto: escribe un /atajo en un campo de texto e inserta tus fragmentos, plantillas y respuestas."
+ },
+ "locale": {
+  "message": "es"
+ },
+ "search": {
+  "message": "Busca tus fragmentos"
+ },
+ "snippetsList": {
+  "message": "Fragmentos"
+ },
+ "expandToggle": {
+  "message": "Expandir atajos mientras escribo"
+ },
+ "offerToggle": {
+  "message": "Mostrar los fragmentos posibles mientras escribo un atajo"
+ },
+ "emptyLibrary": {
+  "message": "Aún no hay fragmentos. Añade uno y escribe su atajo en cualquier campo de texto."
+ },
+ "noMatch": {
+  "message": "Ningún fragmento coincide."
+ },
+ "copied": {
+  "message": "$1 copiado. Haz clic en un campo de texto y pégalo."
+ },
+ "clickFirst": {
+  "message": "Haz clic primero en un campo de texto de la página y vuelve a elegir el fragmento."
+ }
+}

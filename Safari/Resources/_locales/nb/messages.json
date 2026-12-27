@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Skriv en /forkortelse i et tekstfelt og få hele teksten: tekstsnutter, maler og standardsvar."
+ },
+ "locale": {
+  "message": "no"
+ },
+ "search": {
+  "message": "Søk i tekstsnuttene dine"
+ },
+ "snippetsList": {
+  "message": "Tekstsnutter"
+ },
+ "expandToggle": {
+  "message": "Bytt ut forkortelser mens jeg skriver"
+ },
+ "offerToggle": {
+  "message": "Vis tekstsnutter som passer, mens jeg skriver en forkortelse"
+ },
+ "emptyLibrary": {
+  "message": "Ingen tekstsnutter ennå. Legg til en, og skriv forkortelsen i et tekstfelt."
+ },
+ "noMatch": {
+  "message": "Ingen tekstsnutt passer."
+ },
+ "copied": {
+  "message": "$1 er kopiert. Klikk i et tekstfelt og lim inn."
+ },
+ "clickFirst": {
+  "message": "Klikk først i et tekstfelt på siden, og velg tekstsnutten på nytt."
+ }
+}

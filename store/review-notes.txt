@@ -1,22 +1,23 @@
 No account or sign-in is needed. The free app does everything except keep more than 10 snippets.
 
 1. PURPOSE
-Slashtype is a custom keyboard with the person's own saved texts ("snippets"): a home address, an email address, a sign-off, a standard answer. One tap types the whole text in any app.
+A custom keyboard with the person's own saved texts ("snippets"): a home address, an email address, a sign-off, a standard answer. One tap types the whole text in any app.
 
 2. HOW TO TEST
 a) Open the app. Three snippets are there from the start; "+" adds one.
 b) Tap "Turn on the keyboard", then "Open Settings", Keyboards, and turn on Slashtype.
 c) Back in the app, open "Try it" (or any other app, such as Notes), touch and hold the globe key and choose Slashtype.
 d) Tap a snippet: its text is typed. Tap ABC for the letters: type /late and it becomes "Running about 10 minutes late, sorry! See you soon."
-e) New in 1.1: copy any text, open the app and tap Paste under "Save a text you copied" (Apple's own paste button, so the app reads the clipboard only at that tap): a new snippet opens with that text in it.
-f) New in 1.1: open a snippet and switch on "Press Return after it". From then on the keyboard presses Return once after typing it, as the person would to send a chat message or a search. It acts only on the person's own tap or keyword, once each time.
-g) New in 1.1: a snippet can be kept in a folder (in the snippet: Folder). The folders are the buttons at the top of the keyboard and of the list in the app.
-h) New in 1.2, in English, German, French, Dutch, Italian and Spanish: below the list, "Do you sell things online?" offers eight ready replies. The person ticks the ones to add; they become ordinary snippets that can be changed or deleted. Without the purchase only as many can be ticked as the 10 free snippets still have room for.
-i) New in 1.3: from 18 December to 14 January the first screen offers "New Year wishes" (Lunar New Year, Ramadan and Eid at their own times, in the languages of people who celebrate them). The person ticks the ones to add; they become ordinary snippets, within the 10 free ones. Everything is in the app: nothing is fetched.
-j) New in 1.3: a purchase begun on the App Store page (a promoted in-app purchase) opens the app's offer and finishes there.
+e) Copy any text, open the app and tap Paste under "Save a text you copied" (Apple's own paste button): a new snippet opens with that text in it.
+f) "Do you sell things online?" below the list (six languages) offers ready replies to add as ordinary snippets, within the 10 free ones.
+g) New in 1.3: from 18 December to 14 January the first screen offers "New Year wishes" to add as ordinary snippets (other holidays at their times). Everything is in the app: nothing is fetched.
+h) New in 1.3: a purchase begun on the App Store page (a promoted in-app purchase) opens the app's offer and finishes there.
+i) New in 1.3: a Safari web extension types the same snippets on web pages with the keyboard the person already uses. In iOS Settings: Apps, Safari, Extensions, Slashtype: turn on Allow Extension and allow it on all websites. Then type /late in a text field of any page: it becomes the text. The page menu shows Slashtype with the list of snippets; a tap puts one at the cursor.
 
 3. THE KEYBOARD (guidelines 4.4 and 4.4.1)
 It types letters, numbers and symbols, has Shift, Delete, Space and Return, and a Next Keyboard key wherever iOS asks for one. It works with no network. RequestsOpenAccess is false: it never asks for Full Access and has no network access at all. It only reads the snippets file its own app wrote to the shared App Group. It shows no advertising, no purchase and no marketing, and starts no other app. It stores the keywords of the last snippets used, on the device, to show them first; it stores nothing else of what is typed.
+
+THE SAFARI EXTENSION (guideline 4.4.2): it asks for no website by itself and works only where the person allows it. While a keyword is typed in a text field it compares the last characters before the cursor with the person's keywords, on the device. It keeps and sends nothing of what is typed or read, has no server, no advertising and no tracking, and does not change pages in any other way. Its snippets come from the app over Safari's native messaging.
 
 4. IN-APP PURCHASE
 One non-consumable, co.slashtype.ios.unlimited ("Unlimited snippets"): no limit on the number of snippets, paid once, with Family Sharing. To see it: Settings (top left), Unlimited snippets; or add snippets until there are 10 and tap "+". Restore purchase is on the same screen. Nothing else is sold, and the app links to no other way of paying.
@@ -25,4 +26,4 @@ One non-consumable, co.slashtype.ios.unlimited ("Unlimited snippets"): no limit 
 Slashtype also exists for the Mac. A person who already uses it can choose Settings, "Connect your Slashtype library": the app shows a code and a button that copies it, slashtype.co opens inside the app, the person signs in and pastes the code there, and their snippets are read into the app. This is optional and free, and nothing is sold there. Every feature of the app works without it. Account deletion: Settings, "Your account, and how to delete it" opens the account page, where "Delete account" deletes the account and its snippets (5.1.1(v)). "Disconnect this iPhone" removes the library from the device.
 
 6. DATA
-Without a connected library, nothing the person writes leaves the device. With one, snippets added in the app are saved to the person's own library on our server over HTTPS. No tracking, no third-party SDKs, no advertising.
+Without a connected library, nothing the person writes leaves the device. With one, snippets added in the app are saved to the person's own library on our server over HTTPS. No tracking, no third-party SDKs, no ads.

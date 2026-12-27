@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Expansor de texto: digite um /atalho em um campo de texto e insira seus trechos, modelos e respostas prontas."
+ },
+ "locale": {
+  "message": "pt_BR"
+ },
+ "search": {
+  "message": "Pesquisar seus trechos"
+ },
+ "snippetsList": {
+  "message": "Trechos"
+ },
+ "expandToggle": {
+  "message": "Expandir atalhos enquanto digito"
+ },
+ "offerToggle": {
+  "message": "Mostrar os trechos possíveis enquanto digito um atalho"
+ },
+ "emptyLibrary": {
+  "message": "Ainda não há trechos. Adicione um e digite o atalho dele em qualquer campo de texto."
+ },
+ "noMatch": {
+  "message": "Nenhum trecho corresponde."
+ },
+ "copied": {
+  "message": "$1 copiado. Clique em um campo de texto e cole."
+ },
+ "clickFirst": {
+  "message": "Clique primeiro em um campo de texto da página e escolha o trecho de novo."
+ }
+}

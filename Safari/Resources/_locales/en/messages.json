@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Text expander: type a /keyword in any text box to insert your snippets, templates and canned responses."
+ },
+ "locale": {
+  "message": "en"
+ },
+ "search": {
+  "message": "Search your snippets"
+ },
+ "snippetsList": {
+  "message": "Snippets"
+ },
+ "expandToggle": {
+  "message": "Expand keywords as I type"
+ },
+ "offerToggle": {
+  "message": "Show matching snippets while I type a keyword"
+ },
+ "emptyLibrary": {
+  "message": "No snippets yet. Add one, then type its keyword in any text box."
+ },
+ "noMatch": {
+  "message": "No snippet matches that."
+ },
+ "copied": {
+  "message": "Copied $1. Click in a text box and paste it."
+ },
+ "clickFirst": {
+  "message": "Click in a text box on the page first, then choose the snippet again."
+ }
+}

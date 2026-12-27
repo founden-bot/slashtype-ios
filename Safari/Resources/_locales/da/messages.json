@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Skriv en /forkortelse i et tekstfelt, og få hele teksten: standardtekster, skabeloner og standardsvar."
+ },
+ "locale": {
+  "message": "da"
+ },
+ "search": {
+  "message": "Søg i dine standardtekster"
+ },
+ "snippetsList": {
+  "message": "Standardtekster"
+ },
+ "expandToggle": {
+  "message": "Udskift forkortelser, mens jeg skriver"
+ },
+ "offerToggle": {
+  "message": "Vis standardtekster, der passer, mens jeg skriver en forkortelse"
+ },
+ "emptyLibrary": {
+  "message": "Ingen standardtekster endnu. Tilføj en, og skriv så dens forkortelse i et tekstfelt."
+ },
+ "noMatch": {
+  "message": "Ingen standardtekst passer."
+ },
+ "copied": {
+  "message": "$1 er kopieret. Klik i et tekstfelt, og sæt den ind."
+ },
+ "clickFirst": {
+  "message": "Klik først i et tekstfelt på siden, og vælg så standardteksten igen."
+ }
+}

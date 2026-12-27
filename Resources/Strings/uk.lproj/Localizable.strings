@@ -141,3 +141,9 @@
 "Remove folder, keep snippets" = "Прибрати папку, залишити шаблони";
 "Work" = "Робота";
 "Personal" = "Особисте";
+"Keywords in Safari" = "Скорочення в Safari";
+"On in Safari" = "Увімкнено в Safari";
+"On web pages you keep the keyboard you have: type a keyword in a text field and its text is there." = "На вебсторінках залишається ваша звична клавіатура: наберіть скорочення в текстовому полі, і з’явиться його текст.";
+"Open the Settings app and tap Apps, then Safari, Extensions and Slashtype." = "Відкрийте програму «Параметри» й торкніть «Програми», потім Safari, «Розширення» та Slashtype.";
+"Turn on Allow Extension, and allow it on all websites." = "Увімкніть параметр «Дозволити розширення» і дозвольте його на всіх вебсайтах.";
+"What you type on web pages stays on your iPhone." = "Те, що ви набираєте на вебсторінках, залишається на вашому iPhone.";

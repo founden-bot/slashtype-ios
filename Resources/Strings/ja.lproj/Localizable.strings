@@ -141,3 +141,9 @@
 "Remove folder, keep snippets" = "フォルダを削除（定型文は残す）";
 "Work" = "仕事";
 "Personal" = "プライベート";
+"Keywords in Safari" = "Safariでキーワード";
+"On in Safari" = "Safariでオンになっています";
+"On web pages you keep the keyboard you have: type a keyword in a text field and its text is there." = "ウェブページでは、いつものキーボードのままで使えます。入力欄にキーワードを打つと、登録した文章に変わります。";
+"Open the Settings app and tap Apps, then Safari, Extensions and Slashtype." = "設定アプリを開き、「アプリ」、「Safari」、「機能拡張」、「Slashtype」の順にタップします。";
+"Turn on Allow Extension, and allow it on all websites." = "「機能拡張を許可」をオンにして、すべてのWebサイトで許可します。";
+"What you type on web pages stays on your iPhone." = "ウェブページで入力した内容がiPhoneの外に出ることはありません。";

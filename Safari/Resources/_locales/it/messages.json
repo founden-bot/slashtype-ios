@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Espansore di testo: digita un'abbreviazione come /grazie e compare lo snippet, il modello o la risposta rapida."
+ },
+ "locale": {
+  "message": "it"
+ },
+ "search": {
+  "message": "Cerca tra i tuoi snippet"
+ },
+ "snippetsList": {
+  "message": "Snippet"
+ },
+ "expandToggle": {
+  "message": "Espandi le abbreviazioni mentre scrivo"
+ },
+ "offerToggle": {
+  "message": "Mostra gli snippet corrispondenti mentre digito un'abbreviazione"
+ },
+ "emptyLibrary": {
+  "message": "Non hai ancora snippet. Aggiungine uno, poi digita la sua abbreviazione in un campo di testo."
+ },
+ "noMatch": {
+  "message": "Nessuno snippet trovato."
+ },
+ "copied": {
+  "message": "Testo di $1 copiato. Fai clic in un campo di testo e incollalo."
+ },
+ "clickFirst": {
+  "message": "Prima fai clic in un campo di testo della pagina, poi scegli di nuovo lo snippet."
+ }
+}

@@ -141,3 +141,9 @@
 "Remove folder, keep snippets" = "移除檔案夾，保留文字";
 "Work" = "工作";
 "Personal" = "個人";
+"Keywords in Safari" = "在 Safari 中使用縮寫";
+"On in Safari" = "已在 Safari 中開啟";
+"On web pages you keep the keyboard you have: type a keyword in a text field and its text is there." = "在網頁上不必切換鍵盤：在輸入框輸入縮寫，對應的文字就會出現。";
+"Open the Settings app and tap Apps, then Safari, Extensions and Slashtype." = "打開「設定」App，依序點一下「App」、「Safari」、「延伸功能」和「Slashtype」。";
+"Turn on Allow Extension, and allow it on all websites." = "開啟「允許延伸功能」，並允許它用於所有網站。";
+"What you type on web pages stays on your iPhone." = "你在網頁上輸入的內容只會留在你的 iPhone 上。";

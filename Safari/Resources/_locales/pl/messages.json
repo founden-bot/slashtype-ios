@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Autotekst w przeglądarce: wpisz /skrót w polu tekstowym, a wstawi się szablon wiadomości lub gotowa odpowiedź."
+ },
+ "locale": {
+  "message": "pl"
+ },
+ "search": {
+  "message": "Szukaj w szablonach"
+ },
+ "snippetsList": {
+  "message": "Szablony"
+ },
+ "expandToggle": {
+  "message": "Zamieniaj skróty na tekst, gdy piszę"
+ },
+ "offerToggle": {
+  "message": "Pokazuj pasujące szablony, gdy wpisuję skrót"
+ },
+ "emptyLibrary": {
+  "message": "Nie masz jeszcze szablonów. Dodaj pierwszy, a potem wpisz jego skrót w dowolnym polu tekstowym."
+ },
+ "noMatch": {
+  "message": "Żaden szablon nie pasuje."
+ },
+ "copied": {
+  "message": "Skopiowano tekst $1. Kliknij pole tekstowe i wklej go."
+ },
+ "clickFirst": {
+  "message": "Najpierw kliknij pole tekstowe na stronie, a potem wybierz szablon jeszcze raz."
+ }
+}

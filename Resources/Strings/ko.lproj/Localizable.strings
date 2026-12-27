@@ -141,3 +141,9 @@
 "Remove folder, keep snippets" = "폴더만 제거하고 상용구 유지";
 "Work" = "업무";
 "Personal" = "개인";
+"Keywords in Safari" = "Safari에서 단축어 사용";
+"On in Safari" = "Safari에서 켜져 있음";
+"On web pages you keep the keyboard you have: type a keyword in a text field and its text is there." = "웹페이지에서는 쓰던 키보드를 그대로 쓰면 됩니다. 입력란에 단축어를 치면 저장한 글이 들어갑니다.";
+"Open the Settings app and tap Apps, then Safari, Extensions and Slashtype." = "설정 앱을 열고 앱, Safari, 확장 프로그램, Slashtype을 차례로 탭하세요.";
+"Turn on Allow Extension, and allow it on all websites." = "확장 프로그램 허용을 켜고 모든 웹사이트에서 허용하세요.";
+"What you type on web pages stays on your iPhone." = "웹페이지에 입력한 내용은 iPhone 밖으로 나가지 않습니다.";

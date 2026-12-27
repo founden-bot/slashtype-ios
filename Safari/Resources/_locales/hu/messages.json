@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Szövegsablonok rövidítéssel: írjon be egy /rövidítést, és megjelenik a teljes szöveg, sablon vagy kész válasz."
+ },
+ "locale": {
+  "message": "hu"
+ },
+ "search": {
+  "message": "Keresés a sablonok között"
+ },
+ "snippetsList": {
+  "message": "Sablonok"
+ },
+ "expandToggle": {
+  "message": "Rövidítések cseréje gépelés közben"
+ },
+ "offerToggle": {
+  "message": "Egyező sablonok megjelenítése rövidítés beírásakor"
+ },
+ "emptyLibrary": {
+  "message": "Még nincs sablonja. Vegyen fel egyet, majd írja be a rövidítését bármelyik szövegmezőbe."
+ },
+ "noMatch": {
+  "message": "Nincs ilyen sablon."
+ },
+ "copied": {
+  "message": "$1 szövege a vágólapon van. Kattintson egy szövegmezőbe, és illessze be."
+ },
+ "clickFirst": {
+  "message": "Először kattintson az oldal egyik szövegmezőjébe, majd válassza ki újra a sablont."
+ }
+}

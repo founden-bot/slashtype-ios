@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Metin genişletici: bir metin kutusuna /kısaltma yazın, hazır metniniz, şablonunuz veya yanıtınız gelsin."
+ },
+ "locale": {
+  "message": "tr"
+ },
+ "search": {
+  "message": "Hazır metinlerde ara"
+ },
+ "snippetsList": {
+  "message": "Hazır metinler"
+ },
+ "expandToggle": {
+  "message": "Yazarken kısaltmaları tam metne çevir"
+ },
+ "offerToggle": {
+  "message": "Kısaltma yazarken eşleşen hazır metinleri göster"
+ },
+ "emptyLibrary": {
+  "message": "Henüz hazır metin yok. Bir tane ekleyin, sonra kısaltmasını herhangi bir metin kutusuna yazın."
+ },
+ "noMatch": {
+  "message": "Eşleşen hazır metin yok."
+ },
+ "copied": {
+  "message": "$1 metni kopyalandı. Bir metin kutusuna tıklayıp yapıştırın."
+ },
+ "clickFirst": {
+  "message": "Önce sayfadaki bir metin kutusuna tıklayın, ardından hazır metni yeniden seçin."
+ }
+}

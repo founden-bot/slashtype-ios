@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Tekstuitbreiding: typ een /trefwoord in een tekstvak en krijg je tekstfragment, sjabloon of standaardantwoord."
+ },
+ "locale": {
+  "message": "nl"
+ },
+ "search": {
+  "message": "Zoek in je tekstfragmenten"
+ },
+ "snippetsList": {
+  "message": "Tekstfragmenten"
+ },
+ "expandToggle": {
+  "message": "Trefwoorden uitbreiden tijdens het typen"
+ },
+ "offerToggle": {
+  "message": "Toon passende tekstfragmenten terwijl ik een trefwoord typ"
+ },
+ "emptyLibrary": {
+  "message": "Nog geen tekstfragmenten. Voeg er een toe en typ dan het trefwoord in een tekstvak."
+ },
+ "noMatch": {
+  "message": "Geen tekstfragment komt overeen."
+ },
+ "copied": {
+  "message": "$1 gekopieerd. Klik in een tekstvak en plak het."
+ },
+ "clickFirst": {
+  "message": "Klik eerst in een tekstvak op de pagina en kies het tekstfragment dan opnieuw."
+ }
+}

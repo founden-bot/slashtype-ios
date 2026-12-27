@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Kirjoita tekstikenttään /lyhenne, ja sen tilalle tulee koko teksti: tekstipohja, viestipohja tai vakiovastaus."
+ },
+ "locale": {
+  "message": "fi"
+ },
+ "search": {
+  "message": "Hae tekstipohjista"
+ },
+ "snippetsList": {
+  "message": "Tekstipohjat"
+ },
+ "expandToggle": {
+  "message": "Vaihda lyhenteet teksteiksi, kun kirjoitan"
+ },
+ "offerToggle": {
+  "message": "Näytä sopivat tekstipohjat, kun kirjoitan lyhennettä"
+ },
+ "emptyLibrary": {
+  "message": "Ei vielä tekstipohjia. Lisää yksi ja kirjoita sen lyhenne tekstikenttään."
+ },
+ "noMatch": {
+  "message": "Mikään tekstipohja ei vastaa hakua."
+ },
+ "copied": {
+  "message": "$1 on kopioitu. Napsauta tekstikenttää ja liitä teksti siihen."
+ },
+ "clickFirst": {
+  "message": "Napsauta ensin sivun tekstikenttää ja valitse tekstipohja sitten uudelleen."
+ }
+}
