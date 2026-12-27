@@ -2,6 +2,8 @@
 
 A keyboard with your own snippets: tap one, or type its `/keyword`, and its text is typed in any app.
 
+**Get it:** [App Store](https://apps.apple.com/app/id6850892977), free for 10 snippets. It also uses the library of Slashtype for [Mac](https://slashtype.co), [Windows](https://slashtype.co/windows) and [Android](https://slashtype.co/android), all of its snippets, at no extra cost: [one text expander for Mac, Windows, iPhone and Android](https://slashtype.co/text-expander-mac-windows-iphone?utm_source=github-slashtype-ios).
+
 - `Keyboard/` is the keyboard. It asks for no Full Access, so iOS gives it no network: it reads your snippets from a file the app wrote (an App Group) and types them.
 - `App/` is the app: your snippets and their folders, turning the keyboard on, one purchase, and an optional connection to a [Slashtype](https://slashtype.co) library. Whether Return follows a snippet, and its folder, are kept on the phone; the library does not know them.
 - `Resources/Answers.json` holds eight ready replies for people who sell things online, in six languages: the first screen offers them until they are added.
