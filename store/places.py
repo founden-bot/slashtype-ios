@@ -9,7 +9,7 @@ APP = "6850892977"
 SEARCHES = ["kr:복붙키보드", "kr:상용구", "tw:複製貼上鍵盤", "tw:複製貼上", "tr:kopyala yapıştır", "tr:hazır mesaj", "it:copia e incolla", "it:risposte rapide",
     "ru:копировать вставить", "de:textbausteine", "de:auto paste", "jp:定型文キーボード", "jp:定型文", "fr:copier coller", "es:copiar y pegar", "mx:copiar y pegar",
     "br:copiar e colar", "sa:نسخ ولصق", "nl:auto paste", "id:auto paste", "vn:copy paste", "ph:auto paste keyboard", "us:auto paste keyboard", "us:auto paste",
-    "us:copy paste keyboard", "us:text expander", "us:canned responses", "gb:auto paste keyboard", "au:auto paste keyboard", "ca:auto paste keyboard"]
+    "us:copy paste keyboard", "us:text expander", "us:text snippets", "us:text replacement", "gb:text expander", "au:text expander", "ca:text expander", "us:canned responses", "gb:auto paste keyboard", "au:auto paste keyboard", "ca:auto paste keyboard"]
 BROWSER = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Safari/605.1.15"}
 
 def read(url):
