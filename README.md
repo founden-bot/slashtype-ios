@@ -2,6 +2,8 @@
 
 A keyboard with your own snippets: tap one, or type its `/keyword`, and its text is typed in any app.
 
+- **Live on Google Workspace Marketplace (Gmail Add-on):** [Slashtype for Gmail](https://workspace.google.com/marketplace/app/slashtype_text_expander_and_canned_respo/531809974917) — 1-click canned responses in Gmail web & mobile, **compose-only permission (cannot read your mail)**, 20 free snippets with your Google account, synced to Mac, Windows & phones ([slashtype.co/gmail](https://slashtype.co/gmail?utm_source=github-mobile-readme)).
+
 **Get it:** [App Store](https://apps.apple.com/app/id6850892977), free for 10 snippets. It also uses the library of Slashtype for [Mac](https://slashtype.co), [Windows](https://slashtype.co/windows) and [Android](https://slashtype.co/android), all of its snippets, at no extra cost: [one text expander for Mac, Windows, iPhone and Android](https://slashtype.co/text-expander-mac-windows-iphone?utm_source=github-slashtype-ios).
 
 - `Keyboard/` is the keyboard. It asks for no Full Access, so iOS gives it no network: it reads your snippets from a file the app wrote (an App Group) and types them.
