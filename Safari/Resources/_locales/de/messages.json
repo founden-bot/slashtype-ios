@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Tippe ein /Kürzel in ein Textfeld und erhalte deinen Baustein, deine Vorlage oder Antwort."
+ },
+ "locale": {
+  "message": "de"
+ },
+ "search": {
+  "message": "Textbausteine durchsuchen"
+ },
+ "snippetsList": {
+  "message": "Textbausteine"
+ },
+ "expandToggle": {
+  "message": "Kürzel beim Tippen ersetzen"
+ },
+ "offerToggle": {
+  "message": "Passende Textbausteine beim Tippen eines Kürzels zeigen"
+ },
+ "emptyLibrary": {
+  "message": "Noch keine Textbausteine. Füge einen hinzu und tippe dann sein Kürzel in ein Textfeld."
+ },
+ "noMatch": {
+  "message": "Kein Textbaustein passt dazu."
+ },
+ "copied": {
+  "message": "$1 kopiert. Klicke in ein Textfeld und füge es ein."
+ },
+ "clickFirst": {
+  "message": "Klicke zuerst in ein Textfeld auf der Seite und wähle den Textbaustein dann erneut."
+ }
+}

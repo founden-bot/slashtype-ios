@@ -141,3 +141,9 @@
 "Remove folder, keep snippets" = "Mappa eltávolítása, sablonok megtartása";
 "Work" = "Munka";
 "Personal" = "Személyes";
+"Keywords in Safari" = "Rövidítések a Safariban";
+"On in Safari" = "Bekapcsolva a Safariban";
+"On web pages you keep the keyboard you have: type a keyword in a text field and its text is there." = "A weboldalakon marad a megszokott billentyűzete: írjon be egy rövidítést egy szövegmezőbe, és megjelenik a szövege.";
+"Open the Settings app and tap Apps, then Safari, Extensions and Slashtype." = "Nyissa meg a Beállítások appot, és koppintson az Appok, majd a Safari, a Bővítmények és a Slashtype lehetőségre.";
+"Turn on Allow Extension, and allow it on all websites." = "Kapcsolja be a Bővítmény engedélyezése beállítást, és engedélyezze minden webhelyen.";
+"What you type on web pages stays on your iPhone." = "Amit a weboldalakon beír, az iPhone-ján marad.";

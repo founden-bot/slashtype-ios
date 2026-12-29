@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<input id="search" type="search" dir="auto" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" data-i18n-placeholder="search" data-i18n-aria-label="search">
+<p id="said" role="status" hidden></p>
+<ul id="list" data-i18n-aria-label="snippetsList"></ul>
+<p id="none" class="muted" hidden></p>
+<div id="switches">
+<label><input type="checkbox" id="expand" switch><span data-i18n="expandToggle"></span></label>
+<label><input type="checkbox" id="offer" switch><span data-i18n="offerToggle"></span></label>
+</div>
+<script src="i18n.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

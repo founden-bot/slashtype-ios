@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Textové zkratky: napište /zkratku do textového pole a vloží se celá šablona, zpráva nebo hotová odpověď."
+ },
+ "locale": {
+  "message": "cs"
+ },
+ "search": {
+  "message": "Hledat v šablonách"
+ },
+ "snippetsList": {
+  "message": "Šablony"
+ },
+ "expandToggle": {
+  "message": "Nahrazovat zkratky při psaní"
+ },
+ "offerToggle": {
+  "message": "Při psaní zkratky nabízet odpovídající šablony"
+ },
+ "emptyLibrary": {
+  "message": "Zatím nemáte žádné šablony. Přidejte první a pak napište její zkratku do libovolného textového pole."
+ },
+ "noMatch": {
+  "message": "Žádná šablona neodpovídá."
+ },
+ "copied": {
+  "message": "Text pro $1 je zkopírovaný. Klikněte do textového pole a vložte ho."
+ },
+ "clickFirst": {
+  "message": "Nejdřív klikněte do textového pole na stránce a pak šablonu vyberte znovu."
+ }
+}

@@ -105,6 +105,67 @@ final class WalkTests: XCTestCase {
         keep("04-on")
     }
 
+    /// Keywords typed on a web page with Apple's own keyboard: the part of the app that works in Safari, turned on by the
+    /// app's button as a person does (scripts/walk.sh serves UITests/Page).
+    func testS_Safari() {
+        start(["-welcomed", "YES"])
+        app.buttons["Settings"].firstMatch.tap()
+        tap("safari")
+        keep("s1-screen")
+        if !app.staticTexts["On in Safari"].waitForExistence(timeout: 3) {
+        settings.launch()
+        for name in ["Apps", "Safari", "Extensions", "Slashtype"] { print("SETTINGS", name, row(name)); Thread.sleep(forTimeInterval: 1.5) }
+        keep("s2-by-hand", after: 1)
+        let toggle = settings.switches["Allow Extension"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 15))
+        if toggle.value as? String != "1" { toggle.switches.firstMatch.exists ? toggle.switches.firstMatch.tap() : toggle.tap() }
+        keep("s3-on", after: 2)
+        for name in ["All Websites", "Other Websites"] where settings.staticTexts[name].waitForExistence(timeout: 3) {
+            _ = row(name); keep("s4-websites", after: 1); _ = row("Allow", tries: 2); break
+        }
+        keep("s5-allowed", after: 1)
+        app.activate()
+        XCTAssertTrue(app.staticTexts["On in Safari"].waitForExistence(timeout: 10), "the app sees that it is on")
+        keep("s6-seen")
+        }
+
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        safari.launch()
+        safari.open(URL(string: "http://localhost:8123/form.html")!)
+        let address = "48 Maple Street, Apt 3\nPortland, OR 97205"
+        let one = safari.webViews.textFields["One line"].firstMatch
+        if !one.waitForExistence(timeout: 40) { keep("stuck-page"); print("TREE", safari.debugDescription.prefix(6000)) }
+        Thread.sleep(forTimeInterval: 4)
+        func typed(_ field: XCUIElement, _ text: String, _ want: String, _ why: String) {
+            for i in 0 ..< 5 where !safari.keyboards.firstMatch.exists || i == 0 { field.coordinate(withNormalizedOffset: .init(dx: 0.3, dy: 0.5)).tap(); Thread.sleep(forTimeInterval: 2) }
+            if !safari.keyboards.firstMatch.exists { keep("stuck-keyboard"); print("TREE", safari.debugDescription.prefix(6000)) }
+            safari.typeText(text)
+            for _ in 0 ..< 20 where field.value as? String != want { Thread.sleep(forTimeInterval: 0.3) }
+            keep("s-" + why.prefix(12).replacingOccurrences(of: " ", with: "-"))
+            print("WEB", why, "|", field.value as? String ?? "nil")
+            XCTAssertEqual(field.value as? String, want, why)
+        }
+        continueAfterFailure = true
+        typed(one, "I am /late", "I am Running about 10 minutes late, sorry! See you soon.", "one line")
+        typed(safari.webViews.textViews["More lines"].firstMatch, "/addr", address, "more lines")
+        typed(safari.webViews.textViews["Rich text"].firstMatch, "/thanks", "Thank you so much, I really appreciate it!", "rich text")
+        // On the keys of the screen, as a thumb does: the keyboard may make the first letter a capital by itself.
+        let more = safari.webViews.textViews["More lines"].firstMatch
+        more.coordinate(withNormalizedOffset: .init(dx: 0.9, dy: 0.85)).tap(); Thread.sleep(forTimeInterval: 1)
+        safari.typeText("\n")
+        func key(_ names: String...) {
+            for name in names { let k = safari.keyboards.keys[name].firstMatch; if k.exists, k.isHittable { k.tap(); return }; let b = safari.keyboards.buttons[name].firstMatch; if b.exists, b.isHittable { b.tap(); return } }
+            print("NOKEY", names, safari.keyboards.firstMatch.debugDescription.prefix(3000)); XCTFail("no key \(names)")
+        }
+        key("numbers", "more"); key("/"); keep("s-numbers", after: 0.5)
+        key("letters", "more"); key("S", "s"); keep("s-offers", after: 1)
+        key("i", "I"); key("g", "G")
+        for _ in 0 ..< 10 where !(more.value as? String ?? "").hasSuffix("Maple Studio") { Thread.sleep(forTimeInterval: 0.3) }
+        print("WEB keys |", more.value as? String ?? "nil")
+        keep("s-keys")
+        XCTAssertEqual(more.value as? String, address + "\nKind regards,\nEmma\nMaple Studio", "typed on the keys")
+    }
+
     /// Taps a row of Settings, scrolling to it: first the list on the left (all there is on an iPhone), then the right one.
     private func row(_ name: String, tries: Int = 14) -> Bool {
         let e = settings.staticTexts[name].firstMatch

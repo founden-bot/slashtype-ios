@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Scrie o /scurtătură într-un câmp de text și apare textul complet, mesajul sau răspunsul predefinit."
+ },
+ "locale": {
+  "message": "ro"
+ },
+ "search": {
+  "message": "Caută în șabloane"
+ },
+ "snippetsList": {
+  "message": "Șabloane"
+ },
+ "expandToggle": {
+  "message": "Înlocuiește scurtăturile în timp ce scriu"
+ },
+ "offerToggle": {
+  "message": "Arată șabloanele potrivite când scriu o scurtătură"
+ },
+ "emptyLibrary": {
+  "message": "Nu ai încă niciun șablon. Adaugă unul, apoi scrie-i scurtătura în orice câmp de text."
+ },
+ "noMatch": {
+  "message": "Niciun șablon nu se potrivește."
+ },
+ "copied": {
+  "message": "Am copiat textul pentru $1. Dă clic într-un câmp de text și lipește-l."
+ },
+ "clickFirst": {
+  "message": "Dă mai întâi clic într-un câmp de text din pagină, apoi alege din nou șablonul."
+ }
+}

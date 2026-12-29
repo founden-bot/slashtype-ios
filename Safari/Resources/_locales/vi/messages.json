@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Gõ tắt văn bản: gõ từ viết tắt như /camon là có ngay văn bản mẫu, câu trả lời soạn sẵn trong mọi ô nhập."
+ },
+ "locale": {
+  "message": "vi"
+ },
+ "search": {
+  "message": "Tìm văn bản mẫu"
+ },
+ "snippetsList": {
+  "message": "Văn bản mẫu"
+ },
+ "expandToggle": {
+  "message": "Thay từ viết tắt ngay khi tôi gõ"
+ },
+ "offerToggle": {
+  "message": "Gợi ý văn bản mẫu khi tôi gõ từ viết tắt"
+ },
+ "emptyLibrary": {
+  "message": "Chưa có văn bản mẫu nào. Hãy thêm một mẫu, rồi gõ từ viết tắt của mẫu đó vào ô nhập bất kỳ."
+ },
+ "noMatch": {
+  "message": "Không có văn bản mẫu nào khớp."
+ },
+ "copied": {
+  "message": "Đã sao chép $1. Nhấp vào một ô nhập rồi dán."
+ },
+ "clickFirst": {
+  "message": "Hãy nhấp vào một ô nhập trên trang trước, rồi chọn lại văn bản mẫu."
+ }
+}

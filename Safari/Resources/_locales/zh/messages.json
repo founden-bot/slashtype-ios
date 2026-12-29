@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "好用的文本扩展工具：在任意输入框输入 /缩写，保存好的快捷短语、模板和常用回复就会自动填入。无需注册账号。"
+ },
+ "locale": {
+  "message": "zh_CN"
+ },
+ "search": {
+  "message": "搜索快捷短语"
+ },
+ "snippetsList": {
+  "message": "快捷短语"
+ },
+ "expandToggle": {
+  "message": "输入缩写时自动替换成快捷短语"
+ },
+ "offerToggle": {
+  "message": "输入缩写时显示匹配的快捷短语"
+ },
+ "emptyLibrary": {
+  "message": "还没有快捷短语。先添加一条，再到任意输入框里输入它的缩写。"
+ },
+ "noMatch": {
+  "message": "没有匹配的快捷短语。"
+ },
+ "copied": {
+  "message": "已复制 $1 的内容。点击输入框，然后粘贴。"
+ },
+ "clickFirst": {
+  "message": "请先点击网页上的输入框，再重新选择快捷短语。"
+ }
+}

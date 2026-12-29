@@ -35,6 +35,7 @@ jobs:
           mkdir -p build/Payload && cp -R build/Slashtype.xcarchive/Products/Applications/Slashtype.app build/Payload/
           A=build/Payload/Slashtype.app
           codesign --force --sign - --entitlements Support/Keyboard.entitlements $A/PlugIns/SlashtypeKeyboard.appex
+          codesign --force --sign - --entitlements Support/Safari.entitlements $A/PlugIns/SlashtypeSafari.appex
           codesign --force --sign - --entitlements Support/Slashtype.entitlements $A
           codesign -d --entitlements - $A/PlugIns/SlashtypeKeyboard.appex
           (cd build && zip -qry Slashtype.ipa Payload) && ls -la build/Slashtype.ipa

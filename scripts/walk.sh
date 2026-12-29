@@ -30,13 +30,16 @@ defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || 
 [ "$*" = probe ] && { ./scripts/probe.sh "$DEVICE"; exit; }
 # Every test but the one that turns the keyboard on in Settings finds it on already, and first in line. The app is
 # installed before that, and the simulator started again after it: iOS drops a keyboard it cannot find from the list.
-case "$*" in *testA_*|shop|rules) ;; *)
+case "$*" in *testA_*|*testS_*|shop|rules) ;; *)
   xcrun simctl install "$DEVICE" build/derived/Build/Products/Debug-iphonesimulator/Slashtype.app
   xcrun simctl spawn "$DEVICE" defaults write -g AppleKeyboards -array co.slashtype.ios.keyboard "en_US@sw=QWERTY;hw=Automatic" "emoji@sw=Emoji"
   xcrun simctl spawn "$DEVICE" defaults write -g AppleKeyboardsExpanded -int 1
   xcrun simctl spawn "$DEVICE" pluginkit -e use -i co.slashtype.ios.keyboard
   xcrun simctl shutdown "$DEVICE"; xcrun simctl boot "$DEVICE"; xcrun simctl bootstatus "$DEVICE" -b > /dev/null
   xcrun simctl spawn "$DEVICE" defaults read -g AppleKeyboards; date -u +"restarted %T" ;; esac
+# The page testS_ types in.
+(cd UITests/Page && exec python3 -m http.server 8123 > /dev/null 2>&1) &
+SERVER=$!; trap 'kill $SERVER' EXIT
 xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
 ONLY=(); for t in "$@"; do case $t in rules) t=SlashtypeTests/RulesTests ;; shop) t=SlashtypeTests/ShopTests ;; *) t=SlashtypeUITests/WalkTests/$t ;; esac; ONLY+=("-only-testing:$t"); done
 xcodebuild test-without-building -project Slashtype.xcodeproj -scheme Slashtype -derivedDataPath build/derived -destination "id=$DEVICE" \

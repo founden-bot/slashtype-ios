@@ -27,7 +27,7 @@ targets:
       - path: Resources/Occasions.json
       - path: Resources/PrivacyInfo.xcprivacy
       - path: Resources/Strings
-    dependencies: [{ target: SlashtypeKeyboard }]
+    dependencies: [{ target: SlashtypeKeyboard }, { target: SlashtypeSafari }]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: co.slashtype.ios
@@ -79,6 +79,54 @@ targets:
             PrefersRightToLeft: false
             PrimaryLanguage: en-US
             RequestsOpenAccess: false
+  # Keywords in the text fields of web pages, with any keyboard (scripts/safari.py fills Safari/Resources).
+  SlashtypeSafari:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Safari/SafariHandler.swift
+      - path: Shared
+      - path: Resources/Keyboard/PrivacyInfo.xcprivacy
+      - path: Safari/Resources/manifest.json
+        buildPhase: resources
+      - path: Safari/Resources/background.js
+        buildPhase: resources
+      - path: Safari/Resources/fresh.js
+        buildPhase: resources
+      - path: Safari/Resources/rules.js
+        buildPhase: resources
+      - path: Safari/Resources/content.js
+        buildPhase: resources
+      - path: Safari/Resources/i18n.js
+        buildPhase: resources
+      - path: Safari/Resources/popup.js
+        buildPhase: resources
+      - path: Safari/Resources/popup.html
+        buildPhase: resources
+      - path: Safari/Resources/popup.css
+        buildPhase: resources
+      - path: Safari/Resources/icons
+        type: folder
+        buildPhase: resources
+      - path: Safari/Resources/_locales
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: co.slashtype.ios.safari
+        PRODUCT_NAME: SlashtypeSafari
+        CODE_SIGN_ENTITLEMENTS: Support/Safari.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+    info:
+      path: Support/Safari-Info.plist
+      properties:
+        CFBundleDisplayName: Slashtype
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariHandler
   SlashtypeTests:
     type: bundle.unit-test
     platform: iOS
@@ -110,7 +158,7 @@ targets:
         TEST_TARGET_NAME: Slashtype
 schemes:
   Slashtype:
-    build: { targets: { Slashtype: all, SlashtypeKeyboard: all, SlashtypeTests: [test], SlashtypeUITests: [test] } }
+    build: { targets: { Slashtype: all, SlashtypeKeyboard: all, SlashtypeSafari: all, SlashtypeTests: [test], SlashtypeUITests: [test] } }
     run: { config: Debug, storeKitConfiguration: store/Slashtype.storekit }
     test:
       config: Debug

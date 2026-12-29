@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Pintasan teks: ketik /pintasan di kolom teks mana pun, langsung jadi template, balasan, atau teks lengkap Anda."
+ },
+ "locale": {
+  "message": "id"
+ },
+ "search": {
+  "message": "Cari template Anda"
+ },
+ "snippetsList": {
+  "message": "Template"
+ },
+ "expandToggle": {
+  "message": "Ganti pintasan saat saya mengetik"
+ },
+ "offerToggle": {
+  "message": "Tampilkan template yang cocok saat saya mengetik pintasan"
+ },
+ "emptyLibrary": {
+  "message": "Belum ada template. Tambahkan satu, lalu ketik pintasannya di kolom teks mana pun."
+ },
+ "noMatch": {
+  "message": "Tidak ada template yang cocok."
+ },
+ "copied": {
+  "message": "$1 disalin. Klik di kolom teks, lalu tempelkan."
+ },
+ "clickFirst": {
+  "message": "Klik dulu di kolom teks pada halaman, lalu pilih templatenya lagi."
+ }
+}

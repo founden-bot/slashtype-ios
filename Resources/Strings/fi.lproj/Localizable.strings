@@ -141,3 +141,9 @@
 "Remove folder, keep snippets" = "Poista kansio, säilytä tekstipohjat";
 "Work" = "Työ";
 "Personal" = "Omat";
+"Keywords in Safari" = "Lyhenteet Safarissa";
+"On in Safari" = "Käytössä Safarissa";
+"On web pages you keep the keyboard you have: type a keyword in a text field and its text is there." = "Verkkosivuilla käytät omaa näppäimistöäsi: kirjoita lyhenne tekstikenttään, ja teksti tulee sen tilalle.";
+"Open the Settings app and tap Apps, then Safari, Extensions and Slashtype." = "Avaa Asetukset-appi ja napauta Apit, sitten Safari, Laajennukset ja Slashtype.";
+"Turn on Allow Extension, and allow it on all websites." = "Laita päälle Salli laajennus ja salli se kaikilla verkkosivustoilla.";
+"What you type on web pages stays on your iPhone." = "Se, mitä kirjoitat verkkosivuilla, pysyy iPhonessasi.";

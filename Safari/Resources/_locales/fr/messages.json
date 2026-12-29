@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Tapez un /raccourci dans un champ de texte pour insérer vos extraits, modèles et réponses types."
+ },
+ "locale": {
+  "message": "fr"
+ },
+ "search": {
+  "message": "Rechercher vos extraits"
+ },
+ "snippetsList": {
+  "message": "Extraits"
+ },
+ "expandToggle": {
+  "message": "Développer les raccourcis pendant la frappe"
+ },
+ "offerToggle": {
+  "message": "Afficher les extraits possibles pendant que je tape un raccourci"
+ },
+ "emptyLibrary": {
+  "message": "Aucun extrait pour l'instant. Ajoutez-en un, puis tapez son raccourci dans un champ de texte."
+ },
+ "noMatch": {
+  "message": "Aucun extrait ne correspond."
+ },
+ "copied": {
+  "message": "$1 copié. Cliquez dans un champ de texte et collez-le."
+ },
+ "clickFirst": {
+  "message": "Cliquez d'abord dans un champ de texte de la page, puis choisissez à nouveau l'extrait."
+ }
+}

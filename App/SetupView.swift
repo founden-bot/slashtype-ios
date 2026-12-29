@@ -62,6 +62,9 @@ struct SetupView: View {
                 Label("In any app, touch and hold the globe key and choose Slashtype.", systemImage: "globe")
                 NavigationLink(value: LibraryView.Place.practice) { Text("Try it now").fontWeight(.semibold) }
             } header: { Text("Then, to use it") }
+            Section {
+                NavigationLink { SafariView() } label: { Label("Keywords in Safari", systemImage: "safari") }
+            } footer: { Text("On web pages you keep the keyboard you have: type a keyword in a text field and its text is there.") }
         }
         .navigationTitle("Turn on the keyboard")
         .navigationBarTitleDisplayMode(.inline)

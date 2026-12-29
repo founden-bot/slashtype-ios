@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Skriv en /förkortning i valfritt textfält och få hela texten: textsnuttar, mallar och standardsvar."
+ },
+ "locale": {
+  "message": "sv"
+ },
+ "search": {
+  "message": "Sök bland dina textsnuttar"
+ },
+ "snippetsList": {
+  "message": "Textsnuttar"
+ },
+ "expandToggle": {
+  "message": "Byt ut förkortningar medan jag skriver"
+ },
+ "offerToggle": {
+  "message": "Visa textsnuttar som matchar när jag skriver en förkortning"
+ },
+ "emptyLibrary": {
+  "message": "Inga textsnuttar än. Lägg till en och skriv sedan dess förkortning i ett textfält."
+ },
+ "noMatch": {
+  "message": "Ingen textsnutt matchar."
+ },
+ "copied": {
+  "message": "$1 har kopierats. Klicka i ett textfält och klistra in."
+ },
+ "clickFirst": {
+  "message": "Klicka först i ett textfält på sidan och välj sedan textsnutten igen."
+ }
+}

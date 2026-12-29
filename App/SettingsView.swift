@@ -22,6 +22,7 @@ struct SettingsView: View {
                         NavigationLink { PaywallView(reachedLimit: false) } label: { Label("Unlimited snippets", systemImage: "infinity") }
                     }
                     NavigationLink { SetupView() } label: { Label("Turn on the keyboard", systemImage: "keyboard") }
+                    NavigationLink { SafariView() } label: { Label("Keywords in Safari", systemImage: "safari") }.accessibilityIdentifier("safari")
                 }
                 Section {
                     if cloud.isConnected {

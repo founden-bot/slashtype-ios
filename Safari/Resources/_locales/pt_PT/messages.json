@@ -1,0 +1,32 @@
+{
+ "about": {
+  "message": "Escreva um /atalho num campo de texto e surge o texto completo, um modelo ou uma resposta rápida."
+ },
+ "locale": {
+  "message": "pt_PT"
+ },
+ "search": {
+  "message": "Pesquisar modelos"
+ },
+ "snippetsList": {
+  "message": "Modelos"
+ },
+ "expandToggle": {
+  "message": "Substituir atalhos enquanto escrevo"
+ },
+ "offerToggle": {
+  "message": "Mostrar os modelos correspondentes enquanto escrevo um atalho"
+ },
+ "emptyLibrary": {
+  "message": "Ainda não tem modelos. Adicione um e escreva o respetivo atalho em qualquer campo de texto."
+ },
+ "noMatch": {
+  "message": "Nenhum modelo corresponde."
+ },
+ "copied": {
+  "message": "Texto de $1 copiado. Clique num campo de texto e cole-o."
+ },
+ "clickFirst": {
+  "message": "Clique primeiro num campo de texto da página e escolha novamente o modelo."
+ }
+}

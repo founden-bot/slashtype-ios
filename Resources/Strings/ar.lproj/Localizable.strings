@@ -141,3 +141,9 @@
 "Remove folder, keep snippets" = "إزالة المجلد مع إبقاء النصوص";
 "Work" = "العمل";
 "Personal" = "شخصي";
+"Keywords in Safari" = "الاختصارات في سفاري";
+"On in Safari" = "مفعّل في سفاري";
+"On web pages you keep the keyboard you have: type a keyword in a text field and its text is there." = "في صفحات الويب تبقى لوحة مفاتيحك كما هي: اكتب اختصارًا في حقل نص فيظهر نصه.";
+"Open the Settings app and tap Apps, then Safari, Extensions and Slashtype." = "افتح تطبيق الإعدادات واضغط على التطبيقات، ثم سفاري، ثم الملحقات، ثم Slashtype.";
+"Turn on Allow Extension, and allow it on all websites." = "فعّل السماح بالملحقات، واسمح به على جميع مواقع الويب.";
+"What you type on web pages stays on your iPhone." = "ما تكتبه في صفحات الويب يبقى على iPhone الخاص بك.";
