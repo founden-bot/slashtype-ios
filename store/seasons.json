@@ -1,5 +1,49 @@
 [
  {
+  "id": "freeweek",
+  "when": [
+   [
+    "2027-01-14",
+    "2027-01-18"
+   ]
+  ],
+  "words": {
+   "en-US": "Full version free until January 18, and yours for good: save as many texts as you like. Unlock it in the app's Settings. No subscription, no account.",
+   "en-CA": "Full version free until January 18, and yours for good: save as many texts as you like. Unlock it in the app's Settings. No subscription, no account.",
+   "en-GB": "Full version free until 18 January, and yours for good: save as many texts as you like. Unlock it in the app's Settings. No subscription, no account.",
+   "en-AU": "Full version free until 18 January, and yours for good: save as many texts as you like. Unlock it in the app's Settings. No subscription, no account.",
+   "de-DE": "Vollversion gratis bis 18. Januar, und sie bleibt deine: beliebig viele Texte speichern. In der App unter Einstellungen freischalten. Kein Abo, kein Konto.",
+   "fr-FR": "Version complète gratuite jusqu'au 18 janvier, et à vous pour toujours : autant de textes que vous voulez. À débloquer dans les Réglages de l'app. Sans abonnement.",
+   "es-ES": "Versión completa gratis hasta el 18 de enero, y tuya para siempre: guarda todos los textos que quieras. Desbloquéala en los Ajustes de la app. Sin suscripción.",
+   "es-MX": "Versión completa gratis hasta el 18 de enero, y tuya para siempre: guarda todos los textos que quieras. Desbloquéala en los Ajustes de la app. Sin suscripción.",
+   "pt-BR": "Versão completa grátis até 18 de janeiro, e sua para sempre: salve quantos textos quiser. Desbloqueie nos Ajustes do app. Sem assinatura e sem conta.",
+   "it": "Versione completa gratis fino al 18 gennaio, e resta tua: salva tutti i testi che vuoi. Si sblocca nelle Impostazioni dell'app. Nessun abbonamento, nessun account.",
+   "nl-NL": "Volledige versie gratis tot en met 18 januari, en die blijft van jou: bewaar zoveel teksten als je wilt. Ontgrendel hem in de app, bij Instellingen. Geen abonnement.",
+   "ja": "1月18日まで完全版が無料。定型文をいくつでも保存でき、その後もずっと使えます。アプリの「設定」で無制限にできます。サブスクもアカウントも不要です。",
+   "ko": "1월 18일까지 전체 버전 무료, 그 뒤에도 계속 내 것: 상용구를 원하는 만큼 저장하세요. 앱의 설정에서 무제한으로 바꾸면 돼요. 구독도 계정도 필요 없어요.",
+   "zh-Hans": "1月18日之前（含当天）完整版免费，永久有效：快捷短语想存多少就存多少。在 App 的“设置”中解锁。无需订阅，无需账户。",
+   "zh-Hant": "即日起至1月18日，完整版免費，永久有效：常用文字想存多少就存多少。在 App 的「設定」中解鎖。無需訂閱，無需帳號。",
+   "ru": "До 18 января включительно полная версия бесплатна, навсегда: сохраняйте сколько угодно шаблонов. Откройте «Настройки» в приложении. Без подписки и аккаунта.",
+   "uk": "До 18 січня включно повна версія безкоштовна, назавжди: зберігайте скільки завгодно шаблонів. Відкрийте «Налаштування» в додатку. Без підписки й акаунта.",
+   "el": "Η πλήρης έκδοση δωρεάν έως 18 Ιανουαρίου, και μένει δική σας: αποθηκεύστε όσα πρότυπα θέλετε. Ξεκλειδώστε την στις Ρυθμίσεις της εφαρμογής. Χωρίς συνδρομή.",
+   "he": "הגרסה המלאה בחינם עד 18 בינואר, ונשארת שלכם לתמיד: שומרים כמה תבניות שרוצים. מסירים את ההגבלה בהגדרות של האפליקציה. בלי מינוי ובלי חשבון.",
+   "ar-SA": "النسخة الكاملة مجانية حتى 18 يناير وتبقى لك دائمًا: احفظ ما تشاء من النصوص. أزل الحد من «الإعدادات» داخل التطبيق. بلا اشتراك ولا حساب.",
+   "th": "เวอร์ชันเต็มฟรีถึง 18 มกราคม และใช้ได้ตลอดไป บันทึกข้อความสำเร็จรูปได้ไม่จำกัด ปลดล็อกได้ในการตั้งค่าของแอป ไม่มีค่าสมาชิก ไม่ต้องมีบัญชี",
+   "pl": "Pełna wersja za darmo do 18 stycznia i na zawsze Twoja: zapisz tyle szablonów, ile chcesz. Odblokuj ją w Ustawieniach aplikacji. Bez subskrypcji i bez konta.",
+   "cs": "Plná verze zdarma do 18. ledna a zůstane vám napořád: uložte si libovolný počet šablon. Odemknete ji v Nastavení aplikace. Bez předplatného a bez účtu.",
+   "hu": "A teljes verzió január 18-ig ingyenes, és örökre az Öné: mentsen el akárhány sablont. Az app Beállításaiban oldható fel. Nincs előfizetés, nem kell fiók.",
+   "ro": "Versiunea completă este gratuită până pe 18 ianuarie și rămâne a ta: salvează oricâte șabloane vrei. O deblochezi din Configurări, în aplicație. Fără abonament.",
+   "tr": "Tam sürüm 18 Ocak dahil ücretsiz ve hep sizin: dilediğiniz kadar hazır metin kaydedin. Uygulamanın Ayarlar bölümünden sınırı kaldırın. Abonelik ve hesap gerekmez.",
+   "fi": "Täysi versio ilmaiseksi 18. tammikuuta asti, ja se jää sinulle: tallenna niin monta tekstipohjaa kuin haluat. Avaa se sovelluksen Asetuksissa. Ei tilausta.",
+   "sv": "Fullversionen gratis till och med 18 januari, och den är din för alltid: spara så många texter du vill. Lås upp den i appens Inställningar. Ingen prenumeration.",
+   "da": "Fuld version gratis til og med 18. januar, og den er din for altid: gem så mange tekster, du vil. Lås den op i appens Indstillinger. Intet abonnement, ingen konto.",
+   "no": "Fullversjonen er gratis til og med 18. januar, og den er din for alltid: lagre så mange tekster du vil. Lås den opp i appens Innstillinger. Ikke noe abonnement.",
+   "id": "Versi lengkap gratis sampai 18 Januari dan jadi milik Anda selamanya: simpan template sebanyak yang Anda mau. Buka kuncinya di Pengaturan aplikasi. Tanpa langganan.",
+   "vi": "Bản đầy đủ miễn phí đến hết 18/1 và là của bạn mãi mãi: lưu bao nhiêu văn bản mẫu tùy thích. Mở khóa trong Cài đặt của ứng dụng. Không thu phí định kỳ.",
+   "pt-PT": "Versão completa grátis até 18 de janeiro, e sua para sempre: guarde os modelos que quiser. Desbloqueie-a nas Definições da app. Sem subscrição e sem conta."
+  }
+ },
+ {
   "id": "lunar",
   "when": [
    [

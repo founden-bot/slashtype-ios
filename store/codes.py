@@ -3,7 +3,9 @@
 place by itself, and a person can take one code per offer. Codes are secrets: they go into a file outside this repository.
 
   codes.py new <offer name> <expires YYYY-MM-DD> <count>...   the offer (free, everywhere the app is sold) and its batches of 500 to 25,000
-  codes.py save <offer name> <file>                           every code of the offer, one per line
+  codes.py shared <offer name> <expires YYYY-MM-DD> <count> <CODE>...   the same offer with codes in words, each good for <count> people:
+                                                              one link for all readers of a site
+  codes.py save <offer name> <file>                           every single-use code of the offer, one per line
   codes.py state                                              each offer with its batches
 
 A code opens https://apps.apple.com/redeem?ctx=offercodes&id=6850892977&code=<code>, which installs the app too. Apple keeps a
@@ -25,7 +27,8 @@ def offers(): return call("GET", f"v2/inAppPurchases/{ITEM}/offerCodes?limit=50"
 def offer(name): return next((o for o in offers() if o["attributes"]["name"] == name), None)
 def batches(id): return call("GET", f"v1/inAppPurchaseOfferCodes/{id}/oneTimeUseCodes?limit=50")["data"]
 
-def new(name, expires, *counts):
+def made(name):
+    """The offer of that name, made free in every country where the app is sold if Apple has none yet."""
     o = offer(name)
     if not o:
         where, there = places(), shown()
@@ -35,9 +38,22 @@ def new(name, expires, *counts):
             "attributes": {"name": name, "customerEligibilities": ["NON_SPENDER", "ACTIVE_SPENDER", "CHURNED_SPENDER"]},
             "relationships": {"inAppPurchase": rel("inAppPurchases", ITEM), "prices": {"data": [{"type": "inAppPurchaseOfferPrices", "id": f"${{{p}}}"} for p in where]}}},
             "included": [{"type": "inAppPurchaseOfferPrices", "id": f"${{{p}}}", "relationships": {"territory": rel("territories", p), "pricePoint": rel("inAppPurchasePricePoints", point(p))}} for p in where]})["data"]
+    return o
+
+def new(name, expires, *counts):
+    o = made(name)
     if not batches(o["id"]):
         for n in counts: make("inAppPurchaseOfferCodeOneTimeUseCodes", {"numberOfCodes": int(n), "expirationDate": expires}, {"offerCode": rel("inAppPurchaseOfferCodes", o["id"])})
     print(name, o["id"], [b["attributes"] for b in batches(o["id"])])
+
+def words(id): return call("GET", f"v1/inAppPurchaseOfferCodes/{id}/customCodes?limit=50")["data"]
+
+def shared(name, expires, count, *codes):
+    o = made(name)
+    there = {w["attributes"]["customCode"] for w in words(o["id"])}
+    for c in codes:
+        if c not in there: make("inAppPurchaseOfferCodeCustomCodes", {"customCode": c, "numberOfCodes": int(count), "expirationDate": expires}, {"offerCode": rel("inAppPurchaseOfferCodes", o["id"])})
+    print(name, o["id"], len(words(o["id"])), "codes in words, each for", count, "people until", expires)
 
 def save(name, file):
     codes = []
@@ -55,4 +71,4 @@ def state():
 
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or ["state"]
-    {"new": new, "save": save, "state": state}[step](*rest)
+    {"new": new, "shared": shared, "save": save, "state": state}[step](*rest)

@@ -146,8 +146,11 @@ def purchase():
         "relationships": {"inAppPurchase": rel("inAppPurchases", i), "availableTerritories": {"data": [{"type": "territories", "id": t} for t in places()]}}}})
     print(PRODUCT, i, call("GET", f"v2/inAppPurchases/{i}")["data"]["attributes"]["state"])
 
-def price():
-    """store/prices.json on the purchase, from now on: the US price, and a lower one where people earn less."""
+def price(*window):
+    """store/prices.json on the purchase, from now on: the US price, and a lower one where people earn less.
+    `price <from> <to>` (two days, YYYY-MM-DD) makes it free everywhere from the first day until the second begins; Apple goes
+    back to the same prices by itself. Without days, a free time that was planned is taken off again."""
+    if window and not (len(window) == 2 and window[0] < window[1]): sys.exit("price <from> <to>: two days, the first one earlier")
     want = json.load(open(os.path.join(HERE, "prices.json")))
     i = purchases()[0]["id"]
     pts = call("GET", f"v2/inAppPurchases/{i}/pricePoints?filter[territory]=USA&limit=200"); points = pts["data"]
@@ -163,11 +166,18 @@ def price():
         return p["id"], {x["relationships"]["territory"]["data"]["id"]: x for x in d["data"]}
     with ThreadPoolExecutor(4) as pool: local = dict(pool.map(there, {p["id"]: p for p in level.values()}.values()))
     chosen = {"USA": base["id"], **{t: local[p["id"]][t]["id"] for t, p in level.items() if t in local[p["id"]]}}
+    parts = [(t, None, None, p) for t, p in chosen.items()]
+    if window:
+        zero = next(p for p in points if cost(p) == 0)
+        free = {"USA": zero["id"], **{t: x["id"] for t, x in there(zero)[1].items()}}
+        parts = [x for t, p in chosen.items() for x in ((t, None, window[0], p), (t, *window, free[t]), (t, window[1], None, p))]
+    names = [f"${{{t}{n}}}" for n, (t, *_) in enumerate(parts)]
     call("POST", "v1/inAppPurchasePriceSchedules", {"data": {"type": "inAppPurchasePriceSchedules", "relationships": {
         "inAppPurchase": rel("inAppPurchases", i), "baseTerritory": rel("territories", "USA"),
-        "manualPrices": {"data": [{"type": "inAppPurchasePrices", "id": f"${{{t}}}"} for t in chosen]}}},
-        "included": [{"type": "inAppPurchasePrices", "id": f"${{{t}}}", "attributes": {"startDate": None}, "relationships": {
-            "inAppPurchaseV2": rel("inAppPurchases", i), "inAppPurchasePricePoint": rel("inAppPurchasePricePoints", p)}} for t, p in chosen.items()]})
+        "manualPrices": {"data": [{"type": "inAppPurchasePrices", "id": n} for n in names]}}},
+        "included": [{"type": "inAppPurchasePrices", "id": n, "attributes": {"startDate": a, "endDate": b}, "relationships": {
+            "inAppPurchaseV2": rel("inAppPurchases", i), "inAppPurchasePricePoint": rel("inAppPurchasePricePoints", p)}} for n, (t, a, b, p) in zip(names, parts)]})
+    if window: print("free from", window[0], "until", window[1])
     print("US", cost(base), "| of its own in", len(chosen) - 1, "places, such as", {t: local[level[t]["id"]][t]["attributes"]["customerPrice"] for t in ("DEU", "BRA", "IDN", "TUR", "JPN") if t in level})
 
 def upload(kind, body, data):
