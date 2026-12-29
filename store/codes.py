@@ -9,13 +9,14 @@ place by itself, and a person can take one code per offer. Codes are secrets: th
   codes.py state                                              each offer with its batches
 
 A code opens https://apps.apple.com/redeem?ctx=offercodes&id=6850892977&code=<code>, which installs the app too. Apple keeps a
-code valid for six months at most and lets an app have 10 offers at a time.
+code valid for six months at most and lets an app have 10 offers at a time. The Mac app's purchase for life (ITEM=6846371353, app
+6846371021) takes codes from its version 1.1.3, on macOS 15 or later: in its Settings, Redeem Code, or through the same link.
 """
 import base64, json, os, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from asc import BASE, call, make, places, rel
 
-ITEM = "6850896961"
+ITEM = os.environ.get("ITEM", "6850896961")  # another purchase of ours: ITEM=<its id>
 FREE = "10000"  # Apple's price point 0.00, the same number in every country
 
 def point(place): return base64.urlsafe_b64encode(json.dumps({"s": ITEM, "t": place, "p": FREE}, separators=(",", ":")).encode()).decode().rstrip("=")
