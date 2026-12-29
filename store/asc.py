@@ -82,14 +82,17 @@ def words():
     patch("appStoreVersions", v, {"copyright": "2026 O-mega Enterprise, Inc.", "releaseType": "AFTER_APPROVAL"})
     names = {l["attributes"]["locale"]: l["id"] for l in call("GET", f"v1/appInfos/{i}/appInfoLocalizations?limit=50")["data"]}
     texts = {l["attributes"]["locale"]: l["id"] for l in call("GET", f"v1/appStoreVersions/{v}/appStoreVersionLocalizations?limit=50")["data"]}
-    for loc, w in WORDS.items():
+    def one(loc):
+        w = WORDS[loc]
         a = {"name": w["name"], "subtitle": w["subtitle"], "privacyPolicyUrl": "https://slashtype.co/legal/privacy"}
         b = {**{k: w[k] for k in ("description", "keywords")}, "promotionalText": line_for(loc), "supportUrl": "https://slashtype.co/contact", "marketingUrl": "https://slashtype.co"}
         patch("appInfoLocalizations", names[loc], a) if loc in names else make("appInfoLocalizations", {"locale": loc, **a}, {"appInfo": rel("appInfos", i)})
         if not first: b["whatsNew"] = NEWS[loc]
-        texts = texts if loc in texts else {l["attributes"]["locale"]: l["id"] for l in call("GET", f"v1/appStoreVersions/{v}/appStoreVersionLocalizations?limit=50")["data"]}
-        patch("appStoreVersionLocalizations", texts[loc], b) if loc in texts else make("appStoreVersionLocalizations", {"locale": loc, **b}, {"appStoreVersion": rel("appStoreVersions", v)})
+        # A name in a new language makes that language on the version too.
+        held = texts if loc in texts else {l["attributes"]["locale"]: l["id"] for l in call("GET", f"v1/appStoreVersions/{v}/appStoreVersionLocalizations?limit=50")["data"]}
+        patch("appStoreVersionLocalizations", held[loc], b) if loc in held else make("appStoreVersionLocalizations", {"locale": loc, **b}, {"appStoreVersion": rel("appStoreVersions", v)})
         print("words", loc, flush=True)
+    with ThreadPoolExecutor(4) as pool: list(pool.map(one, WORDS))  # a refusal (a name another app has) stops here, before anything is handed in
     return "words set"
 
 def age():
@@ -297,11 +300,10 @@ def submit():
 def carried():
     """Whether the newest version has every picture of the one before it."""
     def held(v):
-        out = {}
-        for l in call("GET", f"v1/appStoreVersions/{v}/appStoreVersionLocalizations?limit=50")["data"]:
-            for s in call("GET", f"v1/appStoreVersionLocalizations/{l['id']}/appScreenshotSets?include=appScreenshots&limit[appScreenshots]=10")["data"]:
-                out[l["attributes"]["locale"], s["attributes"]["screenshotDisplayType"]] = len(s["relationships"]["appScreenshots"]["data"])
-        return out
+        def sets(l): return [((l["attributes"]["locale"], s["attributes"]["screenshotDisplayType"]), len(s["relationships"]["appScreenshots"]["data"]))
+                             for s in call("GET", f"v1/appStoreVersionLocalizations/{l['id']}/appScreenshotSets?include=appScreenshots&limit[appScreenshots]=10")["data"]]
+        with ThreadPoolExecutor(6) as pool:
+            return dict(x for found in pool.map(sets, call("GET", f"v1/appStoreVersions/{v}/appStoreVersionLocalizations?limit=50")["data"]) for x in found)
     new, old = (held(v["id"]) for v in call("GET", f"v1/apps/{APP}/appStoreVersions?filter[platform]=IOS&limit=2")["data"])
     missing = [k for k, n in old.items() if new.get(k, 0) < n]
     print("pictures:", sum(new.values()), "of", sum(old.values()), flush=True)
