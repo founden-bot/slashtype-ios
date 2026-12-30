@@ -147,3 +147,13 @@
 "Open the Settings app and tap Apps, then Safari, Extensions and Slashtype." = "Nyissa meg a Beállítások appot, és koppintson az Appok, majd a Safari, a Bővítmények és a Slashtype lehetőségre.";
 "Turn on Allow Extension, and allow it on all websites." = "Kapcsolja be a Bővítmény engedélyezése beállítást, és engedélyezze minden webhelyen.";
 "What you type on web pages stays on your iPhone." = "Amit a weboldalakon beír, az iPhone-ján marad.";
+"Use on a Mac or PC" = "Használat Macen vagy PC-n";
+"Once connected, new snippets go to your library. You choose which existing ones to copy." = "Csatlakozás után az új sablonok a könyvtárba kerülnek. Ön választja ki, hogy a régiek közül melyiket másolja át.";
+"In your library" = "A könyvtárban";
+"Open Slashtype on your computer with the same account. Type this keyword in a draft." = "Nyissa meg a Slashtype alkalmazást a számítógépén ugyanazzal a fiókkal. Írja be ezt a kulcsszót egy piszkozatba.";
+"Copies are separate. Your originals stay here. If you share your whole library, your team sees the copies." = "A másolatok függetlenek. Az eredetik itt maradnak. Ha a teljes könyvtárat megosztja, a csapata is látja a másolatokat.";
+"Keyword in use. Change it here first." = "A kulcsszó foglalt. Előbb módosítsa itt.";
+"Copy to library" = "Másolás a könyvtárba";
+"Your library is full. Uncopied snippets stay here." = "A könyvtár megtelt. A ki nem másolt sablonok itt maradnak.";
+"Check the length of the name, keyword and text." = "Ellenőrizze a név, a kulcsszó és a szöveg hosszát.";
+"Edit library snippets on your computer." = "A könyvtár sablonjait a számítógépén szerkesztheti.";

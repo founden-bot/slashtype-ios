@@ -147,3 +147,13 @@
 "Open the Settings app and tap Apps, then Safari, Extensions and Slashtype." = "เปิดแอปการตั้งค่า แล้วแตะ แอป จากนั้นแตะ Safari, ส่วนขยาย และ Slashtype";
 "Turn on Allow Extension, and allow it on all websites." = "เปิดใช้ อนุญาตส่วนขยาย และอนุญาตบนทุกเว็บไซต์";
 "What you type on web pages stays on your iPhone." = "สิ่งที่คุณพิมพ์บนหน้าเว็บจะอยู่ใน iPhone ของคุณเท่านั้น";
+"Use on a Mac or PC" = "ใช้บน Mac หรือพีซี";
+"Once connected, new snippets go to your library. You choose which existing ones to copy." = "เมื่อเชื่อมต่อแล้ว ข้อความใหม่จะบันทึกลงในคลัง คุณเลือกข้อความเดิมที่ต้องการคัดลอกได้";
+"In your library" = "อยู่ในคลังของคุณแล้ว";
+"Open Slashtype on your computer with the same account. Type this keyword in a draft." = "เปิด Slashtype บนคอมพิวเตอร์ด้วยบัญชีเดียวกัน แล้วพิมพ์คีย์เวิร์ดนี้ในข้อความร่าง";
+"Copies are separate. Your originals stay here. If you share your whole library, your team sees the copies." = "สำเนาจะแยกจากต้นฉบับ ต้นฉบับยังอยู่ที่นี่ หากคุณแชร์ทั้งคลัง ทีมจะเห็นสำเนาด้วย";
+"Keyword in use. Change it here first." = "มีการใช้คีย์เวิร์ดนี้แล้ว โปรดเปลี่ยนที่นี่ก่อน";
+"Copy to library" = "คัดลอกไปยังคลัง";
+"Your library is full. Uncopied snippets stay here." = "คลังเต็มแล้ว ข้อความที่ไม่ได้คัดลอกจะยังอยู่ที่นี่";
+"Check the length of the name, keyword and text." = "ตรวจสอบความยาวของชื่อ คีย์เวิร์ด และข้อความ";
+"Edit library snippets on your computer." = "แก้ไขข้อความในคลังบนคอมพิวเตอร์";

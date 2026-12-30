@@ -147,3 +147,13 @@
 "Open the Settings app and tap Apps, then Safari, Extensions and Slashtype." = "設定アプリを開き、「アプリ」、「Safari」、「機能拡張」、「Slashtype」の順にタップします。";
 "Turn on Allow Extension, and allow it on all websites." = "「機能拡張を許可」をオンにして、すべてのWebサイトで許可します。";
 "What you type on web pages stays on your iPhone." = "ウェブページで入力した内容がiPhoneの外に出ることはありません。";
+"Use on a Mac or PC" = "MacやPCで使う";
+"Once connected, new snippets go to your library. You choose which existing ones to copy." = "接続すると、新しい定型文はライブラリに保存されます。今ある定型文は、コピーするものを選べます。";
+"In your library" = "ライブラリに保存済み";
+"Open Slashtype on your computer with the same account. Type this keyword in a draft." = "パソコンで同じアカウントを使ってSlashtypeを開き、下書きにこのキーワードを入力してください。";
+"Copies are separate. Your originals stay here. If you share your whole library, your team sees the copies." = "コピーと元の定型文は別々に保存されます。元の定型文はここに残ります。ライブラリ全体を共有している場合、コピーはチームにも表示されます。";
+"Keyword in use. Change it here first." = "使用中のキーワードです。先にこちらで変更してください。";
+"Copy to library" = "ライブラリにコピー";
+"Your library is full. Uncopied snippets stay here." = "ライブラリがいっぱいです。コピーできなかった定型文はここに残ります。";
+"Check the length of the name, keyword and text." = "名前、キーワード、本文の長さを確認してください。";
+"Edit library snippets on your computer." = "ライブラリの定型文はパソコンで編集できます。";

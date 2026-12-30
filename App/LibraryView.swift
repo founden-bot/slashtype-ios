@@ -25,7 +25,7 @@ struct LibraryView: View {
     @State private var chosen: String?
 
     enum Sheet: String, Identifiable { case welcome, paywall, offer, settings, answers, hostAnswers, wishes; var id: String { rawValue } }
-    enum Place: String, Hashable { case setup, practice }
+    enum Place: String, Hashable { case setup, practice, computer }
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -79,7 +79,7 @@ struct LibraryView: View {
                             NavigationLink(value: s) { Row(snippet: s) }
                         }
                     } header: { Text("From your Slashtype library") } footer: {
-                        Text(cloud.trouble ?? String(localized: "The same snippets your Macs type. Change them on a Mac or on slashtype.co."))
+                        Text(cloud.trouble ?? String(localized: "Edit library snippets on your computer."))
                     }
                 }
             }
@@ -88,7 +88,11 @@ struct LibraryView: View {
             }
             .navigationTitle("Slashtype")
             .navigationDestination(for: Place.self) { place in
-                switch place { case .setup: SetupView(); case .practice: PracticeView { worked = true } }
+                switch place {
+                case .setup: SetupView()
+                case .practice: PracticeView { worked = true }
+                case .computer: CopySnippets()
+                }
             }
             .navigationDestination(for: Snippet.self) { SyncedView(snippet: $0) }
             .searchable(text: $query, prompt: "Search")
@@ -175,6 +179,10 @@ struct LibraryView: View {
                     } icon: { Image(systemName: "keyboard").foregroundStyle(.white).padding(7).background(.tint, in: .rect(cornerRadius: 8)) }
                 }
                 .accessibilityIdentifier("setup")
+            }
+            if !library.snippets.isEmpty {
+                NavigationLink(value: Place.computer) { ComputerLabel() }
+                    .accessibilityIdentifier("computer")
             }
             // Apple's own Paste button: a tap on it hands over what was copied, and iOS asks nothing.
             HStack {

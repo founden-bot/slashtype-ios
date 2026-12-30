@@ -1,0 +1,27 @@
+No account or sign-in is needed. The keyboard works entirely on this device. Keeping more than 10 local snippets requires the in-app purchase. Connecting a library is optional and free.
+
+1. HOW TO TEST
+a) Open the app. Three snippets are there from the start; "+" adds one.
+b) Tap "Turn on the keyboard", then "Open Settings", Keyboards, and turn on Slashtype.
+c) Back in the app, open "Try it" (or any other app, such as Notes), touch and hold the globe key and choose Slashtype.
+d) Tap a snippet: its text is typed. Tap ABC for the letters: type /late and it becomes "Running about 10 minutes late, sorry! See you soon."
+e) Copy any text, open the app and tap Paste under "Save a text you copied" (Apple's own paste button): a new snippet opens with that text in it.
+f) "Do you sell things online?" below the list (six languages) offers ready replies to add as ordinary snippets, within the 10 free ones.
+g) Safari extension. Open Settings > Apps > Safari > Extensions > Slashtype. Turn on Allow Extension, choose an allowed website and type /late in a text box there.
+
+2. THE KEYBOARD (guidelines 4.4 and 4.4.1)
+It types letters, numbers and symbols, has Shift, Delete, Space and Return, and a Next Keyboard key wherever iOS asks for one. It works with no network. RequestsOpenAccess is false: it never asks for Full Access and has no network access at all. It only reads the snippets file its own app wrote to the shared App Group. It shows no advertising, no purchase and no marketing, and starts no other app. It stores the keywords of the last snippets used, on the device, to show them first; it stores nothing else of what is typed.
+
+SAFARI EXTENSION (co.slashtype.ios.safari)
+People use their replies in web forms, mail and support desks with the standard keyboard. Safari lets them choose any http or https site. While typing in an editable text field, content.js compares up to 128 characters before the cursor with saved keywords. It skips passwords, email inputs and disabled or read-only fields. SafariHandler.swift reads the local App Group snippets file. The extension adds a temporary suggestion list for matches. It inserts text in the active field when someone types a keyword or chooses a snippet in the list or toolbar. Placeholders are resolved on the device. It does not collect browsing history, transmit page contents or send network requests.
+
+3. IN-APP PURCHASE
+One non-consumable, co.slashtype.ios.unlimited ("Unlimited snippets"): no limit on the number of snippets, paid once, with Family Sharing. To see it: Settings (top left), Unlimited snippets; or add snippets until there are 10 and tap "+". Restore purchase is on the same screen. Nothing else is sold, and the app links to no other way of paying.
+
+4. OPTIONAL: A SLASHTYPE LIBRARY
+New in 1.4, you can copy existing local snippets into a connected Slashtype library. To try it, tap "Use on a Mac or PC" on the home screen and connect a library. The app displays a code. Tap Continue, create a free account or sign in, and paste the code on the page that opens. Select one of the local snippets and tap "Copy to library". The app shows the copied keyword and marks that row as already in the library. You can check the result right there without a computer. No purchase is offered on the connection page.
+
+Only selected snippets are copied. The originals stay on the device. Existing keywords are skipped. Settings > Disconnect this iPhone removes the library from this device. Settings > Your account, and how to delete it opens the account page, where Delete Account deletes the account and its library.
+
+5. DATA
+Without a connected library, saved snippets stay on the device. When connected, new snippets and existing ones selected for copying are saved to the person's own library over HTTPS. The app can read and add snippets. It has no permission to change or remove existing library entries. No tracking, third-party SDKs or ads.

@@ -27,14 +27,17 @@ struct SettingsView: View {
                 Section {
                     if cloud.isConnected {
                         Label("Your library is connected", systemImage: "checkmark.circle.fill").foregroundStyle(.tint)
+                        if !library.snippets.isEmpty {
+                            NavigationLink { CopySnippets() } label: { ComputerLabel() }
+                        }
                         Button("Read it again", systemImage: "arrow.clockwise") { Task { await cloud.read() } }.disabled(cloud.isReading)
                         Button("Your account, and how to delete it", systemImage: "person.crop.circle") { page = Page(url: Links.account) }
                         Button("Disconnect this iPhone", systemImage: "xmark.circle", role: .destructive) { cloud.disconnect() }
                     } else {
                         Button("Connect your Slashtype library", systemImage: "laptopcomputer.and.iphone") { connecting = true }.accessibilityIdentifier("connect")
                     }
-                } header: { Text("Slashtype on your Mac") } footer: {
-                    Text(cloud.isConnected ? "New snippets you add here go to your library, so your Macs type them too." : "Do you type with Slashtype on a Mac? Connect it, and the same snippets are on this keyboard. Without it, everything stays on this iPhone.")
+                } header: { Text(verbatim: "Mac / PC") } footer: {
+                    ComputerNotice()
                 }
                 Section {
                     Link(destination: Links.help) { Label("Ask us something", systemImage: "envelope") }
@@ -45,7 +48,7 @@ struct SettingsView: View {
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(for: LibraryView.Place.self) { _ in PracticeView() }
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.disabled(cloud.isCopying) } }
             .sheet(isPresented: $connecting) { ConnectView() }
             .sheet(item: $page) { Browser(url: $0.url).ignoresSafeArea() }
         }

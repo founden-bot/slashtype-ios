@@ -2,7 +2,7 @@ import Foundation
 import Observation
 import Security
 
-/// A person's Slashtype library, the one their Macs type from, read into this phone. Connecting is optional: the app
+/// A person's Slashtype library, the one their computers type from, read into this phone. Connecting is optional: the app
 /// shows a code, slashtype.co asks the person to sign in and confirm it, and the phone gets a key that can read snippets
 /// and add new ones, never change or delete one. The key stays in this phone's keychain; the keyboard never has it.
 @MainActor
@@ -16,6 +16,10 @@ final class Cloud {
 
     private(set) var isConnected = Keychain.read() != nil || UserDefaults.standard.bool(forKey: "sample-library")
     private(set) var isReading = false
+    private(set) var isCopying = false
+    // A reply from a previous connection must not fill a disconnected or different library.
+    private(set) var connection = UUID()
+    @ObservationIgnored private var currentRead: UUID?
     private(set) var trouble: String?
     @ObservationIgnored private let library: Library
 
@@ -30,10 +34,13 @@ final class Cloud {
     /// Asks until the person confirmed the code on slashtype.co. True once connected; false when the code ran out.
     func finish(_ pairing: Pairing) async -> Bool {
         struct Answer: Decodable { let state: String; let key: String? }
-        while !Task.isCancelled {
+        let session = connection
+        while !Task.isCancelled && session == connection {
             if let a: Answer = try? await send("api/apps/pair/poll", form: ["secret": pairing.secret]) {
+                guard !Task.isCancelled, session == connection else { return false }
                 if a.state == "ready", let key = a.key {
-                    Keychain.write(key)
+                    guard Keychain.write(key) else { return false }
+                    connection = UUID()
                     isConnected = true
                     await read()
                     return true
@@ -46,31 +53,54 @@ final class Cloud {
     }
 
     func read() async {
-        guard let key = Keychain.read(), !isReading else { return }
+        guard isConnected, let key = Keychain.read(), !isReading, !isCopying else { return }
+        _ = await refresh(key)
+    }
+
+    /// A read that began before a successful addition cannot discard that addition.
+    @discardableResult
+    private func refresh(_ key: String) async -> Bool {
+        let request = UUID()
+        currentRead = request
         isReading = true
-        defer { isReading = false }
+        defer { if currentRead == request { currentRead = nil; isReading = false } }
         struct Item: Decodable { let keyword: String; let name: String?; let text: String }
         struct Answer: Decodable { let snippets: [Item] }
         do {
             let a: Answer = try await send("api/v1/snippets", key: key)
-            // Whether Return follows a snippet, and its folder, are this phone's own; the library does not know them.
+            guard request == currentRead, key == Keychain.read() else { return false }
+            // Whether Return follows a snippet, and its folder, are this phone's own.
             let known = Dictionary(library.shared.synced.map { ($0.keyword, $0) }, uniquingKeysWith: { a, _ in a })
             library.set(synced: a.snippets.map { Snippet(id: known[$0.keyword]?.id ?? UUID(), keyword: $0.keyword, name: $0.name ?? "", text: $0.text, enter: known[$0.keyword]?.enter, folder: known[$0.keyword]?.folder) })
             trouble = nil
-        } catch Trouble.refused {
-            if Keychain.read() == nil { return }
-            trouble = String(localized: "Your library could not be read. Your snippets here are as they were last time.")
-        } catch { trouble = nil }
+            return true
+        } catch {
+            if currentRead == request, key == Keychain.read() {
+                trouble = String(localized: "Your library could not be read. Your snippets here are as they were last time.")
+            }
+            return false
+        }
     }
 
-    /// Adds a snippet to the library, so the person's Macs type it too. Nil when it is in, else why not.
-    func add(_ s: Snippet) async -> String? {
-        guard let key = Keychain.read() else { return String(localized: "It is saved on your iPhone only.") }
+    /// Only the three library fields travel. Copying neither moves nor edits the phone's original.
+    private func insert(_ s: Snippet, key: String, copying: Bool) async throws {
         struct Answer: Decodable { let added: Added }
         struct Added: Decodable { let keyword: String }
+        var fields = ["keyword": s.keyword, "name": s.name, "text": s.text]
+        if copying { fields["from"] = "iphone_copy" }
+        let answer: Answer = try await send("api/v1/snippets", key: key, json: fields)
+        guard key == Keychain.read(), answer.added.keyword == s.keyword else { throw Trouble.offline }
+        currentRead = nil
+        isReading = false
+        var item = s
+        if copying { item = Snippet(keyword: s.keyword, name: s.name, text: s.text) }
+        library.set(synced: [item] + library.shared.synced.filter { $0.keyword != s.keyword })
+    }
+
+    func add(_ s: Snippet) async -> String? {
+        guard isConnected, let key = Keychain.read() else { return String(localized: "It is saved on your iPhone only.") }
         do {
-            let _: Answer = try await send("api/v1/snippets", key: key, json: ["keyword": s.keyword, "name": s.name, "text": s.text])
-            library.set(synced: [s] + library.shared.synced.filter { $0.keyword != s.keyword })
+            try await insert(s, key: key, copying: false)
             await read()
             return nil
         } catch Trouble.refused(let reason) {
@@ -82,7 +112,28 @@ final class Cloud {
         }
     }
 
+    /// Recheck before writing. A shared team keyword is occupied too. POST never overwrites
+    /// and will refuse a keyword taken in the meantime, even if a different device added it.
+    func copy(_ chosen: [Snippet], for session: UUID) async -> String? {
+        let offline = String(localized: "Check your internet connection and try again.")
+        guard isConnected, !chosen.isEmpty, !isCopying, connection == session, let key = Keychain.read() else { return offline }
+        isCopying = true
+        defer { isCopying = false }
+        guard await refresh(key) else { return offline }
+        let plan = CopyPlan(local: library.snippets, remote: library.shared.synced)
+        let problem = await plan.transfer(chosen) { s in
+            guard !Task.isCancelled, connection == session, Keychain.read() == key else { throw Trouble.offline }
+            try await insert(s, key: key, copying: true)
+        }
+        guard connection == session, !Task.isCancelled, key == Keychain.read() else { return offline }
+        let checked = await refresh(key)
+        return problem ?? (checked ? nil : offline)
+    }
+
     func disconnect() {
+        connection = UUID()
+        currentRead = nil
+        isReading = false
         Keychain.delete()
         isConnected = false
         trouble = nil
@@ -105,7 +156,7 @@ final class Cloud {
         guard let (data, response) = try? await URLSession.shared.data(for: request), let status = (response as? HTTPURLResponse)?.statusCode else { throw Trouble.offline }
         guard (200 ..< 300).contains(status) else {
             // The key was turned off on slashtype.co: this phone is no longer connected.
-            if status == 401, key != nil { disconnect() }
+            if status == 401, let key, key == Keychain.read() { disconnect() }
             throw Trouble.refused((try? JSONDecoder().decode(Refusal.self, from: data))?.reason ?? "")
         }
         return try JSONDecoder().decode(T.self, from: data)
@@ -123,9 +174,9 @@ enum Keychain {
         return String(data: data, encoding: .utf8)
     }
 
-    static func write(_ key: String) {
+    static func write(_ key: String) -> Bool {
         delete()
-        SecItemAdd(item.merging([kSecValueData: Data(key.utf8), kSecAttrAccessible: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]) { $1 } as CFDictionary, nil)
+        return SecItemAdd(item.merging([kSecValueData: Data(key.utf8), kSecAttrAccessible: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]) { $1 } as CFDictionary, nil) == errSecSuccess
     }
 
     static func delete() { SecItemDelete(item as CFDictionary) }

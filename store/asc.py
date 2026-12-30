@@ -27,7 +27,14 @@ APP, MAC_APP, PRODUCT, USD = "6850892977", "6846371021", "co.slashtype.ios.unlim
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORDS = json.load(open(os.path.join(HERE, "listing.json")))
 SEASONS = json.load(open(os.path.join(HERE, "seasons.json")))
-NEWS = json.load(open(os.path.join(HERE, "whats-new.json")))
+def release_text(version_id, name, suffix):
+    current = call("GET", f"v1/appStoreVersions/{version_id}")["data"]["attributes"]["versionString"]
+    filename = f"{name}-{current}.{suffix}"
+    if current in ("1.0", "1.1", "1.2", "1.3"):
+        filename = f"{name}.{suffix}"
+    with open(os.path.join(HERE, filename), encoding="utf-8") as file:
+        return json.load(file) if suffix == "json" else file.read().strip()
+
 # Mainland China asks for an ICP filing number.
 CLOSED = {"CHN"}
 
@@ -77,6 +84,7 @@ def line():
 def words():
     v, i = version(), info()
     first = len(call("GET", f"v1/apps/{APP}/appStoreVersions?filter[platform]=IOS")["data"]) == 1  # an app's first version has no news
+    news = release_text(v, "whats-new", "json") if not first else {}
     patch("apps", APP, {"contentRightsDeclaration": "DOES_NOT_USE_THIRD_PARTY_CONTENT"})
     patch("appInfos", i, relationships={"primaryCategory": rel("appCategories", "UTILITIES"), "secondaryCategory": rel("appCategories", "PRODUCTIVITY")})
     patch("appStoreVersions", v, {"copyright": "2026 O-mega Enterprise, Inc.", "releaseType": "AFTER_APPROVAL"})
@@ -87,7 +95,7 @@ def words():
         a = {"name": w["name"], "subtitle": w["subtitle"], "privacyPolicyUrl": "https://slashtype.co/legal/privacy"}
         b = {**{k: w[k] for k in ("description", "keywords")}, "promotionalText": line_for(loc), "supportUrl": "https://slashtype.co/contact", "marketingUrl": "https://slashtype.co"}
         patch("appInfoLocalizations", names[loc], a) if loc in names else make("appInfoLocalizations", {"locale": loc, **a}, {"appInfo": rel("appInfos", i)})
-        if not first: b["whatsNew"] = NEWS[loc]
+        if not first: b["whatsNew"] = news[loc]
         # A name in a new language makes that language on the version too.
         held = texts if loc in texts else {l["attributes"]["locale"]: l["id"] for l in call("GET", f"v1/appStoreVersions/{v}/appStoreVersionLocalizations?limit=50")["data"]}
         patch("appStoreVersionLocalizations", held[loc], b) if loc in held else make("appStoreVersionLocalizations", {"locale": loc, **b}, {"appStoreVersion": rel("appStoreVersions", v)})
@@ -267,7 +275,7 @@ def review():
     mac = call("GET", f"v1/apps/{MAC_APP}/appStoreVersions?limit=1")["data"][0]["id"]
     held = call("GET", f"v1/appStoreVersions/{mac}/appStoreReviewDetail")["data"]["attributes"]
     a = {**{k: held[k] for k in ("contactFirstName", "contactLastName", "contactEmail")}, "contactPhone": "<secret>founder_phone</secret>", "demoAccountRequired": False,
-         "notes": open(os.path.join(HERE, "review-notes.txt")).read().strip()}
+         "notes": release_text(v, "review-notes", "txt")}
     cur = call("GET", f"v1/appStoreVersions/{v}/appStoreReviewDetail", ok=(404,)).get("data")
     patch("appStoreReviewDetails", cur["id"], a) if cur else make("appStoreReviewDetails", a, {"appStoreVersion": rel("appStoreVersions", v)})
     print("review details set")
