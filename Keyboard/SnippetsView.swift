@@ -147,8 +147,9 @@ private final class Tile: UICollectionViewCell {
         keyword.text = s.keyword.count <= 12 ? s.keyword : s.keyword.prefix(11) + "…"
         // Today's date as it will be typed, not its placeholder.
         preview.text = s.text.contains("{date") || s.text.contains("{time") ? Placeholders.fill(s.text, clipboard: "").text.replacingOccurrences(of: "\n", with: " ") : s.preview
-        sends.isHidden = s.enter != true
-        accessibilityLabel = "\(s.title), \(s.preview)" + (s.enter == true ? ", " + String(localized: "return") : "")
+        let hasBlanks = !BlankFill.uniqueBlanks(in: s.text).isEmpty
+        sends.isHidden = s.enter != true || hasBlanks
+        accessibilityLabel = "\(s.title), \(s.preview)" + (s.enter == true && !hasBlanks ? ", " + String(localized: "return") : "")
         accessibilityIdentifier = "tile-" + s.keyword
     }
 

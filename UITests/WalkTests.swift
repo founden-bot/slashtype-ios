@@ -388,8 +388,8 @@ final class WalkTests: XCTestCase {
         keepsItsHeight()
         tap("folder-Hosting")
         keep("48-keyboard-hosting")
-        tap("tile-/checkin")
-        expect("Welcome to [property]! Check-in opens at 3:00 PM.\nDoor code: [code]\nParking: [parking]\nMessage me once you are inside!", "a tap types the check-in reply")
+        tap("tile-/checkout")
+        expect("Checkout is tomorrow by 11:00 AM.\nBefore you leave:\n- Leave towels in the bath\n- Turn off lights and AC\n- Lock the front door\nSafe travels!", "a tap types the checkout reply")
     }
 
     /// New Year's wishes: near the top at their time of year, in a folder of their own once added, and gone from the list

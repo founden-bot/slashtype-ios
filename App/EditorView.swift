@@ -12,16 +12,24 @@ struct EditorView: View {
     @State private var problem: String?
     @State private var saving = false
     @State private var notice: String?
+    @State private var makingBlanks = false
     @FocusState private var focus: Field?
     /// As it was when the editor opened: saving puts it in the library, and the editor stays as it is while it closes.
     @State private var isNew: Bool
+    private let localOnly: Bool
+    private let initial: Snippet
 
     enum Field { case text, name, keyword }
 
-    init(snippet: Snippet, isNew: Bool) {
+    init(snippet: Snippet, isNew: Bool, localOnly: Bool = false) {
         _snippet = State(initialValue: snippet)
         _isNew = State(initialValue: isNew)
+        self.localOnly = localOnly
+        initial = snippet
     }
+
+    private var blanks: [BlankField] { BlankFill.uniqueBlanks(in: snippet.text) }
+    private var isDirty: Bool { snippet.text != initial.text || snippet.name != initial.name || snippet.keyword != initial.keyword || snippet.enter != initial.enter || snippet.folder != initial.folder }
 
     var body: some View {
         NavigationStack {
@@ -30,17 +38,39 @@ struct EditorView: View {
                 Section {
                     TextField("Text you type again and again", text: $snippet.text, axis: .vertical)
                         .lineLimit(5 ... 14).focused($focus, equals: .text).accessibilityIdentifier("text")
+                    if !snippet.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        Button {
+                            makingBlanks = true
+                        } label: {
+                            Label("Turn a detail into a blank", systemImage: "rectangle.and.pencil.and.ellipsis")
+                        }
+                        .accessibilityIdentifier("make-blank")
+                    }
                 } header: { Text("Text") } footer: {
-                    Menu {
-                        Button("Today's date", systemImage: "calendar") { snippet.text += "{date}" }
-                        Button("The time", systemImage: "clock") { snippet.text += "{time}" }
-                        Button("Where the cursor stays", systemImage: "character.cursor.ibeam") { snippet.text += "{cursor}" }
-                    } label: { Label("Add a date, the time or a cursor", systemImage: "plus.circle").font(.footnote) }
-                    .padding(.top, 4)
+                    VStack(alignment: .leading, spacing: 6) {
+                        Menu {
+                            Button("Fill-in blank [name]", systemImage: "square.and.pencil") { snippet.text += "[name]" }
+                            Button("Today's date", systemImage: "calendar") { snippet.text += "{date}" }
+                            Button("The time", systemImage: "clock") { snippet.text += "{time}" }
+                            Button("Where the cursor stays", systemImage: "character.cursor.ibeam") { snippet.text += "{cursor}" }
+                        } label: { Label("Add a blank, date, time or cursor", systemImage: "plus.circle").font(.footnote) }
+                        .padding(.top, 4)
+                        if !blanks.isEmpty {
+                            Text("Asked each time: \(blanks.map(\.raw).joined(separator: ", ")). Saved blank so customer details never overwrite this snippet.")
+                                .font(.footnote)
+                                .accessibilityIdentifier("editor-blanks-summary")
+                        }
+                    }
                 }
                 Section {
                     Toggle("Press Return after it", isOn: Binding(get: { snippet.enter == true }, set: { snippet.enter = $0 ? true : nil })).accessibilityIdentifier("enter")
-                } footer: { Text("For a message that goes out with the same tap, in apps where Return sends.") }
+                } footer: {
+                    if !blanks.isEmpty {
+                        Text("Snippets with blanks wait for you to check the details before sending.")
+                    } else {
+                        Text("For a message that goes out with the same tap, in apps where Return sends.")
+                    }
+                }
                 Section {
                     TextField("Name, such as Home address", text: $snippet.name).focused($focus, equals: .name).accessibilityIdentifier("name")
                     TextField(suggested, text: $snippet.keyword)
@@ -53,6 +83,7 @@ struct EditorView: View {
             }
             .navigationTitle(isNew ? "New snippet" : "Snippet")
             .navigationBarTitleDisplayMode(.inline)
+            .interactiveDismissDisabled(isDirty)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
@@ -60,6 +91,7 @@ struct EditorView: View {
                         .disabled(snippet.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || saving).accessibilityIdentifier("save")
                 }
             }
+            .sheet(isPresented: $makingBlanks) { MakeReusableView(text: $snippet.text) }
             .onAppear { if isNew, snippet.text.isEmpty, !UserDefaults.standard.bool(forKey: "samples") { focus = .text } }
             .alert("Saved on your iPhone", isPresented: Binding(get: { notice != nil }, set: { if !$0 { notice = nil; dismiss() } })) { Button("OK") {} } message: { Text(notice ?? "") }
         }
@@ -104,7 +136,7 @@ struct EditorView: View {
         if let found = library.problem(keyword: s.keyword, for: s.id) { problem = found; return }
         saving = true
         defer { saving = false }
-        if isNew, cloud.isConnected {
+        if isNew, !localOnly, cloud.isConnected {
             // A connected library takes the snippet, so the person's Macs type it too; the phone keeps it when it cannot.
             guard let reason = await cloud.add(s) else { dismiss(); return }
             guard library.canAdd else { problem = reason; return }

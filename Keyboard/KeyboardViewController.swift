@@ -1,8 +1,9 @@
 import UIKit
 
 /// Slashtype's keyboard. It opens on the snippets (a tap types one); its letters type like any keyboard, and a typed
-/// "/keyword" becomes its snippet. It asks for no Full Access, so iOS gives it no network: what is typed on it goes to
-/// the app being typed in and nowhere else.
+/// "/keyword" becomes its snippet. Snippets with `[blanks]` ask for each customer detail inline before inserting, and
+/// wipe those details immediately on insert, cancel, keyboard hide, or switching fields. It asks for no Full Access, so
+/// iOS gives it no network: what is typed on it goes to the app being typed in and nowhere else.
 @objc(KeyboardViewController)
 final class KeyboardViewController: UIInputViewController {
     private enum Mode { case snippets, letters }
@@ -15,6 +16,8 @@ final class KeyboardViewController: UIInputViewController {
     private var mode = Mode.snippets
     /// What was typed into the keyboard's own search field; nil while the letters go to the app.
     private var query: String?
+    /// Volatile in-memory fill session for a snippet with `[blanks]`; never persisted and wiped on any interruption.
+    private var filling: BlankFillSession?
     private var library = SharedLibrary()
     private var snippets: [Snippet] = []
     private var keywords: Set<String> = []
@@ -39,7 +42,9 @@ final class KeyboardViewController: UIInputViewController {
         tiles.globe = wire
         letters.onKey = { [unowned self] in press($0, longDelete: letters.deleting.isLong) }
         letters.onReplace = { [unowned self] typed, other in
-            if query != nil {
+            if filling != nil {
+                filling?.replaceLast(typed, with: other)
+            } else if query != nil {
                 if query!.hasSuffix(typed) { query!.removeLast(); query! += other }
             } else if before.hasSuffix(typed) {
                 // Not when the letter just completed a keyword and its snippet stands there.
@@ -55,8 +60,10 @@ final class KeyboardViewController: UIInputViewController {
         tiles.onPick = { [unowned self] in mode == .letters ? pick($0) : insert($0) }
         bar.onPick = { [unowned self] in pick($0) }
         bar.onFolder = { [unowned self] in folder = $0; refresh() }
-        bar.onSearch = { [unowned self] in if query == nil { query = ""; show(.letters) } }
-        bar.onClose = { [unowned self] in query = nil; show(.snippets) }
+        bar.onSearch = { [unowned self] in if query == nil && filling == nil { query = ""; show(.letters) } }
+        bar.onClose = { [unowned self] in query = nil; filling = nil; show(.snippets) }
+        bar.onFillCycle = { [unowned self] in filling?.cycleField(); refresh() }
+        bar.onFillAction = { [unowned self] in commitOrAdvanceFill() }
         registerForTraitChanges([UITraitVerticalSizeClass.self]) { (c: KeyboardViewController, _: UITraitCollection) in c.view.setNeedsLayout() }
     }
 
@@ -103,8 +110,16 @@ final class KeyboardViewController: UIInputViewController {
         letters.showsGlobe = needsInputModeSwitchKey
         tiles.showsGlobe = needsInputModeSwitchKey
         query = nil
+        // Always start clean when the keyboard opens: never carry over a previous customer's details.
+        filling = nil
         letters.wantsLatin = [.emailAddress, .URL, .asciiCapable].contains(textDocumentProxy.keyboardType ?? .default)
         show(.snippets)
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        // Wipe any in-progress customer fill details immediately on app switch, lock, call, or keyboard dismiss.
+        filling = nil
     }
 
     override func viewDidLayoutSubviews() {
@@ -122,7 +137,7 @@ final class KeyboardViewController: UIInputViewController {
     private func arrange() {
         let size = view.bounds.size, m = measures, own = m.height - m.bar
         let spare = size.height - m.height, wasRoomy = roomy
-        roomy = mode == .letters && spare >= SnippetsView.row
+        roomy = mode == .letters && filling == nil && spare >= SnippetsView.row
         letters.frame = CGRect(x: 0, y: max(m.bar, size.height - own), width: size.width, height: min(own, max(0, size.height - m.bar)))
         tiles.frame = CGRect(x: 0, y: m.bar, width: size.width, height: roomy ? spare : max(0, size.height - m.bar))
         tiles.hidesKeys = roomy
@@ -132,6 +147,13 @@ final class KeyboardViewController: UIInputViewController {
 
     override func textDidChange(_ textInput: UITextInput?) {
         super.textDidChange(textInput)
+        // While filling blanks, typing stays inside the keyboard; any change to the host text field means the user
+        // switched chats or tapped another field, so wipe the previous customer's details immediately.
+        if let session = filling, session.hostChanged(before: before, after: after) {
+            filling = nil
+            show(.snippets)
+            return
+        }
         refresh()
     }
 
@@ -146,6 +168,25 @@ final class KeyboardViewController: UIInputViewController {
     }
 
     private func refresh() {
+        if let session = filling {
+            let action = session.isLast ? String(localized: "insert") : String(localized: "next")
+            letters.returnTitle = action
+            if letters.shift != .locked, !shiftChosen { letters.shift = session.currentValue.isEmpty ? .once : .off }
+            bar.wide = true
+            bar.show(
+                .fill(
+                    step: session.index + 1,
+                    total: session.blanks.count,
+                    label: session.current.label,
+                    value: session.currentValue,
+                    warning: session.warning,
+                    action: action,
+                    ready: session.isLast ? session.canCommit : !session.currentValue.trimmingCharacters(in: .whitespaces).isEmpty
+                ),
+                offers: []
+            )
+            return
+        }
         letters.returnTitle = query == nil ? returnTitle : String(localized: "insert")
         if letters.shift != .locked, !shiftChosen { letters.shift = query == nil && startsSentence ? .once : .off }
         bar.wide = roomy
@@ -167,6 +208,7 @@ final class KeyboardViewController: UIInputViewController {
     }
 
     private var before: String { textDocumentProxy.documentContextBeforeInput ?? "" }
+    private var after: String { textDocumentProxy.documentContextAfterInput ?? "" }
 
     private var startsSentence: Bool {
         guard textDocumentProxy.autocapitalizationType != UITextAutocapitalizationType.none else { return false }
@@ -196,15 +238,28 @@ final class KeyboardViewController: UIInputViewController {
         case .character(let c): type(letters.output(c))
         case .space: space()
         case .enter:
-            if let query { if let first = snippets.first(where: { $0.matches(query) }), !query.isEmpty { pick(first) } } else { type("\n") }
+            if filling != nil {
+                commitOrAdvanceFill()
+                return
+            } else if let query {
+                if let first = snippets.first(where: { $0.matches(query) }), !query.isEmpty { pick(first) }
+            } else {
+                type("\n")
+            }
         case .delete:
-            if query != nil { query!.isEmpty ? () : (_ = query!.removeLast()) } else { delete(byWord: longDelete) }
+            if filling != nil {
+                filling?.backspace(byWord: longDelete)
+            } else if query != nil {
+                query!.isEmpty ? () : (_ = query!.removeLast())
+            } else {
+                delete(byWord: longDelete)
+            }
         case .shift: letters.shift = letters.shift == .off ? .once : .off; shiftChosen = true; return
         case .symbols: letters.show(.symbols); return
         case .moreSymbols: letters.show(.more); return
         case .letters: mode == .letters ? letters.show(.letters) : show(.letters); return
         case .alphabet: letters.nextAlphabet(); return
-        case .snippets: show(.snippets); return
+        case .snippets: filling = nil; show(.snippets); return
         case .globe: return
         }
         shiftChosen = false
@@ -212,6 +267,11 @@ final class KeyboardViewController: UIInputViewController {
     }
 
     private func type(_ text: String) {
+        if filling != nil {
+            if text != "\n" { filling?.append(text) }
+            if letters.shift == .once { letters.shift = .off }
+            return
+        }
         if query != nil { query! += text == "\n" ? "" : text; return }
         guard let c = text.first else { return }
         if let m = KeywordRule.match(typing: c, after: before, keywords: keywords), let s = snippets.first(where: { $0.keyword == m.keyword }) {
@@ -225,6 +285,7 @@ final class KeyboardViewController: UIInputViewController {
     }
 
     private func space() {
+        if filling != nil { filling?.append(" "); return }
         if query != nil { query! += " "; return }
         let text = before
         if Date().timeIntervalSince(lastSpace) < 0.5, text.hasSuffix(" "), let c = text.dropLast().last, c.isLetter || c.isNumber {
@@ -253,7 +314,7 @@ final class KeyboardViewController: UIInputViewController {
         if query != nil {
             query = nil
             insert(s)
-            show(.snippets)
+            if filling == nil { show(.snippets) }
             return
         }
         let word = KeywordRule.word(endingIn: before)
@@ -262,7 +323,23 @@ final class KeyboardViewController: UIInputViewController {
         refresh()
     }
 
-    private func insert(_ s: Snippet, erasing: Int = 0, then after: String? = nil) {
+    private func insert(_ s: Snippet, erasing: Int = 0, then afterText: String? = nil) {
+        let blanks = BlankFill.uniqueBlanks(in: s.text)
+        if !blanks.isEmpty {
+            let typedKeyword = erasing > 0 ? String(before.suffix(erasing)) : nil
+            filling = BlankFillSession(
+                snippet: s,
+                blanks: blanks,
+                typedKeyword: typedKeyword,
+                trailing: afterText,
+                hostBefore: before,
+                hostAfter: after
+            )
+            query = nil
+            shiftChosen = false
+            show(.letters)
+            return
+        }
         for _ in 0 ..< erasing { textDocumentProxy.deleteBackward() }
         // A keyboard without Full Access cannot read the clipboard, so the cursor waits where it belongs, to paste it.
         let text = s.text.contains("{cursor}") ? s.text : s.text.replacingOccurrences(of: "{clipboard}", with: "{cursor}")
@@ -271,10 +348,34 @@ final class KeyboardViewController: UIInputViewController {
         if filled.cursorBack > 0 { textDocumentProxy.adjustTextPosition(byCharacterOffset: -filled.cursorBack) }
         // Return takes the place of a space or Return that ended the keyword. Not when the person still has to write inside it.
         let sends = s.enter == true && filled.cursorBack == 0
-        if let after, !(sends && after.allSatisfy(\.isWhitespace)) { textDocumentProxy.insertText(after) }
+        if let afterText, !(sends && afterText.allSatisfy(\.isWhitespace)) { textDocumentProxy.insertText(afterText) }
         // A moment later: apps such as web chats take the text in first, and then what Return does with it.
         if sends { DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in self?.textDocumentProxy.insertText("\n") } }
         remember(s)
+    }
+
+    private func commitOrAdvanceFill() {
+        guard var session = filling else { return }
+        switch session.advanceOrCommit() {
+        case .moved, .needs:
+            filling = session
+            shiftChosen = false
+            letters.show(.letters)
+            refresh()
+        case .ready(let filled):
+            // Wipe the volatile session before touching the host field so nothing can linger if the host reacts immediately.
+            filling = nil
+            shiftChosen = false
+            if let kw = session.typedKeyword, !kw.isEmpty, before.hasSuffix(kw) {
+                for _ in 0 ..< kw.count { textDocumentProxy.deleteBackward() }
+            }
+            textDocumentProxy.insertText(filled.text)
+            if filled.cursorBack > 0 { textDocumentProxy.adjustTextPosition(byCharacterOffset: -filled.cursorBack) }
+            if let trailing = session.trailing, !trailing.isEmpty { textDocumentProxy.insertText(trailing) }
+            // Never auto-send with Return after filling customer blanks: the person checks the finished message first.
+            remember(session.snippet)
+            show(.snippets)
+        }
     }
 
     private var recent: [Snippet] { Array(byUse.prefix(8)) }

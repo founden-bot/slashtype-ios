@@ -20,6 +20,9 @@ import Foundation
 ///            (alfredapp.com/help/workflows/advanced/placeholders, read 2 Dec 2026); a pattern after the colon also works
 /// Offset units: m minutes, h hours, d days, w weeks, M months, y years. Patterns are Unicode's (the ones macOS uses).
 ///
+/// Blanks: words in square brackets stand for per-customer details the person fills in fresh each time ("[name]",
+/// "[order]", "[pickup time]"). Exact same grammar as mac/Sources/Placeholders.swift, blanks.ts, and rules.js.
+///
 /// Anything else between braces ({argument}, {selection}, {clipboard offset=1}, an Espanso {{name}}, plain prose in
 /// braces) is not a placeholder Slashtype fills, so it types exactly as written. A name in double braces is Espanso's
 /// variable, never one of these.
@@ -29,6 +32,9 @@ enum Placeholders {
         let text: String
         /// How many characters the cursor goes back from the end once the text is in (0: it stays at the end).
         let cursorBack: Int
+        /// The places to fill in, in order, as character positions in `text`: only those the snippet itself was written
+        /// with, never brackets that came out of the clipboard.
+        var blanks: [Range<Int>] = []
     }
 
     private static let names = "clipboard|cursor|datetime|date|time|day|uuid"
@@ -38,16 +44,53 @@ enum Placeholders {
     private static let attribute = try! NSRegularExpression(pattern: #"([a-z]+)=(?:"([^"\n]*)"|([^\s"{}]+))"#)
     private static let offsetTerm = try! NSRegularExpression(pattern: #"([+-])(\d+)([mhdwMy])"#)
 
+    /// The same pattern as mac/Sources/Placeholders.swift and integrations/browser/src/rules.js: a bracket that starts
+    /// with a letter (or a number in words, "[2 to 3]"), on one line, not part of a word ("client[s]"), a link, a list
+    /// index or code. Scripts without spaces ("お客様[名前]", "ל[שם]") may have one right after a letter.
+    private static let blank = try! NSRegularExpression(
+        pattern: #"(?<![\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{N}_\])!\\\[$])\[(?=\p{L}|\d[^\[\]\n]* [^\[\]\n]*\p{L}|\d[^\[\]\n]*\p{L}[^\[\]\n]* )([^\[\]\n"`{}<>=\\|]{2,60})\](?![(\[]|: ?https?:)"#)
+
+    /// The blanks of a snippet's text, in order. A label in capitals that opens a line ("[URGENT] ...") is part of the
+    /// text, and so is "[sic]". Brackets that are the whole snippet are a mark the person writes ("[inaudible]"), never
+    /// something to fill in.
+    static func blanks(in text: String) -> [Range<String.Index>] {
+        guard text.contains("[") else { return [] }
+        let all = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        return blank.matches(in: text, range: NSRange(text.startIndex..., in: text)).compactMap { match in
+            guard let whole = Range(match.range, in: text), let inside = Range(match.range(at: 1), in: text) else { return nil }
+            let words = String(text[inside])
+            if text[whole] == all { return nil }
+            let opensLine = whole.lowerBound == text.startIndex || text[text.index(before: whole.lowerBound)].isNewline
+            if words == "sic" || (opensLine && words == words.uppercased() && words != words.lowercased()) { return nil }
+            return whole
+        }
+    }
+
     static func fill(_ text: String, now: Date = Date(), clipboard: String?, calendar: Calendar = .current, locale: Locale = .current) -> Filled {
-        guard text.contains("{") else { return Filled(text: text, cursorBack: 0) }
+        let written = blanks(in: text)
+        guard text.contains("{") else {
+            return Filled(
+                text: text,
+                cursorBack: 0,
+                blanks: written.map { text.distance(from: text.startIndex, to: $0.lowerBound) ..< text.distance(from: text.startIndex, to: $0.upperBound) }
+            )
+        }
         let range = NSRange(text.startIndex..., in: text)
         var out = ""
         var cursorAt: String.Index?
         var last = text.startIndex
+        var found: [Range<Int>] = []
+        func take(until end: String.Index) {
+            for b in written where b.lowerBound >= last && b.upperBound <= end {
+                let start = out.count + text.distance(from: last, to: b.lowerBound)
+                found.append(start ..< start + text.distance(from: b.lowerBound, to: b.upperBound))
+            }
+            out += text[last..<end]
+        }
         for match in token.matches(in: text, range: range) {
             guard let whole = Range(match.range, in: text),
                   let value = fill(match: match, in: text, now: now, clipboard: clipboard ?? "", calendar: calendar, locale: locale) else { continue }
-            out += text[last..<whole.lowerBound]
+            take(until: whole.lowerBound)
             if value == cursorMark {
                 if cursorAt == nil { cursorAt = out.endIndex }
             } else {
@@ -55,9 +98,9 @@ enum Placeholders {
             }
             last = whole.upperBound
         }
-        out += text[last...]
+        take(until: text.endIndex)
         let back = cursorAt.map { out[$0...].count } ?? 0
-        return Filled(text: out, cursorBack: back)
+        return Filled(text: out, cursorBack: back, blanks: found)
     }
 
     /// Stands for {cursor} while the text is put together (a value no other placeholder can produce).

@@ -5,7 +5,7 @@ a) Open the app. Three snippets are there from the start; "+" adds one.
 b) Tap "Turn on the keyboard", then "Open Settings", Keyboards, and turn on Slashtype.
 c) Back in the app, open "Try it" (or any other app, such as Notes), touch and hold the globe key and choose Slashtype.
 d) Tap a snippet: its text is typed. Tap ABC for the letters: type /late and it becomes "Running about 10 minutes late, sorry! See you soon."
-e) Copy any text, open the app and tap Paste under "Save a text you copied" (Apple's own paste button): a new snippet opens with that text in it.
+e) Copy any text, open the app and tap Paste under "Save a text you copied" (Apple's own paste button): a new snippet opens with that text in it. Tap "Turn a detail into a blank" to turn per-customer details (such as a name or order number) into [blanks]. When you tap that snippet in the app or on the keyboard, you fill in the blanks for the current customer without changing the saved template; details are cleared on copy, insert, cancel, or leaving the screen so a previous customer's information never carries over.
 f) "Do you sell things online?" below the list (six languages) offers ready replies to add as ordinary snippets, within the 10 free ones.
 g) Safari extension. Open Settings > Apps > Safari > Extensions > Slashtype. Turn on Allow Extension, choose an allowed website and type /late in a text box there.
 

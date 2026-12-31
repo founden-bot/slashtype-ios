@@ -13,6 +13,7 @@ struct LibraryView: View {
     @AppStorage("hostAnswersAdded") private var hostAnswersAdded = false
     @State private var query = ""
     @State private var editing: Snippet?
+    @State private var filling: Snippet?
     @State private var sheet: Sheet?
     @State private var keyboardOn = KeyboardState.isOn
     /// New Year's wishes and the like, at their time of year.
@@ -43,9 +44,16 @@ struct LibraryView: View {
                 }
                 Section {
                     ForEach(library.snippets.filter(shows)) { s in
-                        Button { editing = s } label: { Row(snippet: s) }
+                        let hasBlanks = !BlankFill.uniqueBlanks(in: s.text).isEmpty
+                        Button {
+                            if hasBlanks { filling = s } else { editing = s }
+                        } label: { Row(snippet: s) }
                             .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { library.delete(s) } }
                             .contextMenu {
+                                if hasBlanks {
+                                    Button("Use for a customer", systemImage: "person.text.rectangle") { filling = s }
+                                    Button("Edit snippet", systemImage: "pencil") { editing = s }
+                                }
                                 if !library.folders.isEmpty {
                                     Picker("Folder", selection: Binding(get: { s.folder }, set: { var moved = s; moved.folder = $0; library.put(moved) })) {
                                         Text("None").tag(String?.none)
@@ -107,6 +115,11 @@ struct LibraryView: View {
                 }
             }
             .sheet(item: $editing) { s in EditorView(snippet: s, isNew: !library.snippets.contains { $0.id == s.id }) }
+            .sheet(item: $filling) { s in
+                FillReplyView(snippet: s) {
+                    Task { @MainActor in editing = s }
+                }
+            }
             .sheet(item: $sheet) { which in
                 switch which {
                 case .welcome: WelcomeView { path = NavigationPath([Place.setup]) }
@@ -201,10 +214,18 @@ struct LibraryView: View {
 struct Row: View {
     let snippet: Snippet
     var body: some View {
+        let blankCount = BlankFill.uniqueBlanks(in: snippet.text).count
         VStack(alignment: .leading, spacing: 3) {
             HStack(alignment: .firstTextBaseline) {
                 Text(snippet.title).font(.headline).foregroundStyle(Color.primary).lineLimit(1)
                 Spacer(minLength: 8)
+                if blankCount > 0 {
+                    Text("\(blankCount) \(blankCount == 1 ? String(localized: "blank") : String(localized: "blanks"))")
+                        .font(.caption2.weight(.medium))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 6).padding(.vertical, 2)
+                        .background(Color(.tertiarySystemFill), in: .capsule)
+                }
                 Text(snippet.keyword).font(.subheadline.monospaced().weight(.semibold)).foregroundStyle(Color.brand).lineLimit(1)
             }
             if snippet.preview != snippet.title { Text(snippet.preview).font(.subheadline).foregroundStyle(Color.secondary).lineLimit(1) }
@@ -214,21 +235,52 @@ struct Row: View {
     }
 }
 
-/// A snippet of the connected library, as it is: this phone reads it and never changes it.
+/// A snippet of the connected library, as it is: this phone reads it and never changes the remote library,
+/// while still letting a phone-only user fill its blanks safely for one customer or make an editable local copy.
 struct SyncedView: View {
     @Environment(Library.self) private var library
     let snippet: Snippet
+    @State private var editingCopy: Snippet?
+    @State private var paywall = false
     private var now: Snippet { library.shared.synced.first { $0.keyword == snippet.keyword } ?? snippet }
+    private var hasBlanks: Bool { !BlankFill.uniqueBlanks(in: snippet.text).isEmpty }
+
     var body: some View {
         List {
+            if hasBlanks {
+                FillReplySections(snippet: snippet)
+            }
             Section { Text(snippet.text).textSelection(.enabled) } header: { Text(snippet.keyword).textCase(nil).font(.subheadline.monospaced()) }
             Section {
                 FolderRow(folder: Binding(get: { now.folder }, set: { f in library.change(synced: snippet.keyword) { $0.folder = f } }), known: library.folders)
                 Toggle("Press Return after it", isOn: Binding(get: { now.enter == true }, set: { on in library.change(synced: snippet.keyword) { $0.enter = on ? true : nil } }))
-            } footer: { Text("For a message that goes out with the same tap, in apps where Return sends.") }
-            Section { Button("Copy", systemImage: "doc.on.doc") { UIPasteboard.general.string = snippet.text } }
+            } footer: {
+                if hasBlanks {
+                    Text("Snippets with blanks wait for you to check the details before sending.")
+                } else {
+                    Text("For a message that goes out with the same tap, in apps where Return sends.")
+                }
+            }
+            Section {
+                if !hasBlanks {
+                    Button("Copy", systemImage: "doc.on.doc") { UIPasteboard.general.string = snippet.text }
+                }
+                Button("Edit a copy on this iPhone", systemImage: "square.and.pencil") {
+                    if library.canAdd {
+                        let copyKeyword = library.problem(keyword: snippet.keyword, for: UUID()) == nil
+                            ? snippet.keyword
+                            : library.freeKeyword(name: snippet.name, text: snippet.text, for: UUID())
+                        editingCopy = Snippet(keyword: copyKeyword, name: snippet.name, text: snippet.text, enter: now.enter, folder: now.folder)
+                    } else {
+                        paywall = true
+                    }
+                }
+                .accessibilityIdentifier("edit-synced-copy")
+            }
         }
         .navigationTitle(snippet.title)
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(item: $editingCopy) { copy in EditorView(snippet: copy, isNew: true, localOnly: true) }
+        .sheet(isPresented: $paywall) { PaywallView(reachedLimit: true) }
     }
 }

@@ -1,7 +1,7 @@
 import UIKit
 
 /// The strip above the keys: a search field and the folders over the tiles; while typing, the snippets that fit what is
-/// being typed.
+/// being typed; while filling a reusable snippet's `[blanks]`, the current blank prompt and Next/Insert action.
 final class BarView: UIView {
     enum Content: Equatable {
         case browse
@@ -9,17 +9,22 @@ final class BarView: UIView {
         case folders([String], chosen: String?)
         case search(String)
         case typing
+        /// Filling one `[blank]` of a reusable reply before inserting it into the app.
+        case fill(step: Int, total: Int, label: String, value: String, warning: String?, action: String, ready: Bool)
     }
 
     var onPick: (Snippet) -> Void = { _ in }
     var onFolder: (String?) -> Void = { _ in }
     var onSearch: () -> Void = {}
     var onClose: () -> Void = {}
+    var onFillCycle: () -> Void = {}
+    var onFillAction: () -> Void = {}
     /// The matches stand as tiles below, so the search field takes the whole strip.
     var wide = false { didSet { if oldValue != wide { setNeedsLayout() } } }
 
     private let field = UIButton(type: .system)
     private let close = UIButton(type: .system)
+    private let fillAction = UIButton(type: .system)
     private let chips = UIScrollView()
     private let row = UIStackView()
     private var shown: [Snippet] = []
@@ -30,16 +35,22 @@ final class BarView: UIView {
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-        field.addAction(UIAction { [weak self] _ in self?.onSearch() }, for: .touchUpInside)
+        field.addAction(UIAction { [weak self] _ in
+            guard let self else { return }
+            if case .fill = self.content { self.onFillCycle() } else { self.onSearch() }
+        }, for: .touchUpInside)
         field.accessibilityIdentifier = "bar-search"
         close.addAction(UIAction { [weak self] _ in self?.onClose() }, for: .touchUpInside)
         close.tintColor = .secondaryLabel
+        fillAction.addAction(UIAction { [weak self] _ in self?.onFillAction() }, for: .touchUpInside)
+        fillAction.accessibilityIdentifier = "bar-fill-action"
+        fillAction.isHidden = true
         chips.showsHorizontalScrollIndicator = false
         chips.delaysContentTouches = false
         row.spacing = 6
         row.alignment = .center
         chips.addSubview(row)
-        [chips, field, close].forEach(addSubview)
+        [chips, field, close, fillAction].forEach(addSubview)
         show(.browse, offers: [])
     }
 
@@ -56,6 +67,7 @@ final class BarView: UIView {
         look.contentInsets = .init(top: 0, leading: 12, bottom: 0, trailing: 12)
         look.titleLineBreakMode = .byTruncatingHead
         var title = AttributedString(), folders: Content?
+        var isFill = false
         switch content {
         case .folders:
             folders = content
@@ -68,18 +80,45 @@ final class BarView: UIView {
             title = AttributedString(query.isEmpty ? String(localized: "Type to search") : query)
             look.baseForegroundColor = query.isEmpty ? .secondaryLabel : .label
         case .typing: break
+        case .fill(let step, let total, let label, let value, let warning, let action, let ready):
+            isFill = true
+            look.image = nil
+            look.imagePadding = 0
+            let prefix = total > 1 ? "\(step)/\(total) \(label)" : label
+            if let warning {
+                title = AttributedString("\(prefix): \(warning)")
+                look.baseForegroundColor = Look.red
+            } else if value.isEmpty {
+                title = AttributedString(prefix)
+                look.baseForegroundColor = .secondaryLabel
+            } else {
+                title = AttributedString("\(prefix): \(value)")
+                look.baseForegroundColor = .label
+            }
+            var actionLook = UIButton.Configuration.filled()
+            actionLook.baseBackgroundColor = ready ? Look.redFill : Look.special
+            actionLook.baseForegroundColor = ready ? .white : Look.ink
+            actionLook.cornerStyle = .capsule
+            actionLook.contentInsets = .init(top: 0, leading: 12, bottom: 0, trailing: 12)
+            var actionTitle = AttributedString(action)
+            actionTitle.font = .systemFont(ofSize: 14, weight: .semibold)
+            actionLook.attributedTitle = actionTitle
+            fillAction.configuration = actionLook
+            fillAction.accessibilityLabel = action
         }
         title.font = .systemFont(ofSize: 15)
         if folders == nil { look.attributedTitle = title } else { look.imagePadding = 0 }
         field.configuration = look
         field.contentHorizontalAlignment = folders == nil ? .leading : .center
         field.accessibilityLabel = folders == nil ? nil : String(localized: "Search your snippets")
+        field.accessibilityIdentifier = isFill ? "bar-fill-field" : "bar-search"
         field.isHidden = content == .typing
+        fillAction.isHidden = !isFill
         close.isHidden = content == .browse || folders != nil
         close.setImage(UIImage(systemName: content == .typing ? "square.grid.2x2" : "xmark.circle.fill"), for: .normal)
-        close.accessibilityLabel = content == .typing ? String(localized: "Show all snippets") : String(localized: "Close search")
+        close.accessibilityLabel = content == .typing ? String(localized: "Show all snippets") : isFill ? String(localized: "Cancel") : String(localized: "Close search")
         close.accessibilityIdentifier = content == .typing ? "bar-grid" : "bar-close"
-        chips.isHidden = content == .browse
+        chips.isHidden = content == .browse || isFill
         if offers != shown || folders != shownFolders {
             // Choosing another folder leaves the strip where it was scrolled to.
             starts = names(shownFolders) != names(folders) || folders == nil
@@ -138,10 +177,16 @@ final class BarView: UIView {
         case .typing:
             close.frame = CGRect(x: 4, y: y, width: 44, height: h)
             chips.frame = CGRect(x: close.frame.maxX, y: 0, width: w - close.frame.maxX, height: bounds.height)
+        case .fill:
+            let actionW = min(max(fillAction.intrinsicContentSize.width, 64), 110)
+            close.frame = CGRect(x: 4, y: y, width: 36, height: h)
+            fillAction.frame = CGRect(x: w - actionW - 6, y: y, width: actionW, height: h)
+            let fieldX = close.frame.maxX + 2
+            field.frame = CGRect(x: fieldX, y: y, width: max(60, fillAction.frame.minX - fieldX - 6), height: h)
         }
         // Arabic and Hebrew: the strip runs from the right.
         let mirrored = effectiveUserInterfaceLayoutDirection == .rightToLeft
-        if mirrored { for part in [field, close, chips] { part.frame.origin.x = w - part.frame.maxX } }
+        if mirrored { for part in [field, close, fillAction, chips] { part.frame.origin.x = w - part.frame.maxX } }
         let size = row.systemLayoutSizeFitting(UIView.layoutFittingCompressedSize)
         let all = mirrored ? max(size.width + 8, chips.bounds.width) : size.width + 8
         row.frame = CGRect(x: mirrored ? all - size.width : 0, y: (bounds.height - size.height) / 2, width: size.width, height: size.height)
