@@ -190,3 +190,13 @@
 "Edit a copy on this iPhone" = "تعديل نسخة على هذا الـ iPhone";
 "Preview" = "معاينة";
 "Touch and hold a snippet to read it. Tap to type it." = "اضغط مطولًا على البطاقة لقراءة النص كاملًا. اضغط مرة واحدة لإدراجه.";
+
+"Reply files" = "ملفات الردود";
+"Share replies" = "مشاركة الردود";
+"Import replies" = "استيراد الردود";
+"Check for private details. Anyone with the file can read the selected names, keywords and text." = "تحقق من عدم وجود تفاصيل خاصة. يستطيع أي شخص لديه الملف قراءة الأسماء والكلمات المفتاحية والنصوص المحددة.";
+"Choose replies to keep on this device. Existing keywords stay as they are." = "اختر الردود التي تريد حفظها على هذا الجهاز. ستبقى كلماتك المفتاحية كما هي.";
+"Choose a Slashtype file up to 1 MB." = "اختر ملف Slashtype بحجم لا يتجاوز 1 م.ب.";
+"Choose fewer or shorter replies." = "اختر ردودًا أقل أو أقصر.";
+"Choose fewer replies or unlock unlimited snippets." = "اختر ردودًا أقل أو افتح عددًا غير محدود من المقتطفات.";
+"Open this file in Slashtype on iPhone or iPad." = "افتح هذا الملف في Slashtype على iPhone أو iPad.";

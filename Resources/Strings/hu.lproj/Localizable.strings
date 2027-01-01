@@ -190,3 +190,13 @@
 "Edit a copy on this iPhone" = "Másolat szerkesztése ezen az iPhone-on";
 "Preview" = "Előnézet";
 "Touch and hold a snippet to read it. Tap to type it." = "Tartsd nyomva a kártyát az olvasáshoz. Koppints rá a szöveg beillesztéséhez.";
+
+"Reply files" = "Válaszfájlok";
+"Share replies" = "Válaszok megosztása";
+"Import replies" = "Válaszok importálása";
+"Check for private details. Anyone with the file can read the selected names, keywords and text." = "Ellenőrizd a személyes adatokat. A fájl birtokában bárki elolvashatja a kiválasztott neveket, kulcsszavakat és szövegeket.";
+"Choose replies to keep on this device. Existing keywords stay as they are." = "Válaszd ki az eszközre mentendő válaszokat. A meglévő kulcsszavak nem változnak.";
+"Choose a Slashtype file up to 1 MB." = "Válassz legfeljebb 1 MB-os Slashtype-fájlt.";
+"Choose fewer or shorter replies." = "Válassz kevesebb vagy rövidebb választ.";
+"Choose fewer replies or unlock unlimited snippets." = "Válassz kevesebb választ, vagy oldd fel a szövegrészletek számának korlátját.";
+"Open this file in Slashtype on iPhone or iPad." = "Nyisd meg a fájlt a Slashtype alkalmazásban iPhone-on vagy iPaden.";

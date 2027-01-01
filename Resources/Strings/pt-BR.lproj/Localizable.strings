@@ -190,3 +190,13 @@
 "Edit a copy on this iPhone" = "Editar uma cópia neste iPhone";
 "Preview" = "Prévia";
 "Touch and hold a snippet to read it. Tap to type it." = "Toque e segure um cartão para ler. Toque uma vez para inserir o texto.";
+
+"Reply files" = "Arquivos de respostas";
+"Share replies" = "Compartilhar respostas";
+"Import replies" = "Importar respostas";
+"Check for private details. Anyone with the file can read the selected names, keywords and text." = "Confira se há dados privados. Quem tiver o arquivo poderá ler os nomes, atalhos e textos selecionados.";
+"Choose replies to keep on this device. Existing keywords stay as they are." = "Escolha quais respostas salvar neste dispositivo. Seus atalhos não mudam.";
+"Choose a Slashtype file up to 1 MB." = "Escolha um arquivo do Slashtype de até 1 MB.";
+"Choose fewer or shorter replies." = "Escolha menos respostas ou respostas mais curtas.";
+"Choose fewer replies or unlock unlimited snippets." = "Escolha menos respostas ou desbloqueie trechos ilimitados.";
+"Open this file in Slashtype on iPhone or iPad." = "Abra este arquivo no Slashtype no iPhone ou iPad.";

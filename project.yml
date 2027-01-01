@@ -7,7 +7,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.4"
+    MARKETING_VERSION: "1.5"
     CURRENT_PROJECT_VERSION: "1"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     CODE_SIGN_STYLE: Manual
@@ -45,6 +45,19 @@ targets:
         LSApplicationCategoryType: public.app-category.productivity
         LSRequiresIPhoneOS: true
         ITSAppUsesNonExemptEncryption: false
+        LSSupportsOpeningDocumentsInPlace: true
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Slashtype
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Owner
+            LSItemContentTypes: [co.slashtype.replies]
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: co.slashtype.replies
+            UTTypeDescription: Slashtype
+            UTTypeConformsTo: [public.json]
+            UTTypeTagSpecification:
+              public.filename-extension: [slashtype]
+              public.mime-type: application/vnd.slashtype.replies+json
         CFBundleURLTypes: [{ CFBundleURLName: co.slashtype.ios, CFBundleURLSchemes: [slashtype] }]
         UILaunchScreen: {}
         UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false }

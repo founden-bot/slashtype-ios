@@ -190,3 +190,13 @@
 "Edit a copy on this iPhone" = "このiPhoneでコピーを編集";
 "Preview" = "プレビュー";
 "Touch and hold a snippet to read it. Tap to type it." = "カードを長押しすると全文を確認でき、タップすると入力できます。";
+
+"Reply files" = "返信ファイル";
+"Share replies" = "返信を共有";
+"Import replies" = "返信を読み込む";
+"Check for private details. Anyone with the file can read the selected names, keywords and text." = "個人情報が含まれていないか確認してください。ファイルを受け取った人は、選択した名前、キーワード、本文を読めます。";
+"Choose replies to keep on this device. Existing keywords stay as they are." = "この端末に保存する返信を選んでください。既存のキーワードは変更されません。";
+"Choose a Slashtype file up to 1 MB." = "1 MB 以下の Slashtype ファイルを選んでください。";
+"Choose fewer or shorter replies." = "返信の数を減らすか、短い返信を選んでください。";
+"Choose fewer replies or unlock unlimited snippets." = "返信の数を減らすか、スニペットの保存数の制限を解除してください。";
+"Open this file in Slashtype on iPhone or iPad." = "このファイルを iPhone または iPad の Slashtype で開いてください。";

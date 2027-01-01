@@ -190,3 +190,13 @@
 "Edit a copy on this iPhone" = "Sửa bản sao trên iPhone này";
 "Preview" = "Xem trước";
 "Touch and hold a snippet to read it. Tap to type it." = "Chạm và giữ thẻ để đọc toàn bộ nội dung. Chạm một lần để chèn văn bản.";
+
+"Reply files" = "Tệp trả lời";
+"Share replies" = "Chia sẻ câu trả lời";
+"Import replies" = "Nhập câu trả lời";
+"Check for private details. Anyone with the file can read the selected names, keywords and text." = "Kiểm tra thông tin riêng tư. Bất kỳ ai có tệp đều đọc được tên, từ khóa và văn bản đã chọn.";
+"Choose replies to keep on this device. Existing keywords stay as they are." = "Chọn câu trả lời để lưu trên thiết bị này. Từ khóa hiện có không thay đổi.";
+"Choose a Slashtype file up to 1 MB." = "Chọn tệp Slashtype tối đa 1 MB.";
+"Choose fewer or shorter replies." = "Chọn ít câu trả lời hơn hoặc chọn câu ngắn hơn.";
+"Choose fewer replies or unlock unlimited snippets." = "Chọn ít câu trả lời hơn hoặc mở khóa số đoạn văn bản không giới hạn.";
+"Open this file in Slashtype on iPhone or iPad." = "Mở tệp này bằng Slashtype trên iPhone hoặc iPad.";

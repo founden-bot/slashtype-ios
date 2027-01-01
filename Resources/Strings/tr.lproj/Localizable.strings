@@ -190,3 +190,13 @@
 "Edit a copy on this iPhone" = "Bu iPhone’da bir kopyasını düzenle";
 "Preview" = "Önizleme";
 "Touch and hold a snippet to read it. Tap to type it." = "Metni okumak için karta basılı tutun. Eklemek için karta dokunun.";
+
+"Reply files" = "Yanıt dosyaları";
+"Share replies" = "Yanıtları paylaş";
+"Import replies" = "Yanıtları içe aktar";
+"Check for private details. Anyone with the file can read the selected names, keywords and text." = "Özel bilgileri kontrol edin. Dosyayı alan herkes seçilen adları, anahtar kelimeleri ve metinleri okuyabilir.";
+"Choose replies to keep on this device. Existing keywords stay as they are." = "Bu aygıtta saklanacak yanıtları seçin. Mevcut anahtar kelimeler değişmez.";
+"Choose a Slashtype file up to 1 MB." = "En fazla 1 MB boyutunda bir Slashtype dosyası seçin.";
+"Choose fewer or shorter replies." = "Daha az veya daha kısa yanıt seçin.";
+"Choose fewer replies or unlock unlimited snippets." = "Daha az yanıt seçin veya sınırsız metin parçacığının kilidini açın.";
+"Open this file in Slashtype on iPhone or iPad." = "Bu dosyayı iPhone veya iPad’de Slashtype ile açın.";

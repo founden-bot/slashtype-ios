@@ -190,3 +190,13 @@
 "Edit a copy on this iPhone" = "이 iPhone에서 사본 편집";
 "Preview" = "미리보기";
 "Touch and hold a snippet to read it. Tap to type it." = "카드를 길게 눌러 전체 내용을 확인하고 탭하여 입력하세요.";
+
+"Reply files" = "답장 파일";
+"Share replies" = "답장 공유";
+"Import replies" = "답장 가져오기";
+"Check for private details. Anyone with the file can read the selected names, keywords and text." = "개인 정보가 있는지 확인하세요. 파일을 받은 사람은 선택한 이름, 키워드, 내용을 볼 수 있습니다.";
+"Choose replies to keep on this device. Existing keywords stay as they are." = "이 기기에 저장할 답장을 선택하세요. 기존 키워드는 그대로 유지됩니다.";
+"Choose a Slashtype file up to 1 MB." = "1MB 이하의 Slashtype 파일을 선택하세요.";
+"Choose fewer or shorter replies." = "답장 수를 줄이거나 더 짧은 답장을 선택하세요.";
+"Choose fewer replies or unlock unlimited snippets." = "답장 수를 줄이거나 스니펫 개수 제한을 해제하세요.";
+"Open this file in Slashtype on iPhone or iPad." = "iPhone 또는 iPad에서 Slashtype으로 이 파일을 여세요.";

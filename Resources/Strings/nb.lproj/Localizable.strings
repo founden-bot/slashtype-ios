@@ -190,3 +190,13 @@
 "Edit a copy on this iPhone" = "Rediger en kopi på denne iPhonen";
 "Preview" = "Forhåndsvisning";
 "Touch and hold a snippet to read it. Tap to type it." = "Trykk og hold på et kort for å lese teksten. Trykk én gang for å sette den inn.";
+
+"Reply files" = "Svarfiler";
+"Share replies" = "Del svar";
+"Import replies" = "Importer svar";
+"Check for private details. Anyone with the file can read the selected names, keywords and text." = "Se etter private opplysninger. Alle med filen kan lese de valgte navnene, nøkkelordene og tekstene.";
+"Choose replies to keep on this device. Existing keywords stay as they are." = "Velg hvilke svar du vil lagre på enheten. Nøkkelordene du har, endres ikke.";
+"Choose a Slashtype file up to 1 MB." = "Velg en Slashtype-fil på opptil 1 MB.";
+"Choose fewer or shorter replies." = "Velg færre eller kortere svar.";
+"Choose fewer replies or unlock unlimited snippets." = "Velg færre svar eller lås opp ubegrenset antall tekstutdrag.";
+"Open this file in Slashtype on iPhone or iPad." = "Åpne filen i Slashtype på iPhone eller iPad.";

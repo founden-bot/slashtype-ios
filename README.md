@@ -42,3 +42,15 @@ For a release check, save a new shortcut while disconnected. Pick that and one s
 ## Reusable customer replies with `[blanks]` (1.4)
 
 Paste or write a reply in the editor and tap **Turn a detail into a blank** to replace per-customer words or phrases (such as a customer's name, order number, or pickup time) with `[blanks]`. Saved templates always stay blank and never auto-send with Return. Tapping a snippet with blanks in the app opens a per-customer fill sheet (`FillReplyView`), and tapping or typing its keyword on the Slashtype keyboard asks for each blank inline in the keyboard bar (`BlankFillSession`) before inserting the finished reply. Customer values live only in volatile memory and are cleared immediately on copy, insert, cancel, app backgrounding, keyboard hide, or switching fields so a previous customer's details never carry over after an interruption.
+
+## Sharing a few replies with a coworker (1.5)
+
+Open the three dots in the app, choose **Share replies**, and pick the local replies you want to send. Read the selected text before sending. Anyone who gets the file can read it. The recipient opens the file in the app or chooses **Import replies**, reviews the contents and selects what to keep on their device. Existing local and connected keywords are protected. Each person has their own storage and free allowance. Files are snapshots. Later edits stay on their original device.
+
+The website's [pack editor](https://slashtype.co/share) and [import review](https://slashtype.co/import-snippets) also understand these files. The UTF-8 JSON document has format `co.slashtype.replies`, version 1 and a `snippets` array. The sender includes only each keyword, name and text. A receiver creates new local IDs and ignores extra fields, including keyboard actions, folder, connection and purchase settings. Maximum size is 1,000,000 bytes and 1,000 replies. The in-app picker can also read a plain array of these fields from a Slashtype JSON export.
+
+The rules suite includes ReplyFileTests. After a simulator build for testing in `build/derived`, run `scripts/exchange.sh` (or `scripts/exchange.sh iPad-Pro-13-inch-M4-8GB 26-5`). It creates and removes a disposable simulator, sends three invented replies using Save to Files, inspects the actual document, tries to add too many in a different library, saves two and types one with the keyboard. Run ShopTests separately on a simulator with working StoreKit tests to verify purchase and refund.
+
+## Reading store results
+
+Run `python3 store/numbers.py 7` for the latest seven dates available in each daily report. The newest processing date replaces earlier figures for the same day. First downloads, redownloads, zero-price transactions, positive-sales transactions and refunds are separate. Missing days have no result yet. Use App Store Connect Analytics to check the SharedReplies campaign separately. The same link is included in share messages wherever the receiving app supports a message. The file itself contains no link or tracking data. Use the company's own book for revenue. Run `python3 store/test_numbers.py` for offline checks.

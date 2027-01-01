@@ -1,0 +1,22 @@
+No sign-in is needed. The keyboard works on this device. Connecting a library is optional and free.
+
+WHAT TO TEST IN 1.5
+1. Open the app. It has three starter snippets. Tap the ellipsis at the top right, then Share replies. Nothing is selected by default. Choose two starter replies, tap Share replies and save the file to Files.
+2. Close the sheet. Delete one of those two starters. Open the saved file in Files or choose Import replies in the same menu. You can read both replies. The existing keyword is locked. Choose the missing one and tap Save. The copy is local and never presses Return for you. No account is needed on either device.
+3. You can also send the file to another device with the app installed. Only the selected names, keywords and reply texts are in the file. The sender chooses who gets it in the iOS share sheet. There is no public link or upload to our servers. Each recipient decides which replies to save. Fewer can be selected to stay within the free limit.
+
+KEYBOARD
+Tap Turn on the keyboard, Open Settings, Keyboards, and turn on Slashtype. Return to Try it in the app or open Notes. Hold the globe key and choose Slashtype. Tap a reply to type it, or hold to read without inserting. Tap ABC and type /late to expand it. + in the app adds a snippet. Paste opens a new snippet using Apple's paste button. Details in [blanks] are filled for each use without changing the saved text.
+The keyboard has letters, numbers, symbols, Shift, Delete, Space and Return, and Next Keyboard where requested. RequestsOpenAccess is false. It has no network access, reads the shared App Group file and keeps recent keywords on the device. It shows no ads or purchases and launches no other app.
+
+SAFARI
+In Settings > Apps > Safari > Extensions, enable Slashtype and allow a site. Type /late in a text box. The extension compares up to 128 characters before the cursor with local keywords. It skips passwords, email inputs and disabled or read-only fields. It does not collect browsing history, transmit page contents or send network requests.
+
+IN-APP PURCHASE
+Up to 10 local snippets are free, including imports. Settings > Unlimited snippets offers the one non-consumable co.slashtype.ios.unlimited and Restore purchase. The same offer appears when trying to add an eleventh snippet. Family Sharing is enabled. Nothing else is sold.
+
+OPTIONAL LIBRARY
+Tap Use on a Mac or PC. Copy the code, tap Continue, create a free account or sign in, and enter the code. Select an existing snippet and tap Copy to library. The result appears on the phone. Existing keywords are skipped. The phone can read and add, never change or remove existing library entries. Settings > Disconnect this iPhone removes the connection. Settings > Your account, and how to delete it opens the account page with Delete Account.
+
+DATA
+Local snippets remain on the device unless the person chooses to share or copy them. New snippets saved to a connected library and existing snippets selected for copying go to the person's own library over HTTPS. No tracking, third-party SDKs or ads.

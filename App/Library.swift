@@ -56,6 +56,15 @@ final class Library {
         save()
     }
 
+    /// Incoming files never flow into Cloud.add. A failed write leaves every
+    /// existing reply intact and the full selection available to try again.
+    func importReplies(_ selected: [Snippet]) throws {
+        let next = try ReplyFile.adding(selected, to: shared)
+        try next.save()
+        shared = next
+        saveFailed = false
+    }
+
     func delete(_ snippet: Snippet) { shared.snippets.removeAll { $0.id == snippet.id }; save() }
     func move(from: IndexSet, to: Int) { shared.snippets.move(fromOffsets: from, toOffset: to); save() }
     func set(unlimited: Bool) { if shared.unlimited != unlimited { shared.unlimited = unlimited; save() } }

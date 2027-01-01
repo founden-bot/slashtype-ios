@@ -24,6 +24,11 @@ struct LibraryView: View {
     /// Of any kind: a place, or a snippet of the connected library.
     @State private var path = NavigationPath()
     @State private var chosen: String?
+    @State private var files = false
+    @State private var exchange: ReplyExchange?
+    @State private var pending: ReplyExchange?
+    @State private var opening: Task<Void, Never>?
+    private var presenting: Bool { sheet != nil || editing != nil || filling != nil || files || exchange != nil }
 
     enum Sheet: String, Identifiable { case welcome, paywall, offer, settings, answers, hostAnswers, wishes; var id: String { rawValue } }
     enum Place: String, Hashable { case setup, practice, computer }
@@ -110,6 +115,14 @@ struct LibraryView: View {
                     Button("Settings", systemImage: "gearshape") { sheet = .settings }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
+                    Menu {
+                        Button("Share replies", systemImage: "square.and.arrow.up") { exchange = ReplyExchange(mode: .send) }
+                            .disabled(library.snippets.isEmpty)
+                        Button("Import replies", systemImage: "square.and.arrow.down") { files = true }
+                    } label: { Label("Reply files", systemImage: "ellipsis.circle") }
+                    .accessibilityIdentifier("reply-files")
+                }
+                ToolbarItem(placement: .topBarTrailing) {
                     Button("New snippet", systemImage: "plus") { write() }
                     .accessibilityIdentifier("new")
                 }
@@ -132,6 +145,20 @@ struct LibraryView: View {
                 }
             }
         }
+        .fileImporter(isPresented: $files, allowedContentTypes: [ReplyFile.type, .json]) { result in
+            switch result {
+            case .success(let url): openFile(url)
+            case .failure: pending = ReplyExchange(mode: .unreadable)
+            }
+        }
+        .sheet(item: $exchange) { item in
+            ReplyExchangeView(exchange: item) { path = NavigationPath(); query = ""; chosen = nil }
+        }
+        // Never navigate away from an unfinished edit or replace a selection
+        // because another document arrived from Files.
+        .onChange(of: !presenting && pending != nil) { _, ready in
+            if ready { exchange = pending; pending = nil }
+        }
         .onAppear {
             if let place = UserDefaults.standard.string(forKey: "open") {
                 welcomed = true
@@ -145,13 +172,33 @@ struct LibraryView: View {
         // Bought on the App Store page: the offer opens, and Apple's own question over it.
         .onChange(of: shop.asked, initial: true) { _, asked in if asked { welcomed = true; sheet = .offer } }
         // slashtype://wishes, the address an event on the App Store opens.
-        .onOpenURL { url in if url.host() == "wishes", Occasion.now(evenIfAdded: true) != nil { welcomed = true; path = NavigationPath(); sheet = .wishes } }
+        .onOpenURL { url in
+            if url.isFileURL {
+                // A new installation opened from Files should first show the
+                // replies that brought the person here. Setup stays on Home.
+                welcomed = true
+                if sheet == .welcome { sheet = nil }
+                openFile(url)
+            }
+            else if url.host() == "wishes", Occasion.now(evenIfAdded: true) != nil { welcomed = true; path = NavigationPath(); sheet = .wishes }
+        }
         // Back from a practice where a snippet was typed whole: the moment to ask what the person thinks of it. iOS decides
         // whether it shows, and asks at most three times a year.
         .onChange(of: path.isEmpty) { _, back in
             guard back, worked, !askedAfterPractice, !UserDefaults.standard.bool(forKey: "samples") else { return }
             askedAfterPractice = true
             Task { try? await Task.sleep(for: .milliseconds(700)); requestReview() }
+        }
+    }
+
+    private func openFile(_ url: URL) {
+        opening?.cancel()
+        pending = nil
+        opening = Task {
+            let mode: ReplyExchange.Mode
+            do { mode = .receive(try await ReplyFile.read(url)) }
+            catch { mode = .unreadable }
+            if !Task.isCancelled { pending = ReplyExchange(mode: mode) }
         }
     }
 
