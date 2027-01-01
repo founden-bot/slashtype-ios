@@ -30,7 +30,9 @@ defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || 
 [ "$*" = probe ] && { ./scripts/probe.sh "$DEVICE"; exit; }
 # Every test but the one that turns the keyboard on in Settings finds it on already, and first in line. The app is
 # installed before that, and the simulator started again after it: iOS drops a keyboard it cannot find from the list.
-case "$*" in *testA_*|*testS_*|shop|rules|*computer*) ;; *)
+# The computer selection walk needs no keyboard on its own. Its presence in a
+# combined run must not skip setup for reusable replies or other keyboard walks.
+case "$*" in *testA_*|*testS_*|shop|rules|computer) ;; *)
   xcrun simctl install "$DEVICE" build/derived/Build/Products/Debug-iphonesimulator/Slashtype.app
   xcrun simctl spawn "$DEVICE" defaults write -g AppleKeyboards -array co.slashtype.ios.keyboard "en_US@sw=QWERTY;hw=Automatic" "emoji@sw=Emoji"
   xcrun simctl spawn "$DEVICE" defaults write -g AppleKeyboardsExpanded -int 1

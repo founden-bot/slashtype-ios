@@ -60,6 +60,7 @@ struct SetupView: View {
             } footer: { Text("You are never asked for Full Access. Without it, iOS gives a keyboard no internet, so what you type cannot leave your iPhone.") }
             Section {
                 Label("In any app, touch and hold the globe key and choose Slashtype.", systemImage: "globe")
+                Label("Touch and hold a snippet to read it. Tap to type it.", systemImage: "hand.tap")
                 NavigationLink(value: LibraryView.Place.practice) { Text("Try it now").fontWeight(.semibold) }
             } header: { Text("Then, to use it") }
             Section {

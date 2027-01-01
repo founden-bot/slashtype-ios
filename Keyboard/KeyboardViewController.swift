@@ -64,7 +64,7 @@ final class KeyboardViewController: UIInputViewController {
         bar.onClose = { [unowned self] in query = nil; filling = nil; show(.snippets) }
         bar.onFillCycle = { [unowned self] in filling?.cycleField(); refresh() }
         bar.onFillAction = { [unowned self] in commitOrAdvanceFill() }
-        registerForTraitChanges([UITraitVerticalSizeClass.self]) { (c: KeyboardViewController, _: UITraitCollection) in c.view.setNeedsLayout() }
+        registerForTraitChanges([UITraitVerticalSizeClass.self, UITraitPreferredContentSizeCategory.self]) { (c: KeyboardViewController, _: UITraitCollection) in c.view.setNeedsLayout() }
     }
 
     /// iOS takes a keyboard's height from what is laid out inside its view, so the board carries it, tied to the view's four
@@ -118,6 +118,7 @@ final class KeyboardViewController: UIInputViewController {
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        tiles.closePreview()
         // Wipe any in-progress customer fill details immediately on app switch, lock, call, or keyboard dismiss.
         filling = nil
     }
@@ -137,7 +138,7 @@ final class KeyboardViewController: UIInputViewController {
     private func arrange() {
         let size = view.bounds.size, m = measures, own = m.height - m.bar
         let spare = size.height - m.height, wasRoomy = roomy
-        roomy = mode == .letters && filling == nil && spare >= SnippetsView.row
+        roomy = mode == .letters && filling == nil && spare >= tiles.rowHeight
         letters.frame = CGRect(x: 0, y: max(m.bar, size.height - own), width: size.width, height: min(own, max(0, size.height - m.bar)))
         tiles.frame = CGRect(x: 0, y: m.bar, width: size.width, height: roomy ? spare : max(0, size.height - m.bar))
         tiles.hidesKeys = roomy
@@ -160,6 +161,7 @@ final class KeyboardViewController: UIInputViewController {
     // MARK: What is on screen
 
     private func show(_ mode: Mode) {
+        tiles.closePreview()
         self.mode = mode
         letters.isHidden = mode != .letters
         if mode == .letters { letters.show(.letters) }

@@ -203,6 +203,86 @@ final class WalkTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["The keyboard is on"].waitForExistence(timeout: 15), "the app sees that the keyboard is on")
     }
 
+    /// Also run with larger text in Settings. The first card stays readable and tappable,
+    /// and a long press must not send anything, including a snippet marked Return.
+    func testReadBeforeTyping() {
+        practise()
+        let card = any("tile-/addr")
+        XCTAssertTrue(card.waitForExistence(timeout: 10))
+        print("CARD address", card.frame, "screen", app.frame)
+        XCTAssertGreaterThanOrEqual(card.frame.height, 74)
+        keep("cards")
+        let initial = written
+        card.press(forDuration: 0.9)
+        XCTAssertTrue(any("close-preview").waitForExistence(timeout: 5))
+        XCTAssertEqual(written, initial)
+        keep("full-address")
+        tap("close-preview")
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
+        card.tap()
+        let address = "48 Maple Street, Apt 3\nPortland, OR 97205"
+        expect(address, "a tap after closing the preview still types the complete address once")
+        let meeting = any("tile-/meet")
+        if !meeting.isHittable { tap("folder-Work") }
+        XCTAssertTrue(meeting.waitForExistence(timeout: 5))
+        meeting.press(forDuration: 0.9)
+        XCTAssertTrue(any("close-preview").waitForExistence(timeout: 5))
+        keep("preview-return")
+        tap("close-preview")
+        expect(address, "holding a Return snippet must not add text or send the draft")
+    }
+
+    func testReadLongReply() throws {
+        let reply = "我們已收到您的訂單，謝謝！\n" + String(repeating: "取貨時請出示訂單編號或這則訊息。\n", count: 6) + "週六也可以取貨。"
+        let samples = [
+            ["keyword": "/pickup", "name": "取貨通知", "text": reply],
+            ["keyword": "/weekend-opening-hours", "name": "週末營業時間", "text": "週六上午十點到下午四點，週日休息。"],
+            ["keyword": "/note", "name": "", "text": "請先確認您的收件地址。"],
+            ["keyword": "/order", "name": "訂單編號", "text": "您好，請提供訂單編號，謝謝。"],
+        ]
+        let data = try JSONSerialization.data(withJSONObject: ["asks": [], "snippets": samples])
+        seller = String(decoding: data, as: UTF8.self)
+        practise(["-AppleLanguages", "(zh-Hant)"])
+        let card = any("tile-/pickup")
+        XCTAssertTrue(card.waitForExistence(timeout: 10))
+        print("CARD pickup", card.frame, "screen", app.frame)
+        keep("zh-cards")
+        let initial = written
+        card.press(forDuration: 0.9)
+        let close = any("close-preview")
+        XCTAssertTrue(close.waitForExistence(timeout: 5))
+        let preview = any("reply-preview")
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        XCTAssertEqual(preview.value as? String, reply)
+        keep("zh-preview")
+        preview.swipeUp()
+        keep("zh-scrolled")
+        XCTAssertTrue(close.isHittable)
+        close.tap()
+        XCTAssertEqual(written, initial)
+        card.tap()
+        expect(reply, "tapping inserts the saved Chinese text, including line breaks")
+    }
+
+    func testReadLandscape() {
+        XCUIDevice.shared.orientation = .landscapeLeft
+        defer { XCUIDevice.shared.orientation = .portrait }
+        practise()
+        let card = any("tile-/addr")
+        XCTAssertTrue(card.waitForExistence(timeout: 10))
+        print("CARD landscape", card.frame, "screen", app.frame)
+        XCTAssertLessThanOrEqual(card.frame.maxY, any("key-space").frame.minY + 1, "the first card fits above the bottom keys")
+        keep("landscape")
+        let initial = written
+        card.press(forDuration: 0.9)
+        XCTAssertTrue(any("close-preview").waitForExistence(timeout: 5))
+        keep("landscape-preview")
+        tap("close-preview")
+        XCTAssertEqual(written, initial)
+        card.tap()
+        expect("48 Maple Street, Apt 3\nPortland, OR 97205", "a tap in landscape types the complete address")
+    }
+
     func testB_TapsAndKeywords() {
         practise()
         keep("05-tiles")

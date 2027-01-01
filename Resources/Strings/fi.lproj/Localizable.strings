@@ -188,3 +188,5 @@
 "blank" = "kenttä";
 "blanks" = "kenttää";
 "Edit a copy on this iPhone" = "Muokkaa kopiota tällä iPhonella";
+"Preview" = "Esikatselu";
+"Touch and hold a snippet to read it. Tap to type it." = "Lue teksti painamalla korttia pitkään. Lisää teksti napauttamalla.";

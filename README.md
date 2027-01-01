@@ -15,6 +15,12 @@ A keyboard with your own snippets: tap one, or type its `/keyword`, and its text
 
 The project file is made from `project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen). Slashtype for Mac is at [founden-bot/slashtype](https://github.com/founden-bot/slashtype).
 
+## Reading a reply before typing it (1.4)
+
+Touch and hold a keyboard card to read the full saved text. Scroll to the end and close with the X. A normal tap types the reply. VoiceOver also offers Preview. Text size follows the device, with fewer cards across at large sizes. At the largest sizes in landscape, only the card is sized to fit the space above the keys. The reader keeps the full text size.
+
+The keyboard walks `testReadBeforeTyping`, `testReadLongReply` and `testReadLandscape` cover a draft already on screen, a card set to press Return, a multi-line Traditional Chinese reply and a phone turned sideways. In Simulator, also use Settings to try the largest accessibility text size and dark appearance.
+
 ## Making a version
 
 1. Raise `MARKETING_VERSION` in `project.yml` for a version people will see. The build number is the workflow's run number.
